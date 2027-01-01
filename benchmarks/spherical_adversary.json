@@ -1,0 +1,12 @@
+{
+ "dec": {
+  "samples": 10302,
+  "max_ratio": 1.0,
+  "violations": 0
+ },
+ "no_dec": {
+  "samples": 9692,
+  "max_ratio": 75.44688229526479,
+  "violations": 4932
+ }
+}

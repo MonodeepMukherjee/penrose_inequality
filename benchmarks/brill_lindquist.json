@@ -1,0 +1,366 @@
+[
+ {
+  "q": 1,
+  "d_over_M": 0.025,
+  "kind": "common",
+  "ratio": 0.9999999776819815,
+  "lean_spheres": null
+ },
+ {
+  "q": 1,
+  "d_over_M": 0.05,
+  "kind": "common",
+  "ratio": 0.9999996430741893,
+  "lean_spheres": null
+ },
+ {
+  "q": 1,
+  "d_over_M": 0.1,
+  "kind": "common",
+  "ratio": 0.9999942992977086,
+  "lean_spheres": null
+ },
+ {
+  "q": 1,
+  "d_over_M": 0.2,
+  "kind": "common",
+  "ratio": 0.9999093638885173,
+  "lean_spheres": null
+ },
+ {
+  "q": 1,
+  "d_over_M": 0.3,
+  "kind": "common",
+  "ratio": 0.9995447693030137,
+  "lean_spheres": null
+ },
+ {
+  "q": 1,
+  "d_over_M": 0.4,
+  "kind": "common",
+  "ratio": 0.9985693960123659,
+  "lean_spheres": null
+ },
+ {
+  "q": 1,
+  "d_over_M": 0.5,
+  "kind": "common",
+  "ratio": 0.996499904113506,
+  "lean_spheres": null
+ },
+ {
+  "q": 1,
+  "d_over_M": 0.625,
+  "kind": "separate",
+  "ratio": 0.9799842965784562,
+  "lean_spheres": 1.0472760849537912
+ },
+ {
+  "q": 1,
+  "d_over_M": 0.75,
+  "kind": "separate",
+  "ratio": 0.8888818284994227,
+  "lean_spheres": 0.9308816788200022
+ },
+ {
+  "q": 1,
+  "d_over_M": 1.0,
+  "kind": "separate",
+  "ratio": 0.7812481488642131,
+  "lean_spheres": 0.8021954577836201
+ },
+ {
+  "q": 1,
+  "d_over_M": 1.5,
+  "kind": "separate",
+  "ratio": 0.6805553104062546,
+  "lean_spheres": 0.6889121678500509
+ },
+ {
+  "q": 1,
+  "d_over_M": 2.5,
+  "kind": "separate",
+  "ratio": 0.604999983788753,
+  "lean_spheres": 0.607780864782514
+ },
+ {
+  "q": 1,
+  "d_over_M": 5.0,
+  "kind": "separate",
+  "ratio": 0.551249999666281,
+  "lean_spheres": 0.5519080894614823
+ },
+ {
+  "q": 0.5,
+  "d_over_M": 0.025,
+  "kind": "common",
+  "ratio": 0.9999999823610035,
+  "lean_spheres": null
+ },
+ {
+  "q": 0.5,
+  "d_over_M": 0.05,
+  "kind": "common",
+  "ratio": 0.9999997176649099,
+  "lean_spheres": null
+ },
+ {
+  "q": 0.5,
+  "d_over_M": 0.1,
+  "kind": "common",
+  "ratio": 0.999995475481386,
+  "lean_spheres": null
+ },
+ {
+  "q": 0.5,
+  "d_over_M": 0.2,
+  "kind": "common",
+  "ratio": 0.9999271365258501,
+  "lean_spheres": null
+ },
+ {
+  "q": 0.5,
+  "d_over_M": 0.3,
+  "kind": "common",
+  "ratio": 0.9996268389999289,
+  "lean_spheres": null
+ },
+ {
+  "q": 0.5,
+  "d_over_M": 0.4,
+  "kind": "common",
+  "ratio": 0.9987986440668863,
+  "lean_spheres": null
+ },
+ {
+  "q": 0.5,
+  "d_over_M": 0.5,
+  "kind": "common",
+  "ratio": 0.9969791919517069,
+  "lean_spheres": null
+ },
+ {
+  "q": 0.5,
+  "d_over_M": 0.625,
+  "kind": "separate",
+  "ratio": 0.9742831076132787,
+  "lean_spheres": 1.0284510074063078
+ },
+ {
+  "q": 0.5,
+  "d_over_M": 0.75,
+  "kind": "separate",
+  "ratio": 0.8957318813021902,
+  "lean_spheres": 0.9292961907438231
+ },
+ {
+  "q": 0.5,
+  "d_over_M": 1.0,
+  "kind": "separate",
+  "ratio": 0.8024654517694414,
+  "lean_spheres": 0.8191164073689465
+ },
+ {
+  "q": 0.5,
+  "d_over_M": 1.5,
+  "kind": "separate",
+  "ratio": 0.7146772100618346,
+  "lean_spheres": 0.7212983716811175
+ },
+ {
+  "q": 0.5,
+  "d_over_M": 2.5,
+  "kind": "separate",
+  "ratio": 0.6483950361782812,
+  "lean_spheres": 0.650594613346942
+ },
+ {
+  "q": 0.5,
+  "d_over_M": 5.0,
+  "kind": "separate",
+  "ratio": 0.600987653837868,
+  "lean_spheres": 0.6015077748336806
+ },
+ {
+  "q": 0.2,
+  "d_over_M": 0.025,
+  "kind": "common",
+  "ratio": 0.999999993103892,
+  "lean_spheres": null
+ },
+ {
+  "q": 0.2,
+  "d_over_M": 0.05,
+  "kind": "common",
+  "ratio": 0.9999998893362272,
+  "lean_spheres": null
+ },
+ {
+  "q": 0.2,
+  "d_over_M": 0.1,
+  "kind": "common",
+  "ratio": 0.9999982083455615,
+  "lean_spheres": null
+ },
+ {
+  "q": 0.2,
+  "d_over_M": 0.2,
+  "kind": "common",
+  "ratio": 0.9999699436408044,
+  "lean_spheres": null
+ },
+ {
+  "q": 0.2,
+  "d_over_M": 0.3,
+  "kind": "common",
+  "ratio": 0.9998352826386296,
+  "lean_spheres": null
+ },
+ {
+  "q": 0.2,
+  "d_over_M": 0.4,
+  "kind": "common",
+  "ratio": 0.999417646308619,
+  "lean_spheres": null
+ },
+ {
+  "q": 0.2,
+  "d_over_M": 0.5,
+  "kind": "common",
+  "ratio": 0.9983509129469166,
+  "lean_spheres": null
+ },
+ {
+  "q": 0.2,
+  "d_over_M": 0.625,
+  "kind": "separate",
+  "ratio": 0.9690560760728495,
+  "lean_spheres": 0.9914982901227214
+ },
+ {
+  "q": 0.2,
+  "d_over_M": 0.75,
+  "kind": "separate",
+  "ratio": 0.9245252581842062,
+  "lean_spheres": 0.9381039594472314
+ },
+ {
+  "q": 0.2,
+  "d_over_M": 1.0,
+  "kind": "separate",
+  "ratio": 0.8707504802811539,
+  "lean_spheres": 0.877375006858585
+ },
+ {
+  "q": 0.2,
+  "d_over_M": 1.5,
+  "kind": "separate",
+  "ratio": 0.8191009525626601,
+  "lean_spheres": 0.8217089235194662
+ },
+ {
+  "q": 0.2,
+  "d_over_M": 2.5,
+  "kind": "separate",
+  "ratio": 0.7793209590697177,
+  "lean_spheres": 0.7801829192299712
+ },
+ {
+  "q": 0.2,
+  "d_over_M": 5.0,
+  "kind": "separate",
+  "ratio": 0.7503858019843037,
+  "lean_spheres": 0.7505891488040385
+ },
+ {
+  "q": 0.05,
+  "d_over_M": 0.025,
+  "kind": "common",
+  "ratio": 0.9999999992640165,
+  "lean_spheres": null
+ },
+ {
+  "q": 0.05,
+  "d_over_M": 0.05,
+  "kind": "common",
+  "ratio": 0.9999999881553099,
+  "lean_spheres": null
+ },
+ {
+  "q": 0.05,
+  "d_over_M": 0.1,
+  "kind": "common",
+  "ratio": 0.9999998059616935,
+  "lean_spheres": null
+ },
+ {
+  "q": 0.05,
+  "d_over_M": 0.2,
+  "kind": "common",
+  "ratio": 0.9999965748247965,
+  "lean_spheres": null
+ },
+ {
+  "q": 0.05,
+  "d_over_M": 0.3,
+  "kind": "common",
+  "ratio": 0.9999792474155179,
+  "lean_spheres": null
+ },
+ {
+  "q": 0.05,
+  "d_over_M": 0.4,
+  "kind": "common",
+  "ratio": 0.9999119842093658,
+  "lean_spheres": null
+ },
+ {
+  "q": 0.05,
+  "d_over_M": 0.5,
+  "kind": "common",
+  "ratio": 0.9996507980099959,
+  "lean_spheres": null
+ },
+ {
+  "q": 0.05,
+  "d_over_M": 0.625,
+  "kind": "separate",
+  "ratio": 0.984457741446831,
+  "lean_spheres": 0.9870388117933967
+ },
+ {
+  "q": 0.05,
+  "d_over_M": 0.75,
+  "kind": "separate",
+  "ratio": 0.9715838087898794,
+  "lean_spheres": 0.9730942215249708
+ },
+ {
+  "q": 0.05,
+  "d_over_M": 1.0,
+  "kind": "separate",
+  "ratio": 0.9556752978217878,
+  "lean_spheres": 0.9563967699648562
+ },
+ {
+  "q": 0.05,
+  "d_over_M": 1.5,
+  "kind": "separate",
+  "ratio": 0.9399882928799188,
+  "lean_spheres": 0.9402689938375094
+ },
+ {
+  "q": 0.05,
+  "d_over_M": 2.5,
+  "kind": "separate",
+  "ratio": 0.9276021761742291,
+  "lean_spheres": 0.9276944115566592
+ },
+ {
+  "q": 0.05,
+  "d_over_M": 5.0,
+  "kind": "separate",
+  "ratio": 0.9184084819677387,
+  "lean_spheres": 0.9184301841838203
+ }
+]

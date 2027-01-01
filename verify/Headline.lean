@@ -1,0 +1,55 @@
+/-
+Headline results, restated in full so that every hypothesis is visible. Each `example` is
+closed by the library theorem. The `#print axioms` lines must list only `propext`,
+`Classical.choice` and `Quot.sound`. Run: `bash scripts/verify_headline.sh`
+-/
+import PenroseInequality
+
+open Penrose SphericalData Real Filter Topology Finset
+
+/-! ### M1. Spacetime Penrose inequality in spherical symmetry, `K ≠ 0` allowed -/
+
+example (D : SphericalData)
+    (dec : ∀ x, D.a ≤ x → |D.momentum x| ≤ D.energy x)
+    (untrapped : ∀ x, D.a ≤ x → |D.p x| ≤ D.h x)
+    (horizon : |D.h D.a| = |D.p D.a|) (M : ℝ)
+    (adm : Tendsto (fun x => D.ρ x / 2 * (1 - D.h x ^ 2)) atTop (𝓝 M))
+    (decay : Tendsto (fun x => D.ρ x * D.p x ^ 2) atTop (𝓝 0)) :
+    √(4 * π * D.ρ D.a ^ 2 / (16 * π)) ≤ M :=
+  penrose dec untrapped horizon adm decay
+#print axioms SphericalData.penrose
+#print axioms SphericalData.rigidity
+#print axioms SphericalData.penrose_timeSymmetric
+
+/-! ### M2. Sharpness, and the decay of `K` cannot be dropped -/
+
+#print axioms schwarzschild_equality
+#print axioms painleveGullstrand_violates
+
+/-! ### M3. Any number of separated black holes, sharp constant -/
+
+example {ι : Type*} [Fintype ι] (α : ι → ℝ) (c : ι → E3) (hα : ∀ i, 0 < α i)
+    (far : ∀ i j, i ≠ j → 3 * ∑ k, α k ≤ dist (c i) (c j)) :
+    ∑ i, conformalSphereArea (fun x => 1 + ∑ j, α j / ‖x - c j‖) (c i) (α i)
+      ≤ 16 * π * (2 * ∑ k, α k) ^ 2 :=
+  sum_conformalSphereArea_le hα far
+
+example {ι : Type*} [Fintype ι] (α : ι → ℝ) (c : ι → E3) :
+    Tendsto (fun x => 2 * ‖x‖ * ((1 + ∑ i, α i / ‖x - c i‖) - 1))
+      (Bornology.cobounded E3) (𝓝 (2 * ∑ i, α i)) :=
+  brillLindquist_mass α c
+#print axioms brillLindquist_penrose
+#print axioms brillLindquist_mass
+
+/-! ### M4. From one component to `n`: the constant `1 / √n` -/
+
+#print axioms penroseMass_sum_le_sqrt_card
+#print axioms penroseMass_sum_eq_sqrt_card
+
+/-! ### M5. Jang slopes stay below 1 outwards through untrapped spheres -/
+
+#print axioms jang_abs_lt_one
+
+/-! ### M6. Algebra of the second variation at Schwarzschild -/
+
+#print axioms throatVariation_optimal_neg

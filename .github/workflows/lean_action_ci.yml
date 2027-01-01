@@ -1,0 +1,29 @@
+name: Lean Action CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: No sorry / admit / custom axiom
+        run: bash scripts/check_no_sorry.sh
+      - uses: leanprover/lean-action@v1
+      - name: Headline theorems use only the standard axioms
+        run: bash scripts/verify_headline.sh
+
+  numerics:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -r requirements.txt && mkdir -p logs
+      - run: |
+          for s in second_variation spherical_adversary brill_lindquist_search bowen_york_spin
+          do python3 scripts/$s.py; done

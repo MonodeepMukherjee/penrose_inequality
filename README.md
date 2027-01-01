@@ -1,0 +1,90 @@
+# The Penrose inequality for multiple black holes, in Lean 4
+
+Machine-checked special cases of
+
+$$M \;\ge\; \sqrt{\frac{A}{16\pi}},$$
+
+where $M$ is the ADM mass and $A$ is the least area needed to enclose the black holes. The Lean
+kernel is the only judge: no `sorry`, no custom axioms, and every headline theorem is
+audited with `#print axioms`.
+
+**This repository does not prove the general spacetime inequality.** See [Status](#status-of-the-problem).
+
+## What is proved
+
+| # | Theorem | Constant | Hypotheses | Lean |
+| :-: | :--- | :-: | :--- | :--- |
+| M1 | **Spacetime inequality in spherical symmetry**, with $K \ne 0$, and what equality forces | sharp | dominant energy condition, apparent-horizon boundary, no trapped sphere outside, $K$ decays | [`Spherical`](PenroseInequality/Spherical.lean) `penrose`, `rigidity` |
+| M2 | Schwarzschild attains equality. A flat Schwarzschild slice has $M = 0$ and $A = 16\pi m^2$, so **the decay of $K$ cannot be dropped** | exact | none | [`Schwarzschild`](PenroseInequality/Schwarzschild.lean) |
+| M3 | **Any number of black holes, any masses** (Brill–Lindquist data, $K = 0$) | sharp | pairwise coordinate distance at least $\tfrac32 M$ | [`BrillLindquist`](PenroseInequality/BrillLindquist.lean) `brillLindquist_penrose` |
+| M4 | If each of $n$ horizons satisfies the inequality alone, the total area satisfies it with a factor $1/\sqrt n$; arithmetic alone gives no better | $1/\sqrt n$ | none | [`Basic`](PenroseInequality/Basic.lean) |
+| M5 | A radial Jang graph with finite slope at one sphere never blows up further out, as long as the spheres there are untrapped. Going inwards, nothing is claimed | – | spherical symmetry | [`Jang`](PenroseInequality/Jang.lean) `jang_abs_lt_one` |
+| M6 | Near Schwarzschild, the least area drops by $8\varepsilon^2\frac{(l-1)(l+2)}{l^2+l+1}$ (units $4\pi S^2$) | second order | the quadratic form is derived on paper and checked numerically; only its algebra is in Lean | [`SecondVariation`](PenroseInequality/SecondVariation.lean) |
+
+Start with [`verify/Headline.lean`](verify/Headline.lean), which restates the main theorems with
+every hypothesis visible. [docs/WRITEUP.md](docs/WRITEUP.md) has the proofs in ordinary mathematics.
+
+### What the formal statements do not cover
+
+- **M1** defines $\mu$ and $J$ by the constraint equations written in spherical symmetry. Their
+  derivation from a general metric is not formalized, because Mathlib has no scalar curvature.
+- **M3** bounds every number `A` that is at most the area of each family of disjoint spheres
+  around the punctures. The least enclosing area has this property, but that one-line
+  remark is not formalized.
+- M3 is a special case of Bray's theorem. Its value here is a short, elementary, checked proof.
+
+## Status of the problem
+
+As of 1 January 2027, from the papers themselves:
+
+| Case | Status |
+| :--- | :--- |
+| $K = 0$, one horizon component | Proved: Huisken–Ilmanen (2001) |
+| $K = 0$, **any number of horizons** | Proved: Bray (2001) |
+| $K \ne 0$, non-sharp universal constant | Proved in [Allen–Bryden–Kazaras–Khuri (2025)](https://arxiv.org/abs/2504.10641) |
+| $K \ne 0$, "maximally parameterized" data | [Bray–Dolmen–Khuri–Schmidt (October 2026)](https://arxiv.org/abs/2610.20559), preprint |
+| $K \ne 0$, general, disconnected horizons allowed | **Claimed** in an [OpenAI manuscript (27 September 2026)](https://github.com/openai/math/blob/main/preprints/The-spacetime-Penrose-inequality-and-enclosing-area-September-27-2026/paper.pdf). We found no independent confirmation |
+
+That manuscript's [Lean companion](https://github.com/openai/math/blob/main/lean/docs/260.md)
+covers a different result (replacing hyperboloidal ends), not the spacetime inequality.
+
+$A$ must be the least *enclosing* area. With the area of the apparent horizon itself,
+the inequality is false (Ben-Dov 2004).
+
+## Numerics
+
+Each script takes seconds and fails if its check fails.
+
+| Script | Result |
+| :--- | :--- |
+| [`brill_lindquist_search.py`](scripts/brill_lindquist_search.py) | 52 two-hole configurations: no violation. The ratio $A/16\pi M^2$ tends to 1 as the holes merge |
+| [`bowen_york_spin.py`](scripts/bowen_york_spin.py) | One spinning hole, $K \ne 0$, $J/M^2$ up to 0.928: no violation, also with the spin term $4\pi J^2/A$ added |
+| [`spherical_adversary.py`](scripts/spherical_adversary.py) | About 20,000 random data sets: no violation under the energy condition, thousands without it |
+| [`second_variation.py`](scripts/second_variation.py) | The quadratic form of M6 agrees with the exact area |
+
+These are checks on finite samples, not proofs.
+
+## Build
+
+```bash
+lake exe cache get
+```
+```bash
+lake build
+```
+```bash
+bash scripts/verify_headline.sh
+```
+
+Toolchain: Lean 4.36.0 with Mathlib v4.36.0. Every module build is logged in `benchmarks/results.jsonl`
+by `scripts/verify_and_log.py`. The layout and scripts follow
+[gromov_filling_area](https://github.com/MonodeepMukherjee/gromov_filling_area).
+
+## Next steps
+
+1. Remove the separation condition in M3. The search finds `A < 16π M²` at every separation
+   tried, but coordinate spheres are not enough for close holes: for equal masses the spheres of M3
+   already fail at $d = 0.625\,M$.
+2. Formalize the expansion behind M6.
+3. State the general conjecture in Lean. This needs scalar curvature, ADM limits and
+   enclosing cuts on a manifold.
