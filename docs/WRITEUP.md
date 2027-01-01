@@ -30,6 +30,28 @@ enclose every puncture, so the least enclosing area is no larger.
 In this argument the constant 3 is optimal: a distance `κS` replaces 1/4 by `c = 1/(2(κ-1))`,
 and the derivative at `x = 1` requires `c ≤ 1/4`. The theorem itself should hold at any distance.
 
+## M3′. Any distance
+
+Let `u = ψ - 1`, `S = Σ αᵢ`, `M = 2S`. For a Lipschitz `f` with compact support and `f = 1` near the
+punctures, almost every level set encloses them, so the coarea formula gives `A ≤ ∫ ψ⁴|∇f|`.
+
+**Test function.** Take `f = F(u)` with `F = 0` for `u ≤ 1/2`, `F = 1` for `u ≥ T`, and
+`F'(u) = (3/D)(1 + u)⁻⁴` between, where `D = (3/2)⁻³ - (1 + T)⁻³`. The weight cancels:
+
+    ψ⁴|∇f| ≤ (3/D) |∇u| ≤ (3/D) Σ αᵢ/rᵢ²   where u > 1/2, and 0 elsewhere.
+
+**Kernel.** With `R = 3S` and `λ = 2/(3S)`, let `k(r) = max(0, 1/r² + λ/r - 1/(3S²))`, which vanishes
+for `r ≥ R`. Where `u ≥ 1/2`, we have `Σ αᵢ k(rᵢ) ≥ Σ αᵢ/rᵢ² + λu - 1/(3S) ≥ Σ αᵢ/rᵢ²`. Also
+`∫ k(|x|) dx = 4π ∫₀^R (1 + λr - r²/(3S²)) dr = 12πS`.
+
+**Conclusion.** `A ≤ (3/D) · 12πS²` for every `T`. Letting `T → ∞`, `D → 8/27` and
+`A ≤ (243/2)πS² = (243/128) · 16πM²`. No distance between punctures appears.
+
+**Why it is not sharp.** For one hole this `f` gives `81πS²` against `A = 64πS²`, and the kernel
+estimate loses a further factor 3/2. A more concentrated `F` is sharp for one hole, but no function of
+`ψ` alone is sharp in general: in the notation of M6, the level set `ψ = 2` is `η = ε`, where the area
+changes by `8(l-1)(l-2)ε²`, which is positive for `l ≥ 3`.
+
 ## M5. A barrier for the Jang equation
 
 `v = f'/√(1 + f'²)` solves `∂ₛv = (1 - v²)κ + 2p/ρ - 2hv/ρ`. Where `v = 1`, the right side is

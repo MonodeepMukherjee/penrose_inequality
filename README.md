@@ -17,6 +17,7 @@ audited with `#print axioms`.
 | M1 | **Spacetime inequality in spherical symmetry**, with $K \ne 0$, and what equality forces | sharp | dominant energy condition, apparent-horizon boundary, no trapped sphere outside, $K$ decays | [`Spherical`](PenroseInequality/Spherical.lean) `penrose`, `rigidity` |
 | M2 | Schwarzschild attains equality. A flat Schwarzschild slice has $M = 0$ and $A = 16\pi m^2$, so **the decay of $K$ cannot be dropped** | exact | none | [`Schwarzschild`](PenroseInequality/Schwarzschild.lean) |
 | M3 | **Any number of black holes, any masses** (Brill–Lindquist data, $K = 0$) | sharp | pairwise coordinate distance at least $\tfrac32 M$ | [`BrillLindquist`](PenroseInequality/BrillLindquist.lean) `brillLindquist_penrose` |
+| M3′ | **The same at any distance: no separation condition** | $\sqrt{243/128} < 1.378$ on $M$, **not sharp** | positive masses only | [`AnyDistance`](PenroseInequality/AnyDistance.lean) `brillLindquist_penrose_any_distance` |
 | M4 | If each of $n$ horizons satisfies the inequality alone, the total area satisfies it with a factor $1/\sqrt n$; arithmetic alone gives no better | $1/\sqrt n$ | none | [`Basic`](PenroseInequality/Basic.lean) |
 | M5 | A radial Jang graph with finite slope at one sphere never blows up further out, as long as the spheres there are untrapped. Going inwards, nothing is claimed | – | spherical symmetry | [`Jang`](PenroseInequality/Jang.lean) `jang_abs_lt_one` |
 | M6 | Near Schwarzschild, the least area drops by $8\varepsilon^2\frac{(l-1)(l+2)}{l^2+l+1}$ (units $4\pi S^2$) | second order | the quadratic form is derived on paper and checked numerically; only its algebra is in Lean | [`SecondVariation`](PenroseInequality/SecondVariation.lean) |
@@ -31,7 +32,11 @@ every hypothesis visible. [docs/WRITEUP.md](docs/WRITEUP.md) has the proofs in o
 - **M3** bounds every number `A` that is at most the area of each family of disjoint spheres
   around the punctures. The least enclosing area has this property, but that one-line
   remark is not formalized.
-- M3 is a special case of Bray's theorem. Its value here is a short, elementary, checked proof.
+- **M3′** uses a different property of the least enclosing area: `A ≤ ∫ ψ⁴ |∇f|` for Lipschitz `f`
+  with compact support that is 1 near the punctures. This follows from the coarea formula, which is
+  not in Mathlib and not formalized here.
+- M3 is a special case of Bray's theorem, which is stronger than M3′ as well. Their value here is
+  short, elementary, checked proofs.
 
 ## Status of the problem
 
@@ -82,9 +87,9 @@ by `scripts/verify_and_log.py`. The layout and scripts follow
 
 ## Next steps
 
-1. Remove the separation condition in M3. The search finds `A < 16π M²` at every separation
-   tried, but coordinate spheres are not enough for close holes: for equal masses the spheres of M3
-   already fail at $d = 0.625\,M$.
+1. Close the gap between M3′ (any distance, constant 1.378) and M3 (sharp, separated). For holes
+   close together, round spheres have too much area (M6 with $\eta = 0$), and so do the level sets of
+   $\psi$ (M6 with $\eta = \varepsilon$, $l \ge 3$). A sharp proof needs other surfaces.
 2. Formalize the expansion behind M6.
 3. State the general conjecture in Lean. This needs scalar curvature, ADM limits and
    enclosing cuts on a manifold.
