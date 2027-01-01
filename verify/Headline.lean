@@ -99,14 +99,16 @@ example {ι : Type*} (ψ : E3 → ℝ) (c : ι → E3) : enclosingArea ψ c
         (𝓝[>] 0)).toReal := rfl
 
 example {ι : Type*} [Fintype ι] [Nonempty ι] (α : ι → ℝ) (c : ι → E3) (hα : ∀ i, 0 < α i)
-    (far : ∀ i j, i ≠ j → 2 * ∑ k, α k ≤ dist (c i) (c j)) :
+    (far : ∀ i j, i ≠ j → 61 / 50 * ∑ k, α k ≤ dist (c i) (c j)) :
     √(enclosingArea (fun x => 1 + ∑ i, α i / ‖x - c i‖) c / (16 * π)) ≤ 2 * ∑ i, α i :=
-  brillLindquist_penrose_of_two_enclosingArea hα far (brillLindquist_mass α c)
+  brillLindquist_penrose_of_close_enclosingArea hα far (brillLindquist_mass α c)
 
 example {ι : Type*} [Fintype ι] [Nonempty ι] (α : ι → ℝ) (c : ι → E3) (hα : ∀ i, 0 < α i) :
     √(enclosingArea (fun x => 1 + ∑ i, α i / ‖x - c i‖) c / (16 * π))
       ≤ 49 / 48 * (2 * ∑ i, α i) :=
   brillLindquist_penrose_enclosingArea hα (brillLindquist_mass α c)
+#print axioms brillLindquist_penrose_of_close_enclosingArea
+#print axioms archimedes
 #print axioms brillLindquist_penrose_of_two_enclosingArea
 #print axioms brillLindquist_penrose_enclosingArea
 #print axioms puncture_penrose_enclosingArea

@@ -11,3 +11,4 @@ public import PenroseInequality.Punctures
 public import PenroseInequality.MultipoleArithmetic
 public import PenroseInequality.TightCluster
 public import PenroseInequality.Unconditional
+public import PenroseInequality.CloseSeparated

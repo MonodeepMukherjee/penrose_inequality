@@ -1,4 +1,4 @@
-"""Exact certificates for two sharp bounds proved on paper in docs/WRITEUP.md (M11, M12), with S = 1.
+"""Exact certificates for two sharp bounds in docs/WRITEUP.md (M11, also in Lean, and M12), S = 1.
 
 M11  all distances >= 61/50: three polynomial inequalities on (0, 1/2], by Bernstein coefficients.
 M12  cluster within 1/8 of its centre of mass: the error budget is below 40/9, with every series

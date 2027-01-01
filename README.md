@@ -18,7 +18,7 @@ audited with `#print axioms`.
 | :-: | :--- | :-: | :--- | :--- |
 | M1 | **Spacetime inequality in spherical symmetry**, with $K \ne 0$, and what equality forces | sharp | dominant energy condition, apparent-horizon boundary, no future- or past-trapped sphere outside, $K$ decays | [`Spherical`](PenroseInequality/Spherical.lean) `penrose`, `rigidity` |
 | M2 | Schwarzschild attains equality. A flat Schwarzschild slice has $M = 0$ and $A = 16\pi m^2$, so **the decay of $K$ cannot be dropped** | exact | none | [`Schwarzschild`](PenroseInequality/Schwarzschild.lean) |
-| M3 | **Any number of black holes, any masses** (Brill–Lindquist data, $K = 0$) | sharp | pairwise coordinate distance at least $M$ | [`Separated`](PenroseInequality/Separated.lean) `brillLindquist_penrose_of_two` |
+| M3 | **Any number of black holes, any masses** (Brill–Lindquist data, $K = 0$) | sharp | pairwise coordinate distance at least $0.61M$ | [`CloseSeparated`](PenroseInequality/CloseSeparated.lean) `brillLindquist_penrose_of_close`; shorter proof at distance $M$ in [`Separated`](PenroseInequality/Separated.lean) |
 | M3′ | **The same at any distance: no separation condition** | $\sqrt{243/128} < 1.378$ on $M$, **not sharp** | positive masses only | [`AnyDistance`](PenroseInequality/AnyDistance.lean) `brillLindquist_penrose_any_distance` |
 | M7 | **Any number of punctures at any distance, with $K \ne 0$ allowed** (maximal conformally flat data) | $49/48 < 1.021$ on $M$, **not sharp** | positive masses; source $\rho = -\Delta\psi \ge 0$ bounded and integrable | [`Punctures`](PenroseInequality/Punctures.lean) `puncture_penrose_near_sharp` |
 | M8 | **A tight cluster on a line**: any number of holes, any masses | sharp | on an axis through the centre of mass, within $M/80$ of it | [`TightCluster`](PenroseInequality/TightCluster.lean) `tight_cluster_penrose` |
@@ -28,14 +28,15 @@ audited with `#print axioms`.
 | M5 | A radial Jang graph with finite slope at one sphere never blows up further out, as long as the spheres there are untrapped. Going inwards, nothing is claimed | – | spherical symmetry | [`Jang`](PenroseInequality/Jang.lean) `jang_abs_lt_one` |
 | M6 | Near Schwarzschild, the least area drops by $8\varepsilon^2\frac{(l-1)(l+2)}{l^2+l+1}$ (units $4\pi S^2$) | second order | the quadratic form is derived on paper and checked numerically; only its algebra is in Lean | [`SecondVariation`](PenroseInequality/SecondVariation.lean) |
 
-**Proved on paper, not in Lean yet** ([write-up](docs/WRITEUP.md), M11 and M12), for Brill–Lindquist data with the sharp constant:
-any holes at pairwise distance at least $0.61M$, and any cluster, of any shape, within $M/16$ of its centre of mass.
+**Proved on paper, not in Lean yet** ([write-up](docs/WRITEUP.md), M12), for Brill–Lindquist data with the sharp constant:
+any cluster, of any shape, within $M/16$ of its centre of mass.
 
 **No area hypothesis.** For M3, M7, M9 and M10, $A$ is a defined quantity,
 [`enclosingArea`](PenroseInequality/EnclosingArea.lean): the infimum of the outer Minkowski content in the metric
 $\psi^4\delta$ over compact sets that contain a neighbourhood of every puncture. The coarea inequality it has to
 satisfy is proved in Lean, and so is its exact value $16\pi M^2$ for one hole. The final statements are in
-[`Unconditional`](PenroseInequality/Unconditional.lean) and
+[`Unconditional`](PenroseInequality/Unconditional.lean),
+[`CloseSeparated`](PenroseInequality/CloseSeparated.lean) and
 [`EnclosingPenrose`](PenroseInequality/EnclosingPenrose.lean).
 
 M7 contains M3′ with a better constant. Two of its ingredients are not in Mathlib and may be useful

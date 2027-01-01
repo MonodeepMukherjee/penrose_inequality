@@ -146,7 +146,7 @@ For any trace `τ` of `K`, `ρ = -Δψ = Rψ⁵/8` and `R = 16πμ + |σ|² - (2
 
 ## M11. Separation 0.61 M, sharp constant
 
-**On paper, not in Lean.** `K = 0`, `S = Σαᵢ = 1`, `k = 61/50`, and all distances are at least `k` (that is `0.61 M`).
+**In Lean:** `brillLindquist_penrose_of_close`. `K = 0`, `S = Σαᵢ = 1`, `k = 61/50`, and all distances are at least `k` (that is `0.61 M`).
 Take spheres of radius `rᵢ = αᵢ/(1 + (1 - αᵢ)/k)` around `cᵢ`. As `rᵢ ≤ αᵢ`, they are disjoint. Write `⟨·⟩` for the mean over a sphere.
 
 1. Fix `i`, and put `x = αᵢ`, `B = 1 - x`, `r = rᵢ`, `a = 1 + x/r`, `ρⱼ = |· - cⱼ|`. On the sphere,
@@ -159,6 +159,9 @@ Take spheres of radius `rᵢ = αᵢ/(1 + (1 - αᵢ)/k)` around `cᵢ`. As `r�
    checked in exact arithmetic by [`sharp_certificates.py`](../scripts/sharp_certificates.py).
 4. As in M3: if all `αᵢ ≤ 1/2`, then `Σg(αᵢ) ≤ Σαᵢ = 1`. Otherwise one is `1 - y` with `y < 1/2`, the others
    contribute at most `g(y)`, and `g(y) + g(1 - y) < 1`.
+
+Lean follows steps 1 and 2, with the means computed from Archimedes' formula `∫F(⟨ω,e⟩) = 2π∫₋₁¹F`. For steps 3 and 4 it
+bounds `g(x)/x` by a quadratic polynomial, which leaves simpler inequalities.
 
 These radii fail just below `1.215 S` numerically.
 
