@@ -41,6 +41,19 @@ example {ι : Type*} [Fintype ι] (α : ι → ℝ) (c : ι → E3) :
 #print axioms brillLindquist_penrose
 #print axioms brillLindquist_mass
 
+/-! ### M3'. Any number of black holes at any distance, constant `√(243 / 128) < 1.378` -/
+
+example {ι : Type*} [Fintype ι] [Nonempty ι] (α : ι → ℝ) (c : ι → E3) (hα : ∀ i, 0 < α i)
+    (A : ℝ)
+    (floor : ∀ f : E3 → ℝ, (∃ K, LipschitzWith K f) → HasCompactSupport f →
+      (∀ i, ∀ᶠ x in 𝓝 (c i), f x = 1) →
+      ENNReal.ofReal A ≤ ∫⁻ x, ENNReal.ofReal
+        ((1 + ∑ i, α i / ‖x - c i‖) ^ 4 * ‖fderiv ℝ f x‖)) :
+    √(A / (16 * π)) ≤ √(243 / 128) * (2 * ∑ i, α i) :=
+  brillLindquist_penrose_any_distance hα floor (brillLindquist_mass α c)
+#print axioms brillLindquist_penrose_any_distance
+#print axioms sqrt_constant_lt
+
 /-! ### M4. From one component to `n`: the constant `1 / √n` -/
 
 #print axioms penroseMass_sum_le_sqrt_card
