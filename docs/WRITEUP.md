@@ -144,6 +144,44 @@ For any trace `τ` of `K`, `ρ = -Δψ = Rψ⁵/8` and `R = 16πμ + |σ|² - (2
 `q = τ²ψ⁵/12`. Let `ψ⁺` be `ψ` plus the Newton potential of `q/4π`. Then `ψ ≤ ψ⁺`, and `ψ⁺` is as in M7 with energy
 `M + (1/2π)∫q`. The proof of M7 for `ψ⁺` bounds `∫ψ⁴|∇f| ≤ ∫(ψ⁺)⁴|∇f|`.
 
+## M11. Separation 0.61 M, sharp constant
+
+**On paper, not in Lean.** `K = 0`, `S = Σαᵢ = 1`, `k = 61/50`, and all distances are at least `k` (that is `0.61 M`).
+Take spheres of radius `rᵢ = αᵢ/(1 + (1 - αᵢ)/k)` around `cᵢ`. As `rᵢ ≤ αᵢ`, they are disjoint. Write `⟨·⟩` for the mean over a sphere.
+
+1. Fix `i`, and put `x = αᵢ`, `B = 1 - x`, `r = rᵢ`, `a = 1 + x/r`, `ρⱼ = |· - cⱼ|`. On the sphere,
+   `ψ = Σ_{j≠i} (αⱼ/B)(a + B/ρⱼ)`. By convexity of `t⁴`, `⟨ψ⁴⟩ ≤ maxⱼ ⟨(a + B/ρⱼ)⁴⟩`.
+2. For a point at distance `d > r` and `z = r/d`, the means of `ρ⁻¹, ρ⁻², ρ⁻³, ρ⁻⁴` are
+   `1/d`, `artanh(z)/(z d²)`, `1/(d³(1 - z²))`, `1/(d⁴(1 - z²)²)`. All decrease in `d`, so take `d = k`.
+   Also `artanh(z)/z ≤ 1 + z²/(3(1 - z²))`.
+3. So the area of sphere `i` is at most `64π g(x)` with `g` rational. On `(0, 1/2]`: `g(x) ≤ x`, `g(x)/x`
+   increases, and `g(x) + g(1 - x) < 1`. Each reduces to a polynomial with positive Bernstein coefficients,
+   checked in exact arithmetic by [`sharp_certificates.py`](../scripts/sharp_certificates.py).
+4. As in M3: if all `αᵢ ≤ 1/2`, then `Σg(αᵢ) ≤ Σαᵢ = 1`. Otherwise one is `1 - y` with `y < 1/2`, the others
+   contribute at most `g(y)`, and `g(y) + g(1 - y) < 1`.
+
+These radii fail just below `1.215 S` numerically.
+
+## M12. Tight clusters of any shape, sharp constant
+
+**On paper, not in Lean.** `K = 0`, `S = 1`, centre of mass `0`, and `|cᵢ| ≤ δ = 1/8`. This covers every cluster of
+diameter at most `S/8 = M/16`, because the centre of mass lies in the convex hull. For unit `θ` let
+
+    h(θ) = Σαᵢ(1/|θ - cᵢ| - 1),    w(θ) = 2∫₀¹ Σαᵢ(1/|θ - tcᵢ| - 1) dt,    surface r = e^{w(θ)}.
+
+1. `h = Σ_{l≥2} h_l` with `h_l = Σαᵢ|cᵢ|ˡ P_l(θ·cᵢ/|cᵢ|)`; degree 1 vanishes by the choice of centre. On degree `l`,
+   `w = 2h/(l + 1)`, near the optimal shift of M6. Let `N² = ⟨h²⟩`.
+2. `area/4π = ⟨X⁴√(1 + |∇w|²)⟩ ≤ ⟨X⁴(1 + |∇w|²/2)⟩`, where `X = 2cosh(w/2) + Σe^{-(l+1/2)w}h_l`.
+3. Expand `X = 2 + h + w²/4 + wg₁ + …` with `g₁ = -Σ(l + 1/2)h_l`. The linear term `32⟨h⟩` is 0. The quadratic part
+   `⟨8w² + 8|∇w|² + 32wg₁ + 24h²⟩` has on degree `l` the factor
+
+       -8(l - 1)(l + 3)/(l + 1)² ≤ -40/9.
+
+4. With `⟨w²⟩ ≤ (4/9)N²`, `⟨|∇w|²⟩ ≤ 4N²` and sup bounds for `h, w, g₁` in terms of `δ`, all remaining terms are at most
+   `3.947 N²` at `δ = 1/8`. The script above checks this in rational arithmetic.
+
+So `area ≤ 4π(16 - 0.49N²) ≤ 64π = 16πM²`. The surface encloses the punctures because `e^w > δ`.
+
 ## M5. A barrier for the Jang equation
 
 `v = f'/√(1 + f'²)` solves `∂ₛv = (1 - v²)κ + 2p/ρ - 2hv/ρ`. Where `v = 1`, the right side is

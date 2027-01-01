@@ -28,6 +28,9 @@ audited with `#print axioms`.
 | M5 | A radial Jang graph with finite slope at one sphere never blows up further out, as long as the spheres there are untrapped. Going inwards, nothing is claimed | – | spherical symmetry | [`Jang`](PenroseInequality/Jang.lean) `jang_abs_lt_one` |
 | M6 | Near Schwarzschild, the least area drops by $8\varepsilon^2\frac{(l-1)(l+2)}{l^2+l+1}$ (units $4\pi S^2$) | second order | the quadratic form is derived on paper and checked numerically; only its algebra is in Lean | [`SecondVariation`](PenroseInequality/SecondVariation.lean) |
 
+**Proved on paper, not in Lean yet** ([write-up](docs/WRITEUP.md), M11 and M12), for Brill–Lindquist data with the sharp constant:
+any holes at pairwise distance at least $0.61M$, and any cluster, of any shape, within $M/16$ of its centre of mass.
+
 **No area hypothesis.** For M3, M7, M9 and M10, $A$ is a defined quantity,
 [`enclosingArea`](PenroseInequality/EnclosingArea.lean): the infimum of the outer Minkowski content in the metric
 $\psi^4\delta$ over compact sets that contain a neighbourhood of every puncture. The coarea inequality it has to
@@ -118,6 +121,7 @@ Each script takes seconds and fails if its check fails.
 | [`second_variation.py`](scripts/second_variation.py) | The quadratic form of M6 agrees with the exact area |
 | [`near_sharp.py`](scripts/near_sharp.py) | The flux identity, volume bound and final bound of M7, with $K = 0$, on 60 random clusters of up to 8 holes: no violation beyond sampling error |
 | [`boosted_puncture.py`](scripts/boosted_puncture.py) | One boosted puncture, $K \ne 0$, $\lvert P\rvert/E$ up to 0.90: the inequalities of M9 between $E$, $P$ and the bare mass hold |
+| [`sharp_certificates.py`](scripts/sharp_certificates.py) | Exact rational certificates for the last steps of M11 and M12, and 200 random configurations: no violation |
 | [`atg_clusters.py`](scripts/atg_clusters.py) | Multipole formula for tight clusters against quadrature; 300 random clusters, no violation |
 | [`atg_series.py`](scripts/atg_series.py) | Exact rational area series of two merging holes, matched to 6 independent areas |
 
