@@ -1,4 +1,4 @@
-"""Numerical check of every step of the 49/48 bound, on random clusters of 1 to 8 punctures.
+"""Numerical check of the flux, volume and final bounds in the 49/48 proof, on random clusters of 1 to 8 punctures.
 
 Units: S = sum alpha = 1, u = sum alpha_i / |x - c_i|, psi = 1 + u. The test function is
 f = F(u), F' = (1 + z)^-8 / I on z >= 3/4, I = (4/7)^7 / 7. Integrals over R^3 by randomized

@@ -107,6 +107,45 @@ theorem exists_layer_le (hS : 0 < S) (hμ : μ.real univ = S) {η : ℝ} (hη : 
         gcongr
         linarith
 
+/-- The floor property, tested on a layer of the smoothed potential. -/
+theorem floor_le_layer {ι : Type*} {ψ : E3 → ℝ} {c : ι → E3} {A a b d ε : ℝ} {g : ℝ → ℝ}
+    (hA : IsCoareaFloor ψ c A) (hψ : ∀ x, 0 ≤ ψ x) (hd : 0 < d) (hg : IsDensity g a b)
+    (hε : 0 < ε) (hnear : ∀ i, b < pot μ d (c i))
+    (hle : ∀ x, pot μ d x < b → ψ x ≤ (1 + ε) * (1 + pot μ d x)) :
+    A ≤ (1 + ε) ^ 4 * ∫ x, (1 + pot μ d x) ^ 4 * ‖fderiv ℝ (layer μ d g a) x‖ := by
+  have hv := continuous_pot (μ := μ) hd
+  have hcd := contDiff_layer (μ := μ) hd hg
+  have hcs := hasCompactSupport_layer (μ := μ) hd hg
+  have hf := hA (layer μ d g a)
+    (ContDiff.lipschitzWith_of_hasCompactSupport hcs hcd one_ne_zero) hcs
+    fun i => by
+      filter_upwards [hv.continuousAt.eventually_const_lt (hnear i)] with x hx
+      exact hg.eq_one hx.le
+  have hi : Integrable fun x =>
+      (1 + pot μ d x) ^ 4 * ‖fderiv ℝ (layer μ d g a) x‖ :=
+    (((continuous_const.add hv).pow 4).mul
+      (hcd.continuous_fderiv one_ne_zero).norm).integrable_of_hasCompactSupport
+      ((hcs.fderiv (𝕜 := ℝ)).norm.mul_left)
+  have hp : ∀ x, 0 ≤ (1 + ε) ^ 4
+      * ((1 + pot μ d x) ^ 4 * ‖fderiv ℝ (layer μ d g a) x‖) := fun x => by
+    have := pot_nonneg (μ := μ) hd x
+    positivity
+  have h3 : ENNReal.ofReal A ≤ ENNReal.ofReal ((1 + ε) ^ 4
+      * ∫ x, (1 + pot μ d x) ^ 4 * ‖fderiv ℝ (layer μ d g a) x‖) := by
+    rw [← integral_const_mul, ofReal_integral_eq_lintegral_ofReal (hi.const_mul _)
+      (Eventually.of_forall hp)]
+    refine hf.trans (lintegral_mono fun x => ENNReal.ofReal_le_ofReal ?_)
+    rcases lt_or_ge (pot μ d x) b with hx | hx
+    · rw [← mul_assoc, ← mul_pow]
+      have := hψ x
+      gcongr
+      exact hle x hx
+    · rw [norm_fderiv_layer hd hg, hg.high _ hx]
+      simp
+  have hI : 0 ≤ ∫ x, (1 + pot μ d x) ^ 4 * ‖fderiv ℝ (layer μ d g a) x‖ :=
+    integral_nonneg fun x => by positivity
+  rwa [ENNReal.ofReal_le_ofReal_iff (by positivity)] at h3
+
 /-- **Area bound with constant `49 / 48`** for a conformal factor approximated by smoothed
 potentials of a positive measure of mass `S`. -/
 theorem area_le_of_approx {ι : Type*} {ψ : E3 → ℝ} {c : ι → E3} {A : ℝ}
@@ -124,38 +163,7 @@ theorem area_le_of_approx {ι : Type*} {ψ : E3 → ℝ} {c : ι → E3} {A : �
     have h2 : ∀ ε, 0 < ε → cutMass η * A ^ 2 ≤ ((1 + ε) ^ 4) ^ 2 * R := by
       intro ε hε
       obtain ⟨d, hd, hnear, hle⟩ := happ (1 / η) ε (by positivity) hε
-      have hv := continuous_pot (μ := μ) hd
-      have hcd := contDiff_layer (μ := μ) hd hg
-      have hcs := hasCompactSupport_layer (μ := μ) hd hg
-      have hf := hA (layer μ d g (3 / 4))
-        (ContDiff.lipschitzWith_of_hasCompactSupport hcs hcd one_ne_zero) hcs
-        fun i => by
-          filter_upwards [hv.continuousAt.eventually_const_lt (hnear i)] with x hx
-          exact hg.eq_one hx.le
-      have hi : Integrable fun x =>
-          (1 + pot μ d x) ^ 4 * ‖fderiv ℝ (layer μ d g (3 / 4)) x‖ :=
-        (((continuous_const.add hv).pow 4).mul
-          (hcd.continuous_fderiv one_ne_zero).norm).integrable_of_hasCompactSupport
-          ((hcs.fderiv (𝕜 := ℝ)).norm.mul_left)
-      have hp : ∀ x, 0 ≤ (1 + ε) ^ 4
-          * ((1 + pot μ d x) ^ 4 * ‖fderiv ℝ (layer μ d g (3 / 4)) x‖) := fun x => by
-        have := pot_nonneg (μ := μ) hd x
-        positivity
-      have h3 : ENNReal.ofReal A ≤ ENNReal.ofReal ((1 + ε) ^ 4
-          * ∫ x, (1 + pot μ d x) ^ 4 * ‖fderiv ℝ (layer μ d g (3 / 4)) x‖) := by
-        rw [← integral_const_mul, ofReal_integral_eq_lintegral_ofReal (hi.const_mul _)
-          (Eventually.of_forall hp)]
-        refine hf.trans (lintegral_mono fun x => ENNReal.ofReal_le_ofReal ?_)
-        rcases lt_or_ge (pot μ d x) (1 / η) with hx | hx
-        · rw [← mul_assoc, ← mul_pow]
-          have := hψ x
-          gcongr
-          exact hle x hx
-        · rw [norm_fderiv_layer hd hg, hg.high _ hx]
-          simp
-      have hI : 0 ≤ ∫ x, (1 + pot μ d x) ^ 4 * ‖fderiv ℝ (layer μ d g (3 / 4)) x‖ :=
-        integral_nonneg fun x => by positivity
-      rw [ENNReal.ofReal_le_ofReal_iff (by positivity)] at h3
+      have h3 := floor_le_layer hA hψ hd hg hε hnear hle
       have h4 := pow_le_pow_left₀ h0.le h3 2
       calc cutMass η * A ^ 2 ≤ cutMass η * _ := mul_le_mul_of_nonneg_left h4 hJ.le
         _ = ((1 + ε) ^ 4) ^ 2 * (cutMass η * (∫ x, (1 + pot μ d x) ^ 4

@@ -156,10 +156,11 @@ theorem flux_layer_le (hd : 0 < d) (hg : IsDensity g a b) :
   simp only [(hasFDerivAt_layer hd hg x).fderiv]
   simp
 
-/-- **The basic estimate**: flux bound plus Cauchy–Schwarz. -/
-theorem sq_integral_layer_le (hd : 0 < d) (hg : IsDensity g a b) {W : ℝ → ℝ}
-    (hW : Continuous W) {C : ℝ} (hC : ∀ z, 0 ≤ z → W z ^ 2 * g z ≤ C) :
-    (∫ x, W (pot μ d x) * ‖fderiv ℝ (layer μ d g a) x‖) ^ 2 ≤ 4 * π * μ.real univ
+/-- Cauchy–Schwarz on a layer, for any bound `Φ` of the flux. -/
+theorem sq_integral_layer_le_of_flux (hd : 0 < d) (hg : IsDensity g a b) {W : ℝ → ℝ}
+    (hW : Continuous W) {C Φ : ℝ} (hC : ∀ z, 0 ≤ z → W z ^ 2 * g z ≤ C)
+    (hΦ : ∫ x, g (pot μ d x) * ‖potField μ d x‖ ^ 2 ≤ Φ) :
+    (∫ x, W (pot μ d x) * ‖fderiv ℝ (layer μ d g a) x‖) ^ 2 ≤ Φ
       * (C * (volume.real {x | a ≤ pot μ d x} - volume.real {x | b ≤ pot μ d x})) := by
   have hv := continuous_pot (μ := μ) hd
   have hF := continuous_potField (μ := μ) hd
@@ -211,11 +212,19 @@ theorem sq_integral_layer_le (hd : 0 < d) (hg : IsDensity g a b) {W : ℝ → �
   have h3 : 0 ≤ ∫ x, W (pot μ d x) ^ 2 * g (pot μ d x) :=
     integral_nonneg fun x => mul_nonneg (sq_nonneg _) (hg.nonneg _)
   calc _ ≤ _ := h
-    _ ≤ (∫ x, W (pot μ d x) ^ 2 * g (pot μ d x)) * (4 * π * μ.real univ) :=
-        mul_le_mul_of_nonneg_left (flux_layer_le hd hg) h3
+    _ ≤ (∫ x, W (pot μ d x) ^ 2 * g (pot μ d x)) * Φ :=
+        mul_le_mul_of_nonneg_left hΦ h3
     _ ≤ _ := by
         rw [mul_comm]
-        exact mul_le_mul_of_nonneg_left h2 (by positivity)
+        exact mul_le_mul_of_nonneg_left h2 ((integral_nonneg fun x =>
+          mul_nonneg (hg.nonneg _) (sq_nonneg _)).trans hΦ)
+
+/-- **The basic estimate**: flux bound plus Cauchy–Schwarz. -/
+theorem sq_integral_layer_le (hd : 0 < d) (hg : IsDensity g a b) {W : ℝ → ℝ}
+    (hW : Continuous W) {C : ℝ} (hC : ∀ z, 0 ≤ z → W z ^ 2 * g z ≤ C) :
+    (∫ x, W (pot μ d x) * ‖fderiv ℝ (layer μ d g a) x‖) ^ 2 ≤ 4 * π * μ.real univ
+      * (C * (volume.real {x | a ≤ pot μ d x} - volume.real {x | b ≤ pot μ d x})) :=
+  sq_integral_layer_le_of_flux hd hg hW hC (flux_layer_le hd hg)
 
 end
 

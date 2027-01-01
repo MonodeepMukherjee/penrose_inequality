@@ -88,6 +88,67 @@ example {ι : Type*} [Fintype ι] [Nonempty ι] (α z : ι → ℝ) (hα : ∀ i
 #print axioms exists_dvd_stability_iff
 #print axioms det_hankel
 
+/-! ### M3 and M7 for the defined least enclosing area: no area hypothesis
+
+`enclosingArea ψ c` is the infimum of `liminf (1 / h) ∫_{K_h - K} ψ⁴` over compact `K` that contain a
+neighbourhood of every puncture, where `K_h` is the closed `h`-neighbourhood of `K`. -/
+
+example {ι : Type*} (ψ : E3 → ℝ) (c : ι → E3) : enclosingArea ψ c
+    = (⨅ (K : Set E3) (_ : IsCompact K ∧ ∀ i, K ∈ 𝓝 (c i)), liminf (fun h : ℝ =>
+      (∫⁻ x in Metric.cthickening h K \ K, ENNReal.ofReal (ψ x ^ 4)) / ENNReal.ofReal h)
+        (𝓝[>] 0)).toReal := rfl
+
+example {ι : Type*} [Fintype ι] [Nonempty ι] (α : ι → ℝ) (c : ι → E3) (hα : ∀ i, 0 < α i)
+    (far : ∀ i j, i ≠ j → 2 * ∑ k, α k ≤ dist (c i) (c j)) :
+    √(enclosingArea (fun x => 1 + ∑ i, α i / ‖x - c i‖) c / (16 * π)) ≤ 2 * ∑ i, α i :=
+  brillLindquist_penrose_of_two_enclosingArea hα far (brillLindquist_mass α c)
+
+example {ι : Type*} [Fintype ι] [Nonempty ι] (α : ι → ℝ) (c : ι → E3) (hα : ∀ i, 0 < α i) :
+    √(enclosingArea (fun x => 1 + ∑ i, α i / ‖x - c i‖) c / (16 * π))
+      ≤ 49 / 48 * (2 * ∑ i, α i) :=
+  brillLindquist_penrose_enclosingArea hα (brillLindquist_mass α c)
+#print axioms brillLindquist_penrose_of_two_enclosingArea
+#print axioms brillLindquist_penrose_enclosingArea
+#print axioms puncture_penrose_enclosingArea
+#print axioms enclosingArea_schwarzschild
+
+/-! ### M9. Energy, momentum and bare mass; area and momentum
+
+`hH` is the Hamiltonian constraint with nonnegative energy density, `hP` the weak momentum
+constraint, which defines `P`. -/
+
+example {ι : Type*} [Fintype ι] [Nonempty ι] (α : ι → ℝ) (c : ι → E3) (ρ : E3 → ℝ) (B M : ℝ)
+    (hα : ∀ i, 0 < α i) (h0 : ∀ y, 0 ≤ ρ y) (hB : ∀ y, ρ y ≤ B) (hi : MeasureTheory.Integrable ρ)
+    (Ab : E3 → Matrix (Fin 3) (Fin 3) ℝ) (P : E3)
+    (hsym : ∀ x, (Ab x).IsSymm) (htr : ∀ x, (Ab x).trace = 0)
+    (hH : ∀ x, (∀ i, x ≠ c i) →
+      ∑ i, ∑ j, Ab x i j ^ 2 ≤ 8 * ρ x * punctureFactor α c ρ x ^ 7)
+    (hP : ∀ f : E3 → ℝ, ContDiff ℝ 1 f → HasCompactSupport f →
+      (∀ i, ∀ᶠ x in 𝓝 (c i), f x = 1) → ∀ e : E3,
+      ∫ x, ∑ i, ∑ j, Ab x i j * fderiv ℝ f x (EuclideanSpace.single i 1) * e j
+        = -(8 * π * ∑ j, P j * e j))
+    (adm : HasConformalMass (punctureFactor α c ρ) M) :
+    (2 * ∑ i, α i) ^ 2 + ‖P‖ ^ 2 ≤ M ^ 2 ∧
+    √(enclosingArea (punctureFactor α c ρ) c / (16 * π)) ^ 8
+      ≤ (49 / 48) ^ 8 * (M ^ 6 * (M ^ 2 - (1 - (4 / 7) ^ 6) * ‖P‖ ^ 2)) :=
+  ⟨bareMass_momentum_le hα h0 hB hi hsym htr hH hP adm,
+    puncture_penrose_momentum_enclosingArea hα h0 hB hi hsym htr hH hP adm⟩
+#print axioms bareMass_momentum_le
+#print axioms puncture_penrose_momentum_enclosingArea
+
+/-! ### M10. Scalar curvature of either sign, with a penalty -/
+
+example {ι : Type*} [Fintype ι] [Nonempty ι] (α : ι → ℝ) (c : ι → E3) (ρ q : E3 → ℝ)
+    (B R M : ℝ) (hα : ∀ i, 0 < α i) (hr : ∀ y, 0 ≤ ρ y + q y) (hrB : ∀ y, ρ y + q y ≤ B)
+    (hi : MeasureTheory.Integrable ρ) (h0 : ∀ y, 0 ≤ q y) (hB : ∀ y, q y ≤ B)
+    (hq : MeasureTheory.Integrable q) (hR : ∀ y, R < ‖y‖ → q y = 0)
+    (hψ : ∀ x, 0 ≤ punctureFactor α c ρ x)
+    (adm : HasConformalMass (punctureFactor α c ρ) M) :
+    √(enclosingArea (punctureFactor α c ρ) c / (16 * π))
+      ≤ 49 / 48 * (M + (2 * π)⁻¹ * ∫ y, q y) :=
+  nonmaximal_penrose_enclosingArea hα hr hrB hi h0 hB hq hR hψ adm
+#print axioms nonmaximal_penrose_enclosingArea
+
 /-! ### M4. From one component to `n`: the constant `1 / √n` -/
 
 #print axioms penroseMass_sum_le_sqrt_card

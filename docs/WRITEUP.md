@@ -16,24 +16,33 @@ does not tend to 0, and the ADM mass of the flat metric is 0.
 
 ## M3. Separated black holes
 
-`ψ = 1 + Σ αᵢ/|x - cᵢ|` and `S = Σ αᵢ`, so `M = 2S`. Suppose all distances are at least `3S`.
-On the sphere `|x - cᵢ| = αᵢ`, the i-th term is 1 and each other distance is at least
-`3S - αᵢ ≥ 2S`. With `x = αᵢ/S`,
+`ψ = 1 + Σ αᵢ/|x - cᵢ|` and `S = Σ αᵢ`, so `M = 2S`. Suppose all distances are at least `2S = M`.
+On the sphere `|x - cᵢ| = αᵢ`, the i-th term is 1 and each other distance is at least `2S - αᵢ`.
+With `x = αᵢ/S`,
 
-    ψ ≤ 2 + (S - αᵢ)/(2S) = 2(1 + (1 - x)/4),
-    area ≤ 4π αᵢ² · 16 (1 + (1 - x)/4)⁴ = 64π S αᵢ · x(1 + (1 - x)/4)⁴.
+    ψ ≤ 2 + (1 - x)/(2 - x),    area ≤ 64π S² · x h(x),    h(x) = x((5 - 3x)/(2(2 - x)))⁴.
 
-By AM–GM for the five numbers `x` and four copies of `1 + (1 - x)/4`, whose sum is 5, the last
-factor is at most 1. Summing over `i` gives `64π S² = 16π M²`. The spheres are disjoint and
-enclose every puncture, so the least enclosing area is no larger.
+It remains to show `Σ xᵢ h(xᵢ) ≤ 1` when `Σ xᵢ = 1`. On `[0, 1/2]`, `h` is increasing and
+`h(1/2) < 1`. If all `xᵢ ≤ 1/2`, the sum is at most `h(1/2) < 1`. Otherwise one of them is `1 - y` with
+`y < 1/2`, the others contribute at most `y h(y)`, and
 
-In this argument the constant 3 is optimal: a distance `κS` replaces 1/4 by `c = 1/(2(κ-1))`,
-and the derivative at `x = 1` requires `c ≤ 1/4`. The theorem itself should hold at any distance.
+    1 - y h(y) - (1 - y) h(1 - y) = y² p(y) / (16 (1 + y)⁴ (2 - y)⁴),
+    p(y) = 271 + 152y - 1228y² - 88y³ + 1994y⁴ - 712y⁵ - 1037y⁶ + 810y⁷ - 162y⁸ > 0 on [0, 1/2].
+
+The spheres are disjoint and enclose every puncture, so the least enclosing area is no larger.
+
+With these spheres and this bound for `ψ` the distance `2S` is best possible: at `1.99S` the bound fails
+numerically. Other radii do better on paper. The inequality itself should hold at any distance.
 
 ## M3′. Any distance
 
 Let `u = ψ - 1`, `S = Σ αᵢ`, `M = 2S`. For a Lipschitz `f` with compact support and `f = 1` near the
-punctures, almost every level set encloses them, so the coarea formula gives `A ≤ ∫ ψ⁴|∇f|`.
+punctures, almost every level set encloses them, so the coarea formula gives `A ≤ ∫ ψ⁴|∇f|`
+(mollify `f` first; by Sard's theorem almost every level set is then a smooth surface).
+
+In Lean the least area is *defined* as the infimum, over compact neighbourhoods `K` of the punctures, of
+`liminf (1/h)∫ψ⁴` over the points outside `K` within `h` of it, as `h → 0`. The inequality `A ≤ ∫ψ⁴|∇f|` is then proved directly: compare `f` with
+its supremum over balls of radius `h`, and use Tonelli, Fatou and Rademacher's theorem.
 
 **Test function.** Take `f = F(u)` with `F = 0` for `u ≤ 1/2`, `F = 1` for `u ≥ T`, and
 `F'(u) = (3/D)(1 + u)⁻⁴` between, where `D = (3/2)⁻³ - (1 + T)⁻³`. The weight cancels:
@@ -97,7 +106,43 @@ the term linear in the potential vanishes by the mean value property. What remai
 
     (1/2π)·area ≤ 32 + q²(-64/35 + (48/7)l² + 3/2),   |l| ≤ 1/40,
 
-where `3/2` bounds all errors. The bracket is negative, so `area ≤ 64πS² = 16πM²`.
+where `l = Σ aᵢζᵢ³/q` here, and `3/2` bounds all errors. The bracket is negative, so `area ≤ 64πS² = 16πM²`.
+
+## M9. Energy, momentum and bare mass
+
+Maximal data `(ψ⁴δ, ψ⁻²Ā)` with `ψ = 1 + u` as in M7. The Hamiltonian constraint with `μ ≥ 0` gives
+`|Ā|² ≤ 8ρψ⁷`. Without matter current `div Ā = 0` off the punctures, so for `f` with compact support and
+`f = 1` near them, `∫ Ā(∇f, e) = -8π⟨P, e⟩`.
+
+Let `N(t) = Σαᵢ + (1/4π)∫_{u > t} ρ`. It decreases from at most `S` to `Σαᵢ`. Fix `0 < a < b` and take
+`f = ∫ₐᵘ g` with `g ≥ 0` supported in `[a, b]`, `∫g = 1`.
+
+1. A trace-free symmetric 3×3 matrix satisfies `|Ān|² ≤ (2/3)|Ā|²`. By Cauchy–Schwarz,
+   `64π²|P|² ≤ (2/3) · ∫_{a<u<b}|Ā|²ψ⁻⁷ · ∫ g(u)²ψ⁷|∇u|²`.
+2. The first integral is at most `32π(N(a) - N(b))`.
+3. The flux of `∇u` counts only the mass above level `a`, so the second is at most `4πN(a)∫g²(1+z)⁷dz`.
+4. With `g` close to a multiple of `(1+z)⁻⁷`,
+
+       |P|² ((1+a)⁻⁶ - (1+b)⁻⁶) ≤ 8 N(a)(N(a) - N(b)).
+
+5. Cut `[0, t]` into thin bands. Each lowers `N²` by at least `(|P|²/4)·Δ(-(1+z)⁻⁶)` up to a second-order error, so
+
+       4N(t)² + |P|²(1 - (1+t)⁻⁶) ≤ 4S² ≤ M².
+
+As `t → ∞`, `(2Σαᵢ)² + |P|² ≤ M²`. In particular `M > |P|`.
+
+**Area.** In step 5 of M7, bound the flux by `4πN(3/4)` instead of `4πS`. Then
+`A² ≤ (49/48)⁴(64π)² S³ N(3/4)`. Since `4N(3/4)² ≤ M² - θ|P|²` with `θ = 1 - (4/7)⁶`,
+
+    (A/16π)⁴ ≤ (49/48)⁸ M⁶ (M² - θ|P|²).
+
+In Lean, `u` is replaced by the smoothed potential of M7. Step 3 then needs that smoothing changes `ρ` little in `L¹`.
+
+## M10. Scalar curvature of either sign
+
+For any trace `τ` of `K`, `ρ = -Δψ = Rψ⁵/8` and `R = 16πμ + |σ|² - (2/3)τ² ≥ -(2/3)τ²`, so `ρ + q ≥ 0` for
+`q = τ²ψ⁵/12`. Let `ψ⁺` be `ψ` plus the Newton potential of `q/4π`. Then `ψ ≤ ψ⁺`, and `ψ⁺` is as in M7 with energy
+`M + (1/2π)∫q`. The proof of M7 for `ψ⁺` bounds `∫ψ⁴|∇f| ≤ ∫(ψ⁺)⁴|∇f|`.
 
 ## M5. A barrier for the Jang equation
 

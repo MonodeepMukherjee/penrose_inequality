@@ -16,8 +16,9 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 # A tight cluster of black holes on a line: the sharp inequality
 
 Any number of Brill–Lindquist holes with any masses, on a line through their centre of mass and
-within `S / 40 = M / 80` of it, where `S = ∑ α` and `M = 2 S`. Round spheres and level sets of
-`ψ` have too much area here. The surface of revolution `r = S (1 + (5 / 7) q P₂(cos θ))`, where
+within `S / 40 = M / 80` of it, where `S = ∑ α` and `M = 2 S`. The round sphere `r = S` has too
+much area here, and for some mass ratios (for example 1 : 9) so does every level set of `ψ`.
+The surface of revolution `r = S (1 + (5 / 7) q P₂(cos θ))`, where
 `q = ∑ αᵢ zᵢ² / S³` is the quadrupole moment, has area at most `16π M²`. The factor `5 / 7` is the
 optimal shift `(2 l + 1) / (l² + l + 1)` at `l = 2`.
 

@@ -287,9 +287,8 @@ theorem integrable_fderiv_mul (hf : ContDiff ℝ 1 f) (hs : HasCompactSupport f)
   exact (hs.fderiv_apply (𝕜 := ℝ) v).mul_right
 
 /-- Integration by parts against the field of one source. -/
-theorem flux_one_le (hd : 0 < d) (hf : ContDiff ℝ 1 f) (hs : HasCompactSupport f)
-    (h1 : ∀ x, f x ≤ 1) (y : E3) :
-    ∫ x, -(fderiv ℝ f x (plumField d (x - y))) ≤ 4 * π := by
+theorem flux_one_eq (hd : 0 < d) (hf : ContDiff ℝ 1 f) (hs : HasCompactSupport f) (y : E3) :
+    ∫ x, -(fderiv ℝ f x (plumField d (x - y))) = ∫ x, f x * plumDiv d (x - y) := by
   set g : Fin 3 → E3 → ℝ := fun i x => plum d (x - y) ^ 3 * (x - y) i with hg
   have hgc : ∀ i, Continuous (g i) := fun i =>
     (((continuous_plum hd).comp (by fun_prop)).pow 3).mul (by fun_prop)
@@ -339,18 +338,23 @@ theorem flux_one_le (hd : 0 < d) (hf : ContDiff ℝ 1 f) (hs : HasCompactSupport
         simp only [← hibp]
         rw [← integral_finsetSum _ fun i _ => hi2 i]
         simp only [hdiv]
-    _ ≤ ∫ x, plumDiv d (x - y) := by
-        refine integral_mono ?_ ((integrable_plumDiv hd).comp_sub_right y) fun x =>
-          mul_le_of_le_one_left (plumDiv_nonneg hd _) (h1 x)
-        have := integrable_finsetSum univ fun i _ => hi2 i
-        exact this.congr (Eventually.of_forall hdiv)
-    _ = 4 * π := by
-        rw [integral_sub_right_eq_self (plumDiv d) y, integral_plumDiv hd]
 
-/-- **Flux bound.** `∫ ∇f · ∇u ≤ 4π S`. -/
-theorem flux_le {μ : Measure E3} [IsFiniteMeasure μ] (hd : 0 < d) (hf : ContDiff ℝ 1 f)
-    (hs : HasCompactSupport f) (h1 : ∀ x, f x ≤ 1) :
-    ∫ x, -(fderiv ℝ f x (potField μ d x)) ≤ 4 * π * μ.real univ := by
+theorem continuous_plumDiv (hd : 0 < d) : Continuous (plumDiv d) :=
+  continuous_const.mul ((continuous_plum hd).pow 5)
+
+theorem flux_one_le (hd : 0 < d) (hf : ContDiff ℝ 1 f) (hs : HasCompactSupport f)
+    (h1 : ∀ x, f x ≤ 1) (y : E3) :
+    ∫ x, -(fderiv ℝ f x (plumField d (x - y))) ≤ 4 * π := by
+  rw [flux_one_eq hd hf hs y, ← integral_plumDiv hd, ← integral_sub_right_eq_self (plumDiv d) y]
+  exact integral_mono ((hf.continuous.mul ((continuous_plumDiv hd).comp
+      (by fun_prop))).integrable_of_hasCompactSupport hs.mul_right)
+    ((integrable_plumDiv hd).comp_sub_right y) fun x =>
+      mul_le_of_le_one_left (plumDiv_nonneg hd _) (h1 x)
+
+/-- The flux against the potential of `μ`, as an integral over the sources. -/
+theorem flux_eq {μ : Measure E3} [IsFiniteMeasure μ] (hd : 0 < d) (hf : ContDiff ℝ 1 f)
+    (hs : HasCompactSupport f) : ∫ x, -(fderiv ℝ f x (potField μ d x))
+      = ∫ y, (∫ x, f x * plumDiv d (x - y)) ∂μ := by
   have hfc := hf.continuous_fderiv one_ne_zero
   have hint : Integrable
       (Function.uncurry fun x y : E3 => -(fderiv ℝ f x (plumField d (x - y))))
@@ -372,11 +376,44 @@ theorem flux_le {μ : Measure E3} [IsFiniteMeasure μ] (hd : 0 < d) (hf : ContDi
       ContinuousLinearMap.integral_comp_comm _ (integrable_plumField hd x)]
   simp only [h2]
   rw [integral_integral_swap hint]
-  calc ∫ y, (∫ x, -(fderiv ℝ f x (plumField d (x - y)))) ∂μ
-      ≤ ∫ _y, 4 * π ∂μ :=
-        integral_mono hint.integral_prod_right (integrable_const _) fun y =>
-          flux_one_le hd hf hs h1 y
-    _ = 4 * π * μ.real univ := by rw [integral_const, smul_eq_mul, mul_comm]
+  exact integral_congr_ae (Eventually.of_forall fun y => flux_one_eq hd hf hs y)
+
+theorem integral_mul_plumDiv_nonneg (hd : 0 < d) (h0 : ∀ x, 0 ≤ f x) (y : E3) :
+    0 ≤ ∫ x, f x * plumDiv d (x - y) :=
+  integral_nonneg fun x => mul_nonneg (h0 x) (plumDiv_nonneg hd _)
+
+theorem integral_mul_plumDiv_le (hd : 0 < d) (hf : ContDiff ℝ 1 f) (hs : HasCompactSupport f)
+    (h1 : ∀ x, f x ≤ 1) (y : E3) : ∫ x, f x * plumDiv d (x - y) ≤ 4 * π := by
+  rw [← flux_one_eq hd hf hs y]
+  exact flux_one_le hd hf hs h1 y
+
+theorem continuous_integral_mul_plumDiv (hd : 0 < d) (hf : Continuous f) (h0 : ∀ x, 0 ≤ f x)
+    (h1 : ∀ x, f x ≤ 1) : Continuous fun y => ∫ x, f x * plumDiv d (x - y) := by
+  have e : ∀ y, ∫ x, f x * plumDiv d (x - y) = ∫ z, f (z + y) * plumDiv d z := fun y => by
+    rw [← integral_add_right_eq_self _ y]
+    simp
+  simp only [e]
+  refine continuous_of_dominated (bound := plumDiv d) (fun y => ?_)
+    (fun y => Eventually.of_forall fun z => ?_) (integrable_plumDiv hd)
+    (Eventually.of_forall fun z => by fun_prop)
+  · exact ((hf.comp (by fun_prop)).mul (continuous_plumDiv hd)).aestronglyMeasurable
+  · rw [norm_of_nonneg (mul_nonneg (h0 _) (plumDiv_nonneg hd _))]
+    exact mul_le_of_le_one_left (plumDiv_nonneg hd _) (h1 _)
+
+/-- **Flux bound.** `∫ ∇f · ∇u ≤ 4π S`, for `f ≤ 1`. -/
+theorem flux_le {μ : Measure E3} [IsFiniteMeasure μ] (hd : 0 < d) (hf : ContDiff ℝ 1 f)
+    (hs : HasCompactSupport f) (h1 : ∀ x, f x ≤ 1) :
+    ∫ x, -(fderiv ℝ f x (potField μ d x)) ≤ 4 * π * μ.real univ := by
+  rw [flux_eq hd hf hs]
+  have h := norm_integral_le_of_norm_le_const (μ := μ)
+    (f := fun y => max (∫ x, f x * plumDiv d (x - y)) 0) (C := 4 * π)
+    (Eventually.of_forall fun y => by
+      rw [norm_of_nonneg (le_max_right _ _)]
+      exact max_le (integral_mul_plumDiv_le hd hf hs h1 y) (by positivity))
+  by_cases hi : Integrable (fun y => ∫ x, f x * plumDiv d (x - y)) μ
+  · exact (integral_mono hi hi.pos_part fun y => le_max_left _ _).trans ((le_abs_self _).trans h)
+  · rw [integral_undef hi]
+    positivity
 
 end Flux
 
