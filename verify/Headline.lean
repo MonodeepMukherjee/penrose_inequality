@@ -54,6 +54,40 @@ example {ι : Type*} [Fintype ι] [Nonempty ι] (α : ι → ℝ) (c : ι → E3
 #print axioms brillLindquist_penrose_any_distance
 #print axioms sqrt_constant_lt
 
+/-! ### M7. Any number of punctures at any distance, `K ≠ 0` allowed, constant `49 / 48`
+
+`ρ = -Δψ ≥ 0` is the source in the Hamiltonian constraint of maximal conformally flat data. `A`
+is the least area enclosing the punctures, `M` the ADM energy. -/
+
+example {ι : Type*} [Fintype ι] [Nonempty ι] (α : ι → ℝ) (c : ι → E3) (ρ : E3 → ℝ) (B A M : ℝ)
+    (hα : ∀ i, 0 < α i) (h0 : ∀ y, 0 ≤ ρ y) (hB : ∀ y, ρ y ≤ B) (hi : MeasureTheory.Integrable ρ)
+    (floor : ∀ f : E3 → ℝ, (∃ K, LipschitzWith K f) → HasCompactSupport f →
+      (∀ i, ∀ᶠ x in 𝓝 (c i), f x = 1) →
+      ENNReal.ofReal A ≤ ∫⁻ x, ENNReal.ofReal
+        ((1 + ∑ i, α i / ‖x - c i‖ + (4 * π)⁻¹ * ∫ y, ρ y / ‖x - y‖) ^ 4 * ‖fderiv ℝ f x‖))
+    (adm : Tendsto (fun x => 2 * ‖x‖ * ((1 + ∑ i, α i / ‖x - c i‖
+      + (4 * π)⁻¹ * ∫ y, ρ y / ‖x - y‖) - 1)) (Bornology.cobounded E3) (𝓝 M)) :
+    √(A / (16 * π)) ≤ 49 / 48 * M :=
+  puncture_penrose_near_sharp hα h0 hB hi floor adm
+#print axioms puncture_penrose_near_sharp
+#print axioms brillLindquist_penrose_near_sharp
+#print axioms volume_superlevel_le
+#print axioms isoperimetric_fun
+#print axioms BrunnMinkowski3D.brunnMinkowski3D
+
+/-! ### M8. A tight cluster on a line, sharp constant -/
+
+example {ι : Type*} [Fintype ι] [Nonempty ι] (α z : ι → ℝ) (hα : ∀ i, 0 < α i)
+    (hcm : ∑ i, α i * z i = 0) (hz : ∀ i, |z i| ≤ (∑ k, α k) / 40) (A : ℝ)
+    (floor : ∀ r r' : ℝ → ℝ, Continuous r' → (∀ x, HasDerivAt r (r' x) x) →
+      (∀ x ∈ Set.Icc (-1 : ℝ) 1, ∀ i, |z i| < r x) →
+      A ≤ revolutionArea (fun x => 1 + ∑ i, α i / ‖x - axisPoint (z i)‖) r r') :
+    √(A / (16 * π)) ≤ 2 * ∑ i, α i :=
+  tight_cluster_penrose hα hcm hz floor (brillLindquist_mass α _)
+#print axioms tight_cluster_penrose
+#print axioms exists_dvd_stability_iff
+#print axioms det_hankel
+
 /-! ### M4. From one component to `n`: the constant `1 / √n` -/
 
 #print axioms penroseMass_sum_le_sqrt_card

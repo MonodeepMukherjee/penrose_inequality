@@ -1,0 +1,72 @@
+{
+ "platonic": [
+  {
+   "solid": "tetrahedron",
+   "holes": 4,
+   "degree": 3,
+   "eisenstein_norm": 13,
+   "coefficient": "25/819",
+   "value": 0.030525030525030524,
+   "quadrature": 0.030794369939632412,
+   "delta": 0.15
+  },
+  {
+   "solid": "octahedron",
+   "holes": 6,
+   "degree": 4,
+   "eisenstein_norm": 21,
+   "coefficient": "1/36",
+   "value": 0.027777777777777776,
+   "quadrature": 0.02777806334778294,
+   "delta": 0.2
+  },
+  {
+   "solid": "cube",
+   "holes": 8,
+   "degree": 4,
+   "eisenstein_norm": 21,
+   "coefficient": "1/81",
+   "value": 0.012345679012345678,
+   "quadrature": 0.012369673113848874,
+   "delta": 0.2
+  },
+  {
+   "solid": "icosahedron",
+   "holes": 12,
+   "degree": 6,
+   "eisenstein_norm": 43,
+   "coefficient": "44/2795",
+   "value": 0.015742397137745976,
+   "quadrature": 0.015741035642578675,
+   "delta": 0.3
+  },
+  {
+   "solid": "dodecahedron",
+   "holes": 20,
+   "degree": 6,
+   "eisenstein_norm": 43,
+   "coefficient": "220/45279",
+   "value": 0.00485876454868703,
+   "quadrature": 0.004859488949605663,
+   "delta": 0.3
+  }
+ ],
+ "random_clusters": {
+  "samples": 300,
+  "largest_defect_sign": -2.1771889716434587e-15,
+  "median_ratio": 0.9989838713177287
+ },
+ "three_holes": {
+  "samples": 2000,
+  "smallest_j": 1728.0001990242151,
+  "nonsingular": 2000
+ },
+ "hankel_rank_checked_for_holes": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
+ ]
+}

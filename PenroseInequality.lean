@@ -7,3 +7,6 @@ public import PenroseInequality.Jang
 public import PenroseInequality.BrillLindquist
 public import PenroseInequality.AnyDistance
 public import PenroseInequality.SecondVariation
+public import PenroseInequality.Punctures
+public import PenroseInequality.MultipoleArithmetic
+public import PenroseInequality.TightCluster
