@@ -17,6 +17,11 @@ public import PenroseInequality.PolyCheck
 public import PenroseInequality.TwoHolesCertificate
 public import PenroseInequality.TwoHoles
 public import PenroseInequality.RadialSurface
+public import PenroseInequality.PolyMean
+public import PenroseInequality.SurfaceCell
+public import PenroseInequality.SurfaceCellBound
+public import PenroseInequality.CellQuarterThird
+public import PenroseInequality.TwoUnequalThree
 public import PenroseInequality.AreaDefinition
 public import PenroseInequality.CapacitySum
 public import PenroseInequality.InteractionBound
