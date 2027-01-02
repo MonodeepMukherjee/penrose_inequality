@@ -37,11 +37,18 @@ def R_and_dR(d, t):
     return r, dr
 
 
-MONO = [(a, b, e) for a in range(11) for b in range(4) for e in range(11)]
+MAXD, MAXT = 6, 6  # smaller than CellFifth (10, 10); a larger basis made the LP too slow
+MONO = [(a, b, e) for a in range(MAXD + 1) for b in range(4) for e in range(MAXT + 1)]
+
+
+def cheb(k, x):
+    return np.cos(k * np.arccos(np.clip(x, -1, 1)))
 
 
 def features(d, q, t):
-    return np.stack([d**a * q**b * t**e for a, b, e in MONO], axis=-1)
+    x = 2 * d / D - 1          # Chebyshev variable for d in [0, D]
+    y = (q - Q_LO) / (Q_HI - Q_LO) * 2 - 1
+    return np.stack([cheb(a, x) * cheb(b, y) * cheb(e, t) for a, b, e in MONO], axis=-1)
 
 
 def exact(d, q, t, which):
@@ -51,7 +58,7 @@ def exact(d, q, t, which):
     return 1 / np.sqrt(r * r + 2 * r * q * d * t + (q * d) ** 2)
 
 
-def fit(which, rng, n0=6000, rounds=12):
+def fit(which, rng, n0=1500, rounds=6):
     d = rng.uniform(0, D, n0)
     q = rng.uniform(Q_LO, Q_HI, n0)
     t = rng.uniform(-1, 1, n0)
@@ -66,7 +73,7 @@ def fit(which, rng, n0=6000, rounds=12):
             raise RuntimeError(f"LP failed: {res.message}")
         c = res.x
         # dense check on fresh points
-        m = 200000
+        m = 50000
         dd = rng.uniform(0, D, m)
         qq = rng.uniform(Q_LO, Q_HI, m)
         tt = rng.uniform(-1, 1, m)
@@ -76,7 +83,7 @@ def fit(which, rng, n0=6000, rounds=12):
               f"violations {bad.sum()}, least gap {gap.min():.3e}")
         if not bad.any():
             return c, gap.min()
-        worst = np.argsort(gap)[: min(2000, bad.sum())]
+        worst = np.argsort(gap)[: min(500, bad.sum())]
         d = np.concatenate([d, dd[worst]])
         q = np.concatenate([q, qq[worst]])
         t = np.concatenate([t, tt[worst]])
@@ -85,6 +92,7 @@ def fit(which, rng, n0=6000, rounds=12):
 
 if __name__ == "__main__":
     rng = np.random.default_rng(6)
+    print('monomials', len(MONO), flush=True)
     cP, gP = fit(0, rng)
     cQ, gQ = fit(1, rng)
     out = os.path.join(ROOT, "benchmarks", "cell_inverse_distance_fit.npz")

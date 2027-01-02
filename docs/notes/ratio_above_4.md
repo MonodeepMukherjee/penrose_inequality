@@ -38,3 +38,15 @@ A gap is a slack, so a negative value is a violation. `F` still holds, and `P` a
 This is a numerical finding, not a proof for ratio 5. The surface `R` is not the obstacle. The proof
 needs new polynomials `P`, `Q` (and possibly `F`) for share `[1/6, 1/5]`, fitted by linear programming as
 in `surface_cells.py`, with a new Lean cell. No Lean was written here.
+
+## Fit attempts for P and Q on share [1/6, 1/5]
+
+* Monomial basis `d^a q^b t^e` with `a ≤ 10`, `b ≤ 3`, `e ≤ 10` (484 unknowns, as in `CellFifth`):
+  the LP did not finish within 900 s, and its first round had 11 123 violations with least gap −0.18.
+* Chebyshev basis with `a, e ≤ 6`, `b ≤ 3` (196 unknowns), 1500 starting samples, 6 rounds of
+  adding violated points: **did not converge**. After round 6, `P` still had 617 violations (least gap
+  −1.4e−2), and `Q` had 993 (least gap −5.3e−5).
+
+So no valid `P`, `Q` was found in these attempts. Nothing was saved as a result. The next attempt
+would need a larger basis or a staged fit, for example over a narrower share range, and a longer
+time budget. `scripts/fit_cell_inverse_distances.py` contains the attempt.
