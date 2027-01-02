@@ -28,6 +28,7 @@ public import PenroseInequality.AreaComparison
 public import PenroseInequality.SphericalMean
 public import PenroseInequality.CloserStill
 public import PenroseInequality.EnclosingSphere
+public import PenroseInequality.CentredSphere
 public import PenroseInequality.SecondVariation
 public import PenroseInequality.PositiveMass
 public import PenroseInequality.Charged

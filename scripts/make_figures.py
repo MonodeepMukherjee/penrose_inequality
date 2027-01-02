@@ -629,6 +629,12 @@ def capacity_constant_landscape():
                "\nA is the least "
                "enclosing perimeter (De Giorgi); that this is the area of smooth surfaces is on paper "
                "only. Bray's theorem gives c = 1 everywhere.")
+
+    def centred(e):
+        """CentredSphere.lean; two holes at distance d M are within 2 d S of the centre of mass."""
+        e = np.minimum(e, .9)
+        w = e * e / (1 - e)
+        return np.sqrt(1 + (24 + 8 * w + w * w) / 80 * e**4 / (1 - e * e))
     fine_d, fine_q = np.linspace(D[0], 1.1, 500), np.geomspace(Q[0], 1, 400)
 
     def surface(keys):
@@ -676,7 +682,7 @@ def capacity_constant_landscape():
     bx = f.add_axes([.69, .29, .285, .475])
     d = np.linspace(0, .61, 400)
     bx.plot([0, 2**-.5, 2**-.5, 1.1], [c_any, c_any, 1, 1], color=ORANGE)
-    bx.plot(np.r_[d, .61, 1.1], np.r_[np.minimum(np.sqrt(1 + d * d), c_any), 1, 1], color=AQUA,
+    bx.plot(np.r_[d, .61, 1.1], np.r_[np.minimum.reduce([np.sqrt(1 + d * d), centred(2 * d), c_any + 0 * d]), 1, 1], color=AQUA,
             lw=3.4)
     w = Z["spheres"].max(0)
     bx.plot(fine_d, w, color=BLUE, lw=2.8)
