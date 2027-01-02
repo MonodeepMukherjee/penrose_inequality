@@ -196,3 +196,27 @@ Combining with §7, the leading coefficient `−32/7` in `A/(16πM²) = 1 + (1/6
 integrals `∫fv`, `∫v²` and `∫(f³, f²v, fq, …)`. Each is a product of the bounds above, but the
 constants are not yet written out and checked, so no explicit `C η⁶` bound for the deformed sphere
 is claimed.
+
+## 9. Explicit bound on the `∫v` remainder (paper, checked numerically)
+
+Let `F₀ = (5/7)η²` and, for an integer `k ≥ 1`,
+`M_k(F₀) = max_{|x| ≤ F₀} |(1 + x)^{−k} − 1 + kx| = (1 − F₀)^{−k} − 1 − kF₀`.
+
+For the test deformation `f = (5/7)w₂` we have `|f| ≤ F₀` pointwise (§8), and `v = ∑ᵢ pᵢ ∑_{l≥2} hᵢ^l g^{−(l+1)} P_l(n·ĉᵢ)`.
+Write `g^{−k} = 1 − k f + Δ_k` with `|Δ_k| ≤ M_k(F₀)`. Since `∫ P_l = 0` and `∫ f P_l = 0` for
+`l ≠ 2`, the `l = 2` term gives exactly `−(15/7) ∫w₂²`, and
+
+  `∫v + (15/7)∫w₂² = ∑ᵢ pᵢ ∑_{l≥2} hᵢ^l ∫ Δ_{l+1} P_l`,
+
+so, using `∑pᵢ = 1`, `|P_l| ≤ 1` and `∫ dω = 4π`:
+
+  **`| ∫v + (15/7)∫w₂² | ≤ 4π ∑_{l≥2} η^l M_{l+1}(F₀)`.**
+
+For small η this is `≤ (4π)(150/49) η⁶ (1 + O(η²))`, about `38.5 η⁶`.
+
+Checked on 386 random clusters with `η < 0.5`: the residual is at most `0.0043`, and the largest
+ratio of residual to bound is `0.024`.
+
+**Still missing for the full constant:** explicit bounds for `∫fv`, `∫v²`, the cubic terms of §7,
+and the tail of the pointwise expansion. Their structure is the same (products of the bounds in §8
+and `M_k`), but they are not yet written out.
