@@ -1,27 +1,32 @@
-# Results, January 2027: closer black holes and a better constant
+# Results, January 2027: closer black holes and better constants
 
-Two theorems about Brill–Lindquist data: any number of black holes at rest, with any positive masses.
+Four theorems about Brill–Lindquist data: any number of black holes at rest, with any positive masses.
 $M$ is the ADM mass, $A$ is the least area of a surface enclosing all the
 punctures (the centres of the holes), and $d$ is the
 smallest coordinate distance between two of them.
 
 | Theorem | Before | Now | Lean |
 | :--- | :-: | :-: | :--- |
-| Sharp inequality $\sqrt{A/16\pi} \le M$ for separated punctures | $d \ge 1.5 M$ | $d \ge M/\sqrt2 \approx 0.707 M$ | [`brillLindquist_penrose_closer`](../PenroseInequality/CloserHoles.lean) |
-| $\sqrt{A/16\pi} \le c\,M$ at every distance | $c = 1.378$ | $c = 1.1453$ | [`brillLindquist_penrose_any_distance_sharper`](../PenroseInequality/SharperConstant.lean) |
+| Sharp inequality $\sqrt{A/16\pi} \le M$ for separated punctures (M3) | $d \ge 1.5 M$ | $d \ge M/\sqrt2 \approx 0.707 M$ | [`brillLindquist_penrose_closer`](../PenroseInequality/CloserHoles.lean) |
+| $\sqrt{A/16\pi} \le c\,M$ at every distance (M3′) | $c = 1.378$ | $c = 1.1453$ | [`brillLindquist_penrose_any_distance_sharper`](../PenroseInequality/SharperConstant.lean) |
+| Sharp inequality, any number of holes and any masses (M7) | $d \ge 0.707 M$ | $d \ge 0.61 M$ | [`brillLindquist_penrose_separation`](../PenroseInequality/CloserStill.lean) |
+| **Two** holes at every distance (M8) | $c = 1.1453$ | $c = 1.0773$ | [`brillLindquist_penrose_two`](../PenroseInequality/EnclosingSphere.lean) |
+
+Sections 1 and 2 are about the first two, section 3 about the last two. For three or more holes at arbitrary
+distances, 1.1453 is still the best constant proved here.
 
 **What this is not.** These data have $K = 0$, and for $K = 0$ Bray proved the sharp inequality in full
-in 2001. So neither theorem is a new case of the Penrose inequality. What they add is a short,
-elementary, machine-checked proof. The general spacetime inequality is not proved here.
+in 2001. So none of these is a new case of the Penrose inequality. What they add is short,
+elementary, machine-checked proofs. The general spacetime inequality is not proved here.
 
 **Which area is bounded.** Holes close enough to share a common horizon (two equal holes with
 $d < 0.766 M$, numerically) can have a horizon of larger area than $A$. At $d = M/\sqrt2$ it is about
 $0.985 \cdot 16\pi M^2$, against $0.918$ for separate spheres. These theorems bound $A$, not that horizon;
 Bray's theorem bounds both.
 
-**What is on paper only.** In both theorems $A$ enters through a property of the least enclosing area,
-stated as a hypothesis: for the first, that disjoint spheres around the holes have at least that
-much area; for the second, the coarea formula. Lean proves that the second property implies the
+**What is on paper only.** In all of them $A$ enters through a property of the least enclosing area,
+stated as a hypothesis: for M3 and M7, that disjoint spheres around the holes have at least that
+much area; for M3′ and M8, the coarea formula. Lean proves that the second property implies the
 first ([`Capacity`](../PenroseInequality/Capacity.lean)), so only the coarea step is left. The area defined there is exactly $16\pi M^2$ for one black hole
 ([`CapacityLower`](../PenroseInequality/CapacityLower.lean)), and at least the sum of the separate horizon areas for
 several ([`CapacityInteraction`](../PenroseInequality/CapacityInteraction.lean)). Proofs: [WRITEUP.md](WRITEUP.md).
@@ -96,7 +101,76 @@ rigorous bound. Better estimates might go lower.
 **Attempts to break it.** The integral was computed for 30 pairs of holes and 24 groups of 3 to 10.
 It came within 0.02% of the bound for nearly merged holes, and never exceeded it.
 
-## 3. More figures
+## 3. Below $M/\sqrt2$: sharp to $0.61 M$, and 1.0773 for two holes
+
+**Why $M/\sqrt2$ was not the end.** The estimate behind M3 is not exact to first order in a small mass.
+Using the exact mean of $1/|x-c|$ over a sphere removes that loss, and the sharp inequality then holds for
+distances at least $0.61 M$. Spheres centred at the punctures stop near $0.6075 M$ for two equal holes, so there
+is almost nothing left in that method.
+
+**Closer than that,** one sphere around all the holes is used. If all lie within $\delta$ of a point, the
+constant is at most $\sqrt{1 + (2\delta/M)^2}$. For two holes both arguments together cover every distance,
+with constant 1.0773. This is below 1.138, the estimated limit of the argument in section 2.
+
+![Constants for two holes by mass ratio and distance](figures/capacity_constant_landscape.png)
+
+*Left and middle: numerics, the constant of the best round spheres and of the best surface of any kind
+tried. Right: the worst case over the mass ratio, with the Lean theorems in orange (before) and green (now).*
+
+**Non-spherical surfaces (numerics).** [`optimal_surfaces.py`](../scripts/optimal_surfaces.py) minimises the area among
+multipole deformations, Cassini ovals and level sets of $\psi$. Each area is an upper bound for the least
+enclosing area.
+
+![Enclosing surfaces and their areas](figures/optimal_enclosing_surfaces.png)
+
+*Top: the best surface of each kind, in a plane through both holes. Bottom: their areas.*
+
+Area divided by $16\pi M^2$, for two holes:
+
+| masses | $d/M$ | one round sphere | round sphere per hole | level set of $\psi$ | Cassini oval | multipole, one surface | multipole, one per hole |
+| :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+| 1 : 1 | 0.2 | 1.0005 | 2.6551 | 1.0000 | 0.9999 | 0.9999 | 2.5304 |
+| 1 : 1 | 0.45 | 1.0113 | 1.2203 | 0.9994 | 0.9977 | 0.9977 | 1.2098 |
+| 1 : 1 | 0.58 | 1.0275 | 1.0283 | 0.9975 | 0.9936 | 0.9936 | 1.0239 |
+| 1 : 1 | 0.61 | 1.0325 | 0.9975 | 0.9966 | 0.9921 | 0.9921 | 0.9938 |
+| 1 : 1 | 0.707 | 1.0517 | 0.9183 | 0.9921 | 0.9848 | 0.9848 | 0.9160 |
+| 1 : 4 | 0.2 | 1.0002 | – | 1.0000 | 1.0000 | 1.0000 | 1.7847 |
+| 1 : 4 | 0.45 | 1.0063 | 1.1112 | 1.0001 | 1.0002 | 0.9988 | 1.0984 |
+| 1 : 4 | 0.58 | 1.0189 | 0.9982 | 0.9999 | 1.0024 | 0.9960 | 0.9938 |
+| 1 : 4 | 0.61 | 1.0233 | 0.9802 | 0.9996 | 1.0034 | 0.9948 | 0.9766 |
+| 1 : 4 | 0.707 | 1.0413 | 0.9338 | 0.9972 | 1.0080 | 0.9866 | 0.9318 |
+
+For equal masses the best Cassini oval agrees with the best multipole surface to four digits. For unequal masses it
+does not, and it can exceed 1: a Cassini oval is symmetric, the holes are not.
+
+Largest constant $\sqrt{\text{area}/16\pi M^2}$ found for each number of holes, from $d = 0.01 M$ to $M/\sqrt2$, with
+equal, one dominant and random masses:
+
+| holes | cases | round spheres | all surfaces |
+| :-: | :-: | :-: | :-: |
+| 2 | 21 | 1.0056 | 1.0000 |
+| 3 | 21 | 1.0071 | 1.0000 |
+| 4 | 21 | 1.0040 | 1.0000 |
+| 5 | 21 | 1.0011 | 1.0000 |
+| 6 | 21 | 1.0018 | 1.0000 |
+
+For two holes the finer grid of the figures (324 cases) finds 1.0137 for round spheres, at $d = 0.58 M$ with equal
+masses. These are checks on finite samples, not proofs: the "round" column is the largest value found,
+not a bound for every configuration.
+
+**No violation.** In all 429 cases some surface has area at most $16\pi M^2$, up to a rounding error below
+$10^{-9}$, as Bray's theorem requires. Surfaces around clusters are needed for this. With only one common surface or
+one per hole, a configuration of three holes, two close and one further off, had nothing below 1.048.
+
+**Where the gap is now.**
+
+| | proved here | numerics |
+| :--- | :-: | :-: |
+| sharp constant, any number of holes | $d \ge 0.61 M$ | every distance tried |
+| two holes, every distance | 1.0773 | 1.0137 with round spheres, 1 with deformed ones |
+| three or more holes, every distance | 1.1453 | 1 with deformed surfaces around clusters |
+
+## 4. More figures
 
 ![Two holes merging](figures/merging_holes.png)
 
@@ -123,14 +197,14 @@ All figures are 7680 × 4320. To redraw one:
 pip install matplotlib pillow && python3 scripts/make_figures.py separation_thresholds
 ```
 
-## 4. How to check
+## 5. How to check
 
 ```bash
 lake exe cache get && lake build && bash scripts/verify_headline.sh
 ```
 ```bash
-python3 scripts/closer_holes.py && python3 scripts/test_function_lp.py
+python3 scripts/closer_holes.py && python3 scripts/test_function_lp.py && python3 scripts/optimal_surfaces.py
 ```
 
-The first must end with `[PASS] 27 headline theorems`. It fails if any of them depends on anything
+The first must end with `[PASS] 38 headline theorems`. It fails if any of them depends on anything
 beyond Lean's three standard axioms.

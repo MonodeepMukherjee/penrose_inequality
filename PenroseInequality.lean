@@ -11,4 +11,7 @@ public import PenroseInequality.SharperConstant
 public import PenroseInequality.Capacity
 public import PenroseInequality.CapacityLower
 public import PenroseInequality.CapacityInteraction
+public import PenroseInequality.SphericalMean
+public import PenroseInequality.CloserStill
+public import PenroseInequality.EnclosingSphere
 public import PenroseInequality.SecondVariation

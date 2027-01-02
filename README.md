@@ -21,6 +21,9 @@ audited with `#print axioms`.
 | M3″ | M3 and M3′ **with no hypothesis about an area**, when $A$ is defined as the infimum of $\int \psi^4 \lvert\nabla f\rvert$ over test functions $f$ | as in M3, M3′ | as in M3, M3′ | [`Capacity`](PenroseInequality/Capacity.lean) `capacity_penrose_closer`, `capacity_penrose_any_distance` |
 | M3‴ | That $A$ is at least $64\pi\alpha_i^2$ for every hole, so it is positive. For one black hole it is exactly $16\pi M^2$: equality | exact for one hole | positive masses only | [`CapacityLower`](PenroseInequality/CapacityLower.lean) `le_enclosingCapacity`, `enclosingCapacity_one` |
 | M3⁗ | For several holes, $A \ge 64\pi\sum_{i,j} \alpha_i^2\alpha_j/(\alpha_i + \tfrac{27}{16}d_{ij}) \ge 64\pi\sum_i\alpha_i^2$, with $d_{ij}$ the distance between holes | tends to $16\pi M^2$ as the holes merge; not sharp when they are apart | positive masses only | [`CapacityInteraction`](PenroseInequality/CapacityInteraction.lean) `interaction_le_enclosingCapacity` |
+| M7 | **M3 at a smaller distance**: any number of black holes, any positive masses | sharp | pairwise coordinate distance at least $0.61 M$ | [`CloserStill`](PenroseInequality/CloserStill.lean) `brillLindquist_penrose_separation` |
+| M8 | **Two black holes at any distance** | $1.0773$ on $M$, not sharp | exactly two holes, positive masses | [`EnclosingSphere`](PenroseInequality/EnclosingSphere.lean) `brillLindquist_penrose_two` |
+| M8′ | Any number of black holes, all within $\delta$ of some point | $\sqrt{1 + (2\delta/M)^2}$ on $M$, tends to 1 as they merge | positive masses only | [`EnclosingSphere`](PenroseInequality/EnclosingSphere.lean) `brillLindquist_penrose_enclosed` |
 | M4 | If each of $n$ horizons satisfies the inequality alone, the total area satisfies it with a factor $1/\sqrt n$; arithmetic alone gives no better | $1/\sqrt n$ | none | [`Basic`](PenroseInequality/Basic.lean) |
 | M5 | A radial Jang graph with finite slope at one sphere never blows up further out, as long as the spheres there are untrapped. Going inwards, nothing is claimed | – | spherical symmetry | [`Jang`](PenroseInequality/Jang.lean) `jang_abs_lt_one` |
 | M6 | Near Schwarzschild, the least area drops by $8\varepsilon^2\frac{(l-1)(l+2)}{l^2+l+1}$ (units $4\pi S^2$) | second order | the quadratic form is derived on paper and checked numerically; only its algebra is in Lean | [`SecondVariation`](PenroseInequality/SecondVariation.lean) |
@@ -33,7 +36,11 @@ distance at least $\tfrac32 M$ ([`BrillLindquist`](PenroseInequality/BrillLindqu
 `brillLindquist_penrose`), and the constant $\sqrt{243/128} < 1.378$ at any distance
 ([`AnyDistance`](PenroseInequality/AnyDistance.lean) `brillLindquist_penrose_any_distance`).
 
-**[docs/RESULTS.md](docs/RESULTS.md)** has the numbers and all figures for these two improvements.
+M7 improves M3, and M8 improves M3′ for two holes only: for three or more holes at arbitrary distances,
+1.1453 is still the best constant here. M7 and M8 are stated for the same `A` as M3 and M3′, and also for
+the explicit area of M3″ (`capacity_penrose_separation`, `capacity_penrose_two`).
+
+**[docs/RESULTS.md](docs/RESULTS.md)** has the numbers and all figures for these improvements.
 
 ![Area of enclosing surfaces against distance](docs/figures/separation_thresholds.png)
 
@@ -53,9 +60,10 @@ Lean theorems, for any number of holes and any positive masses. Curves are numer
 - **M3′** uses a different property of the least enclosing area: `A ≤ ∫ ψ⁴ |∇f|` for Lipschitz `f`
   with compact support that is 1 near the punctures. This follows from the coarea formula, which is
   not in Mathlib and not formalized here.
+- **M7** and **M8** use the same two properties as M3 and M3′, so they have the same step on paper.
 - **M3″** proves in Lean that the property used in M3′ implies the one used in M3. So a single step is
   left on paper for both: the least enclosing area is at most that infimum (coarea formula).
-- M3 is a special case of Bray's theorem, which is stronger than M3′ as well. Their value here is
+- M3 and M7 are special cases of Bray's theorem, which is stronger than M3′ and M8 as well. Their value here is
   short, elementary, checked proofs.
 
 ## Status of the problem
@@ -78,7 +86,7 @@ the inequality is false (Ben-Dov 2004).
 
 ## Numerics
 
-Each script takes seconds and fails if its check fails.
+Each script takes under a minute and fails if its check fails.
 
 | Script | Result |
 | :--- | :--- |
@@ -88,6 +96,7 @@ Each script takes seconds and fails if its check fails.
 | [`second_variation.py`](scripts/second_variation.py) | The quadratic form of M6 agrees with the exact area |
 | [`closer_holes.py`](scripts/closer_holes.py) | The spheres of M3 in 3D, 2 to 6 holes at the least allowed distance: area ≤ the proof's bound ≤ $16\pi M^2$ every time. For two equal holes, separate spheres centred at the punctures work down to $d \approx 0.607 M$ |
 | [`test_function_lp.py`](scripts/test_function_lp.py) | The integral behind M3′ stays below its bound for 54 configurations of 2 to 10 holes. A linear program puts the best constant of this method between 1.138 and 1.139 (an estimate) |
+| [`optimal_surfaces.py`](scripts/optimal_surfaces.py) | Non-spherical surfaces (multipole, Cassini, level sets of $\psi$) around 2 to 6 holes, mostly closer than $M/\sqrt2$: in all 429 cases one has area at most $16\pi M^2$, up to rounding. Round spheres need a constant up to 1.0137 for two holes |
 
 These are checks on finite samples, not proofs. The Bowen–York data have $\mathrm{tr}\, K = 0$, so
 their scalar curvature is $|K|^2 \ge 0$ and the inequality without the spin term already follows from
@@ -111,11 +120,12 @@ by `scripts/verify_and_log.py`. The layout and scripts follow
 
 ## Next steps
 
-1. Close the gap between M3′ (any distance, constant 1.1453) and M3 (sharp, distance at least
-   $M/\sqrt2$). Neither method reaches it: the estimate behind M3 fails below $M/\sqrt2$ for very
-   unequal masses, and the one behind M3′ appears to stop near 1.138. For holes close together,
-   round spheres have too much area (M6 with $\eta = 0$), and so do the level sets of $\psi$
-   (M6 with $\eta = \varepsilon$, $l \ge 3$). A sharp proof needs other surfaces.
+1. Close the remaining gap: a sharp proof below $0.61 M$, and a constant below 1.1453 for three or more
+   holes at any distance. Spheres centred at the punctures stop near $0.6075 M$ for two equal holes, so M7
+   is close to the limit of that method. Below it round spheres have too much area (M6 with $\eta = 0$), and
+   level sets of $\psi$ do too for some masses. Numerically, a multipole-deformed surface is enough in every
+   case tried, and a Cassini oval is for two equal holes. For three or more holes, a proof must also
+   handle clusters: one surface around some of the holes and others around the rest.
 2. Formalize the expansion behind M6.
 3. State the general conjecture in Lean. This needs scalar curvature, ADM limits and
    enclosing cuts on a manifold.
