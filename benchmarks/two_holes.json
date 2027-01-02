@@ -1,0 +1,68 @@
+{
+ "rows": [
+  {
+   "d_over_M": 0.1,
+   "proof_ellipsoid": 0.9999946667137477,
+   "best_ellipsoid": 0.9999942999906859,
+   "best_confocal_ellipsoid": 1.000004435690772,
+   "best_round_sphere": 1.0000300198781544
+  },
+  {
+   "d_over_M": 0.2,
+   "proof_ellipsoid": 0.9999147505731678,
+   "best_ellipsoid": 0.9999095365708305,
+   "best_confocal_ellipsoid": 1.0000704968512237,
+   "best_round_sphere": 1.0004796025233924
+  },
+  {
+   "d_over_M": 0.3,
+   "proof_ellipsoid": 0.9995704426892579,
+   "best_ellipsoid": 0.9995490281250347,
+   "best_confocal_ellipsoid": 1.0003520371677608,
+   "best_round_sphere": 1.0023950946806366
+  },
+  {
+   "d_over_M": 0.4,
+   "proof_ellipsoid": 0.9986595158432982,
+   "best_ellipsoid": 0.9986102344784915,
+   "best_confocal_ellipsoid": 1.0010862569672634,
+   "best_round_sphere": 1.0072801197699222
+  },
+  {
+   "d_over_M": 0.5,
+   "proof_ellipsoid": 0.9968123218161604,
+   "best_ellipsoid": 0.9967357408953114,
+   "best_confocal_ellipsoid": 1.0025538923003348,
+   "best_round_sphere": 1.0165213980821286
+  },
+  {
+   "d_over_M": 0.6,
+   "proof_ellipsoid": 0.993692066276097,
+   "best_ellipsoid": 0.9936094054986842,
+   "best_confocal_ellipsoid": 1.0050183375480097,
+   "best_round_sphere": 1.0308208203941993
+  },
+  {
+   "d_over_M": 0.65,
+   "proof_ellipsoid": 0.991598882499046,
+   "best_ellipsoid": 0.9915274305945327,
+   "best_confocal_ellipsoid": 1.0066865838612036,
+   "best_round_sphere": 1.0398767366611144
+  },
+  {
+   "d_over_M": 0.7,
+   "proof_ellipsoid": 0.9891658181162057,
+   "best_ellipsoid": 0.989115737704507,
+   "best_confocal_ellipsoid": 1.0086654416533662,
+   "best_round_sphere": 1.0501431820778189
+  },
+  {
+   "d_over_M": 0.7071,
+   "proof_ellipsoid": 0.9887950532214316,
+   "best_ellipsoid": 0.9887485611388316,
+   "best_confocal_ellipsoid": 1.008972360847049,
+   "best_round_sphere": 1.051696974459798
+  }
+ ],
+ "min_margin_over_a4": 0.04450559272765269
+}
