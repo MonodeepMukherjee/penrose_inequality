@@ -234,8 +234,9 @@ sharp bound itself is Bray's.
 **Not closed:** three or more holes. For two holes with a lighter partner below 30% of the mass, the only open part is the
 lightest partners (share below about 0.5%) at distances between about $0.5 M$ and the threshold of section 6. For the
 rest of that range the egg-shaped surfaces of the numerics are below $16\pi M^2$ on a dense grid, but that is not proved.
-The egg family fails by at most $2\cdot10^{-5}$ for shares below 0.5%, so a different surface is needed there. Also open:
-two holes closer than that threshold with a partner of share between 0.5% and 30%, and three or more holes, that are closer than $0.61 M$ (for $n$ equal holes, than the distance in section 3) but not within $0.19 M$ ($0.24 M$ for two). There
+The egg family fails by at most $2\cdot10^{-5}$ for shares below 0.5%, so a different surface is needed there. Three or more holes, and two holes with a partner of share between 0.5% and 30%, closer than the threshold of section 6 and
+not numerically covered by the egg family in that range, are open; for the latter the numerics of
+[`egg_gap_check.py`](../scripts/egg_gap_check.py) say they are covered. Also open: three or more holes that are closer than $0.61 M$ (for $n$ equal holes, than the distance in section 3) but not within $0.19 M$ ($0.24 M$ for two). There
 the elementary bounds stay above 1.
 
 **What failed.**
@@ -255,6 +256,7 @@ Checks on finite samples in floating point, not proofs. Each script exits with a
 | [`two_unequal_holes.py`](../scripts/two_unequal_holes.py) | The ellipsoid of section 4 for 400 pairs, and its polynomial bounds at 200,000 random points |
 | [`equal_holes.py`](../scripts/equal_holes.py) | The spheres of section 3 for 2 to 12 equal holes at the least allowed distance: at most $0.989 \cdot 16\pi M^2$ |
 | [`kerr_schwarzschild_sweep.py`](../scripts/kerr_schwarzschild_sweep.py) | Spinning Bowen–York holes, one and two, and the spheres of section 6 at 180 + 2800 points. The single hole agrees with `bowen_york_spin.py` to $3\cdot10^{-6}$; the mass of pairs changes by at most $3\cdot10^{-4}$ with resolution |
+| [`egg_gap_check.py`](../scripts/egg_gap_check.py) | Two holes below the section-6 threshold, 342 points, lighter share from $10^{-4}$ to $0.3$: the egg family is below $16\pi M^2$ except for shares below 0.5%, where the excess is at most $3\cdot10^{-5}$ on a 4800-point quadrature |
 | [`calibration_check.py`](../scripts/calibration_check.py) | $\lvert X\rvert \le \psi^4$ at 9.6 million points |
 | [`coarea_check.py`](../scripts/coarea_check.py) | The coarea identity, to 0.04% |
 | [`shell_limit.py`](../scripts/shell_limit.py) | Many small holes spread over a shell |
