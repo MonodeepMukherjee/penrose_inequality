@@ -113,3 +113,62 @@ example {ι : Type*} [Fintype ι] [Nonempty ι] (α : ι → ℝ) (c : ι → E3
 /-! ### M6. Algebra of the second variation at Schwarzschild -/
 
 #print axioms throatVariation_optimal_neg
+
+/-! ### The least enclosing area itself: no step on paper between M3, M3' and an area
+
+`leastEnclosingArea ψ c` is the infimum of the De Giorgi perimeter, in the metric `ψ⁴ δ`, over
+bounded measurable sets containing a neighbourhood of every puncture. -/
+
+example {ι : Type*} (ψ : E3 → ℝ) (c : ι → E3) :
+    leastEnclosingArea ψ c = ⨅ (E : Set E3) (_ : Encloses c E), ⨆ (X : E3 → E3)
+      (_ : IsCalibrating ψ X), ENNReal.ofReal (∫ x in E, divergence X x) := rfl
+
+example (ψ : E3 → ℝ) (X : E3 → E3) : IsCalibrating ψ X ↔
+    ContDiff ℝ 1 X ∧ HasCompactSupport X ∧ ∀ᵐ x, ‖X x‖ ≤ ψ x ^ 4 :=
+  ⟨fun h => ⟨h.1, h.2, h.3⟩, fun h => ⟨h.1, h.2.1, h.2.2⟩⟩
+
+example {ι : Type*} (ψ : E3 → ℝ) (c : ι → E3) :
+    leastEnclosingArea ψ c ≤ enclosingCapacity ψ c :=
+  leastEnclosingArea_le_capacity ψ c
+
+example {ι : Type*} [Fintype ι] (α : ι → ℝ) (c : ι → E3) (hα : ∀ i, 0 < α i)
+    (far : ∀ i j, i ≠ j → √2 * ∑ k, α k ≤ dist (c i) (c j)) :
+    √(∑ i, (2 * α i) ^ 2)
+        ≤ √((leastEnclosingArea (fun x => 1 + ∑ i, α i / ‖x - c i‖) c).toReal / (16 * π)) ∧
+      √((leastEnclosingArea (fun x => 1 + ∑ i, α i / ‖x - c i‖) c).toReal / (16 * π))
+        ≤ ∑ i, 2 * α i :=
+  area_sandwich hα far
+
+example {ι : Type*} [Fintype ι] (α : ι → ℝ) (c : ι → E3) (hα : ∀ i, 0 ≤ α i) :
+    ENNReal.ofReal (64 * π * ∑ i, α i ^ 2)
+      ≤ leastEnclosingArea (fun x => 1 + ∑ i, α i / ‖x - c i‖) c :=
+  sum_sq_le_leastEnclosingArea hα
+
+example (a : ℝ) (ha : 0 < a) (c : Fin 2 → E3) :
+    ENNReal.ofReal (16 * π * (4 * a) ^ 2 *
+      ((4 * a + dist (c 0) (c 1)) / (4 * a + 2 * dist (c 0) (c 1))))
+      ≤ leastEnclosingArea (fun x => 1 + ∑ i, a / ‖x - c i‖) c :=
+  two_equal_le_area ha c
+#print axioms leastEnclosingArea_le_capacity
+#print axioms area_penrose_closer
+#print axioms area_penrose_any_distance
+#print axioms area_sandwich
+#print axioms sum_sq_le_leastEnclosingArea
+#print axioms interaction_le_area
+#print axioms two_equal_le_area
+#print axioms leastEnclosingArea_single
+#print axioms tendsto_area_far
+#print axioms capacity_le_nearConstant
+
+/-! ### Spherical symmetry, `K ≠ 0` allowed: outermost horizon, charge, `Λ`, dimension `n` -/
+
+#print axioms SphericalData.exists_penrose
+#print axioms SphericalData.positive_mass
+#print axioms SphericalData.penrose_charged
+#print axioms SphericalData.penrose_lambda
+#print axioms SphericalDataDim.penrose
+#print axioms SphericalDataDim.penrose_sharp
+
+/-! ### M6. The expansion behind the second variation -/
+
+#print axioms HarmonicMoments.throatArea_expansion
