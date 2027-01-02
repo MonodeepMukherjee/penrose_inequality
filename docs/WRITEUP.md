@@ -333,6 +333,28 @@ The polynomials come from a linear program; the proof only uses the inequalities
 done. Below about 26% no ellipsoid works at all distances (numerically).
 `TwoUnequalFour.lean` goes down to 20% with egg-shaped surfaces: see [AREA_BOUNDS.md](AREA_BOUNDS.md#4-two-unequal-holes).
 
+## An egg around two holes
+
+Let the lighter hole have a share `q` of the mass, `1/5 ≤ q ≤ 3/10`, and `S = M/2`, distance `dS` with `d ≤ 1.22`. (Further
+apart use M8, and for `q ≥ 3/10` the ellipsoid above.) All of this is in Lean.
+
+**The area of a star-shaped surface.** Let `r = S/p(t)` in polar coordinates about a point of the axis, `t` the cosine of the
+angle to the axis, `p > 0`. Put `F(x) = |x| p(t)/S`, which is homogeneous of degree one. The test function that falls from 1 to 0
+as `F` goes from 1 to `1 + ε` gives, for holes at `Sa` and `-Sb` inside the surface,
+
+    A ≤ S² ∫_{S²} G ψ⁴ dω,   G = √(p² + (1-t²)p'²) / p³,   ψ = 1 + q p/√(1 - 2apt + a²p²) + (1-q) p/√(1 + 2bpt + b²p²).
+
+**The eggs.** `p` is a cubic in `t`. There are two cases, each with its own polynomial coefficients in `d` and `q`.
+
+- `d ≤ 0.8`: the origin is the midpoint of the holes. With `g = (1/2 - q)d`, `v = q(1-q)d²`,
+  `p = 1 + gt + g²(1 + t²)/2 + 9v(1 - 3t²)/25 + d³(1 - t - 3t² - 6t³)/100`.
+- `0.8 ≤ d ≤ 1.22`: the origin is `3d/5` from the heavier hole, and the coefficients are bilinear in `d` and `q`.
+
+**The inequality.** As above, `G` and the two potentials are bounded by polynomials in `(t, d, q)`, and the mean of the
+resulting bound is at most 16. For `d ≤ 0.8` the polynomials agree with the Taylor expansions up to `d³`, because the
+inequality is an equality at `d = 0`. `EggBox.lean` states this for any such table of integers; `EggNear.lean` and `EggFar.lean`
+hold the two tables, and the kernel checks them with `PolyCheck3` in about 40 s together.
+
 ## M8. Distance 0.61 M is enough
 
 Same notation, all distances at least `D S` with `D = 1.22`, so `0.61 M`. All of this section is in Lean.

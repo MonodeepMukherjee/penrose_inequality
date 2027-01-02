@@ -15,6 +15,7 @@ smallest coordinate distance between two of them.
 | $\sqrt{A/16\pi} \le c\,M$ at every distance (M11) | $c = 1.0566$ | $c = 49/48 < 1.0209$ | [`area_penrose_near_sharp`](../PenroseInequality/AreaNearSharp.lean) |
 | Sharp inequality for two equal holes | $d \ge M/\sqrt2$ | every $d$ | [`two_holes_perimeter`](../PenroseInequality/TwoHoles.lean) |
 | Sharp inequality for two holes, each with at least 20% of the mass | $d \ge 0.61 M$ | every $d$ | [`area_penrose_two_unequal_four`](../PenroseInequality/TwoUnequalFour.lean) |
+| Sharp inequality for two holes, each with at least 20% of the mass, second proof | $d \ge 0.61 M$ | every $d$ | [`egg_holes_area`](../PenroseInequality/EggHoles.lean) |
 
 Sections 1 and 2 are about the first two, section 3 about M8, M8′ and M8″. The constant 1.1453 has since been
 improved to 1.0566 and then to $49/48$ by other arguments: see below.
@@ -103,7 +104,7 @@ proof with ellipsoids for a smaller range: if each hole has at least 30% of the 
 ([`UnequalHoles`](../PenroseInequality/UnequalHoles.lean), proof in the [write-up](WRITEUP.md#two-holes-of-comparable-mass-at-every-distance)).
 All of this is a special case of Bray's theorem.
 
-**The rest of this section is numerical**, and shows why ellipsoids stop near 30%. Let $q \le \tfrac12$ be the lighter hole's share of the mass. From $d = 0.61 M$
+**The following is numerical**, and is why the ellipsoid stops at 30%. Let $q \le \tfrac12$ be the lighter hole's share of the mass. From $d = 0.61 M$
 the sharp bound is a theorem (M8). Closer than that, [`unequal_hole_surfaces.py`](../scripts/unequal_hole_surfaces.py) asks
 which surfaces have area below $16\pi M^2$.
 
@@ -121,6 +122,23 @@ which surfaces have area below $16\pi M^2$.
 - **Very unequal masses.** Every ellipsoid is too large at middle distances, by up to about 0.1% at $d = M/2$ and $q = 0.1$.
   An egg-shaped surface (14 Legendre modes) or two separate spheres worked in all 121 cases tried. The hardest have the
   light hole near the heavy one's horizon, $d \approx M/2$: for $q = 0.005$ the margin there is about $10^{-5}$.
+
+### An explicit egg, for a lighter share from 10%
+
+With the origin on the axis, $\tfrac35 d$ from the heavier hole, take the surface $r = 1/p(\cos\theta)$. Here $p$ is a cubic
+whose coefficients are polynomials in $d$ and $q$, written out in [`egg_surface.py`](../scripts/egg_surface.py).
+
+- **In Lean:** the least enclosing area is at most the area of such a surface, if the holes are inside. The area is
+  the integral over the unit sphere, $t = \cos\theta$, of $\sqrt{p^2 + (1-t^2)p'^2}\;p^{-3}\,\psi^4$. This is
+  `IsCoareaFloor.le_axial_star` in [`StarSurface`](../PenroseInequality/StarSurface.lean). `le_star` there covers every surface
+  $r = 1/F(\omega)$ for which the homogeneous extension of $F$ is Lipschitz.
+- **In Lean, from 20%:** with such eggs, $\sqrt{A/16\pi} \le M$ for two holes at every distance if each has at least 20% of
+  the mass ([`EggHoles`](../PenroseInequality/EggHoles.lean), proof in the [write-up](WRITEUP.md#an-egg-around-two-holes)). The eggs used there have
+  other coefficients than `egg_surface.py`. This too is a special case of Bray's theorem.
+- **Numerical only, 10% to 20%:** for $0.1 \le q \le 0.5$ and $d \le 0.61 M$ the area of the egg in `egg_surface.py` is below
+  $16\pi M^2$, by a fraction of at least $0.030\,v^2$ with $v = 4q(1-q)(d/M)^2$, on a grid of 9,801 cases. For $q < 0.2$ the sharp bound is **not
+  proved here**. A proof needs polynomial bounds of higher degree: by a linear program, 17 in $t$ at $q = 0.1$ and
+  $d = 0.61 M$, against 9 at $q = 0.2$.
 
 ## 1. The sharp inequality at distance $M/\sqrt2$
 

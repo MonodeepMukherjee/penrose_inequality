@@ -303,6 +303,22 @@ example (α : Fin 2 → ℝ) (hα : ∀ i, 0 < α i) (share : ∀ i, 3 / 10 * �
 #print axioms unequal_holes_perimeter
 #print axioms unequal_holes_capacity
 
+/-! ### The area of star-shaped and egg-shaped surfaces bounds every coarea floor -/
+
+#print axioms IsCoareaFloor.le_star
+#print axioms IsCoareaFloor.le_axial_star
+
+/-! ### Two black holes, each with at least 20% of the mass: sharp at every distance -/
+
+example (α : Fin 2 → ℝ) (hα : ∀ i, 0 < α i) (share : ∀ i, 1 / 5 * ∑ k, α k ≤ α i)
+    (c : Fin 2 → E3) :
+    √((Area.leastEnclosingArea (fun x => 1 + ∑ i, α i / ‖x - c i‖) c).toReal / (16 * π))
+      ≤ 2 * ∑ i, α i :=
+  Area.egg_holes_area hα share c
+#print axioms Area.egg_holes_area
+#print axioms egg_holes_perimeter
+#print axioms egg_holes_capacity
+
 /-! ### M4. From one component to `n`: the constant `1 / √n` -/
 
 #print axioms penroseMass_sum_le_sqrt_card

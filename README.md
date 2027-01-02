@@ -32,6 +32,7 @@ audited with `#print axioms`.
 | M9 | **M8 for $n \ge 3$ equal black holes, at smaller distances** | sharp | equal masses, distance at least $\frac{M}{2n}\sqrt{(1+\sqrt n)^2 + \frac1n}$: $0.466 M$ for three, $0.381 M$ for four | [`EqualHoles`](PenroseInequality/EqualHoles.lean) `area_penrose_equal` |
 | M10 | **Two unequal black holes at any distance**, $K = 0$ | sharp | two holes, neither mass parameter more than four times the other | [`TwoUnequal`](PenroseInequality/TwoUnequal.lean) (up to twice), [`TwoUnequalFour`](PenroseInequality/TwoUnequalFour.lean) `area_penrose_two_unequal_four` |
 | M10′ | **A separate proof of M10 for a smaller range**: each hole has at least 30% of the total mass (mass ratio up to 7:3) | **sharp** | two holes, lighter one at least 30% of $M$ | [`UnequalHoles`](PenroseInequality/UnequalHoles.lean) `unequal_holes_area`, `unequal_holes_perimeter` |
+| M10″ | **Two holes, each with at least 20% of the total mass, with an egg-shaped surface**: a second, independent proof of the same bound as M10 | **sharp** | two holes, lighter one at least 20% of $M$ | [`EggHoles`](PenroseInequality/EggHoles.lean) `egg_holes_area`, `egg_holes_perimeter` |
 | M11 | **Any number of black holes at any distance, a better constant than M3′**; a source term in the conformal factor is allowed, which covers maximal conformally flat puncture data with $K \ne 0$ | $49/48 < 1.0209$ on $M$, **not sharp** | positive masses; source $\rho \ge 0$ bounded and integrable. That $K$ and the energy density give such a $\rho$ is on paper | [`AreaNearSharp`](PenroseInequality/AreaNearSharp.lean) `area_penrose_near_sharp`, `puncture_area_penrose_near_sharp` |
 | M12 | **Energy, momentum and area** of maximal conformally flat puncture data with $K \ne 0$ and total momentum $P$: $(2\sum\alpha_i)^2 + \lvert P\rvert^2 \le M^2$, and $\sqrt{A/16\pi} \le \tfrac{49}{48} M^{3/4}(M^2 - \theta\lvert P\rvert^2)^{1/8}$ with $\theta = 1 - (4/7)^6 > 0.965$ | **not sharp**; at most 1 on $M$ if $\lvert P\rvert \ge 0.4 M$ | as M11, $M$ the ADM energy; the constraints enter as two hypotheses (nonnegative energy density, no matter current off the punctures) | [`Momentum`](PenroseInequality/Momentum.lean) `bareMass_momentum_le`, [`AreaMomentum`](PenroseInequality/AreaMomentum.lean) `puncture_area_penrose_momentum` |
 
@@ -118,6 +119,8 @@ Each script takes from seconds to about two minutes, and fails if its check fail
 | [`two_unequal_holes.py`](scripts/two_unequal_holes.py) | The ellipsoid of M10, recomputed from the surface for 400 pairs: area below $16\pi M^2$ every time. For mass ratios above about 7:3 the best ellipsoid fails at middle distances |
 | [`surface_cells.py`](scripts/surface_cells.py) | The surfaces of M10 for mass ratios 2 to 4, read from the Lean files: area recomputed for 1,200 pairs, below $16\pi M^2$ every time, and the polynomial bounds tested at 600,000 random points |
 | [`unequal_hole_surfaces.py`](scripts/unequal_hole_surfaces.py) | Two unequal holes closer than $0.61 M$: one ellipsoid is enough at every distance if the lighter hole has at least about 26% of the mass, and fails below that. An egg-shaped surface or two spheres worked in all 121 cases |
+| [`egg_certificate.py`](scripts/egg_certificate.py) | The egg and the polynomial tables of M10″, recomputed on a grid: every bound holds |
+| [`egg_surface.py`](scripts/egg_surface.py) | An explicit egg around two holes, $r = 1/p(\cos\theta)$ with $p$ a cubic: area below $16\pi M^2$ in all 9,801 cases with the lighter hole at 10% to 50% of the mass and $d \le 0.61 M$. Proved in Lean (M10″) from 20%, with other eggs |
 | [`unequal_holes_certificate.py`](scripts/unequal_holes_certificate.py) | The surface and polynomial tables used in Lean for two holes of comparable mass, recomputed on a grid: every bound holds |
 | [`centred_sphere.py`](scripts/centred_sphere.py) | The sphere of M8″ around 4,000 random clusters of 2 to 6 holes: area within the bound proved in Lean |
 | [`test_function_lp.py`](scripts/test_function_lp.py) | The integral behind the constant 1.1453 stays below its bound for 54 configurations of 2 to 10 holes. A linear program puts the best constant of this method between 1.138 and 1.139 (an estimate) |
@@ -149,7 +152,7 @@ by `scripts/verify_and_log.py`. The layout and scripts follow
    $0.61 M$). Spheres centred at the punctures stop near $0.6075 M$ for two equal holes, so M8 is close to the
    limit of that method. For two equal holes the sharp bound is in Lean at every distance. On paper it is
    done for clusters within $0.19 M$. M9 goes further for equal masses, and M10 settles two holes with mass
-   ratio up to 4. More unequal pairs, and three or more holes, at the remaining middle distances are open for
+   ratio up to 4, and M10″ does so again with eggs from 20% of the mass. More unequal pairs, and three or more holes, at the remaining middle distances are open for
    these methods. Numerically, very unequal pairs need an egg-shaped surface, and at some distances two spheres.
 2. Put the cluster bound into Lean (M8″ comes within $O(\eta^4)$ of it; the rest needs a
    deformed sphere).
