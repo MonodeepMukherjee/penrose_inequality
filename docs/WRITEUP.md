@@ -331,6 +331,7 @@ answer implies the inequality, and the kernel runs all 11 checks in about 20 s, 
 
 The polynomials come from a linear program; the proof only uses the inequalities. The share 30% is where this was
 done. Below about 26% no ellipsoid works at all distances (numerically).
+`TwoUnequalFour.lean` goes down to 20% with egg-shaped surfaces: see [AREA_BOUNDS.md](AREA_BOUNDS.md#4-two-unequal-holes).
 
 ## M8. Distance 0.61 M is enough
 

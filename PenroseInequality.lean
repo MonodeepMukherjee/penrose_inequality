@@ -16,6 +16,14 @@ public import PenroseInequality.PerimeterLower
 public import PenroseInequality.PolyCheck
 public import PenroseInequality.TwoHolesCertificate
 public import PenroseInequality.TwoHoles
+public import PenroseInequality.RadialSurface
+public import PenroseInequality.PolyMean
+public import PenroseInequality.SurfaceCell
+public import PenroseInequality.SurfaceCellBound
+public import PenroseInequality.CellQuarterThird
+public import PenroseInequality.CellNineFortieths
+public import PenroseInequality.CellFifth
+public import PenroseInequality.TwoUnequalFour
 public import PenroseInequality.PolyCheck3
 public import PenroseInequality.UnequalHolesCertificate
 public import PenroseInequality.UnequalHoles

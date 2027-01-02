@@ -14,7 +14,7 @@ smallest coordinate distance between two of them.
 | The same within $\eta M/2$ of the centre of mass (M8″) | $c = 1.0566$ | $c = 1 + O(\eta^4)$, smaller than M11 for $\eta \le 0.53$; $1.0147$ at $\eta = \tfrac12$ | [`brillLindquist_penrose_centred`](../PenroseInequality/CentredSphere.lean) |
 | $\sqrt{A/16\pi} \le c\,M$ at every distance (M11) | $c = 1.0566$ | $c = 49/48 < 1.0209$ | [`area_penrose_near_sharp`](../PenroseInequality/AreaNearSharp.lean) |
 | Sharp inequality for two equal holes | $d \ge M/\sqrt2$ | every $d$ | [`two_holes_perimeter`](../PenroseInequality/TwoHoles.lean) |
-| Sharp inequality for two holes, each with at least 30% of the mass | $d \ge 0.61 M$ | every $d$ | [`unequal_holes_area`](../PenroseInequality/UnequalHoles.lean) |
+| Sharp inequality for two holes, each with at least 20% of the mass | $d \ge 0.61 M$ | every $d$ | [`area_penrose_two_unequal_four`](../PenroseInequality/TwoUnequalFour.lean) |
 
 Sections 1 and 2 are about the first two, section 3 about M8, M8′ and M8″. The constant 1.1453 has since been
 improved to 1.0566 and then to $49/48$ by other arguments: see below.
@@ -96,12 +96,14 @@ and is not bounded here.
 
 ## Two unequal holes
 
-**Proved in Lean.** If each of two holes has at least 30% of the mass, then $\sqrt{A/16\pi} \le M$ at every distance
+**Proved in Lean.** If each of two holes has at least 20% of the mass (mass ratio at most 4), then
+$\sqrt{A/16\pi} \le M$ at every distance ([`TwoUnequalFour`](../PenroseInequality/TwoUnequalFour.lean), method in
+[AREA_BOUNDS.md](AREA_BOUNDS.md#4-two-unequal-holes)). The surface is an ellipsoid up to ratio 2 and egg-shaped beyond. There is a second
+proof with ellipsoids for a smaller range: if each hole has at least 30% of the mass, then $\sqrt{A/16\pi} \le M$ at every distance
 ([`UnequalHoles`](../PenroseInequality/UnequalHoles.lean), proof in the [write-up](WRITEUP.md#two-holes-of-comparable-mass-at-every-distance)).
-M10 ([`TwoUnequal`](../PenroseInequality/TwoUnequal.lean)) proves the same for mass ratios up to 2, that is, a lighter share of at least
-one third, with a different ellipsoid and checker. This is a special case of Bray's theorem, with a short elementary proof.
+All of this is a special case of Bray's theorem.
 
-**The rest of this section is numerical**, and is why the proof stops at 30%. Let $q \le \tfrac12$ be the lighter hole's share of the mass. From $d = 0.61 M$
+**The rest of this section is numerical**, and shows why ellipsoids stop near 30%. Let $q \le \tfrac12$ be the lighter hole's share of the mass. From $d = 0.61 M$
 the sharp bound is a theorem (M8). Closer than that, [`unequal_hole_surfaces.py`](../scripts/unequal_hole_surfaces.py) asks
 which surfaces have area below $16\pi M^2$.
 
