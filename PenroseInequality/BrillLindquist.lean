@@ -24,8 +24,9 @@ at least `3 ∑ α i = (3 / 2) M`, we show that this total is at most `16π M²`
 inequality holds for any number of such black holes, with any positive masses.
 The constant `3` is what makes the one-variable inequality `mul_pow_four_le_one` true.
 
-This is a special case of Bray's theorem. That the least enclosing area satisfies the hypothesis
-`IsEnclosingAreaFloor` is on paper only. `PenroseInequality.CloserHoles` needs only distance
+This is a special case of Bray's theorem. The least enclosing area satisfies the hypothesis
+`IsEnclosingAreaFloor`, by `isCoareaFloor_area` in `PenroseInequality.Sandwich`.
+`PenroseInequality.CloserHoles` needs only distance
 `√2 ∑ α i`.
 -/
 
@@ -181,7 +182,7 @@ theorem sum_conformalSphereArea_le {α : ι → ℝ} {c : ι → E3} (hα : ∀ 
 
 /-- `A` is at most the total area of every family of disjoint coordinate spheres, one around
 each puncture (the closed balls are disjoint). The least area enclosing the punctures has this
-property; that step is on paper only, not in Lean. -/
+property; see `isCoareaFloor_area` in `PenroseInequality.Sandwich`. -/
 def IsEnclosingAreaFloor (ψ : E3 → ℝ) (c : ι → E3) (A : ℝ) : Prop :=
   ∀ r : ι → ℝ, (∀ i, 0 < r i) →
     Pairwise (fun i j => Disjoint (closedBall (c i) (r i)) (closedBall (c j) (r j))) →
@@ -189,8 +190,8 @@ def IsEnclosingAreaFloor (ψ : E3 → ℝ) (c : ι → E3) (A : ℝ) : Prop :=
 
 /-- **Sharp Penrose inequality for any number of separated black holes.** For
 Brill–Lindquist data whose punctures are at mutual distance at least `3 ∑ α = (3 / 2) M`, the
-least enclosing area `A` satisfies `√(A / 16π) ≤ M`. That the least enclosing area satisfies
-`hA` is proved on paper only. -/
+least enclosing area `A` satisfies `√(A / 16π) ≤ M`. The least enclosing area satisfies
+`hA` by `isCoareaFloor_area`. -/
 theorem brillLindquist_penrose {α : ι → ℝ} {c : ι → E3} (hα : ∀ i, 0 < α i)
     (hsep : ∀ i j, i ≠ j → 3 * ∑ k, α k ≤ dist (c i) (c j)) {A M : ℝ}
     (hA : IsEnclosingAreaFloor (brillLindquist α c) c A)

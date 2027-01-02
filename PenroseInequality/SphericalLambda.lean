@@ -20,7 +20,9 @@ infinity is defined here as the limit of `m_Λ`**; it is not compared with a flu
 If `m_Λ → M` then `M ≥ (ρ_a / 2) (1 - Λ ρ_a² / 3)`, `ρ_a` the area radius of the horizon.
 
 * For `Λ < 0` this is the asymptotically anti-de Sitter inequality in spherical symmetry. It is
-  sharp for every `Λ ≤ 0` and every horizon radius (`exists_sharp`, with `K ≠ 0`).
+  sharp for every `Λ ≤ 0` and every horizon radius (`exists_sharp`, with `K ≠ 0`). In that
+  example the metric is flat or hyperbolic and `ρ p² = 2 M` does not decay, so the mass comes
+  from `K` alone: the limit of `(ρ / 2) (1 - h²) - Λ ρ³ / 6` is `0`, not `M`.
 * For `Λ > 0` the hypotheses cannot hold on an end with `ρ → ∞`
   (`not_tendsto_radius_of_pos`), so the statement has content only when `ρ` stays bounded.
 -/

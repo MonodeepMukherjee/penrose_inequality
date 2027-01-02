@@ -1,0 +1,121 @@
+{
+ "matter_dec": {
+  "samples": 7463,
+  "matter_dec_holds": 7463,
+  "total_dec_holds": 7463,
+  "with_momentum": 3265,
+  "max_abs_horizon_charge": 0.9998679436202698,
+  "horizon_charge": {
+   "min_gap": -1.1102230246251565e-16,
+   "violations": 0
+  },
+  "total_charge": {
+   "min_gap": -1.1102230246251565e-16,
+   "violations": 0
+  },
+  "charge_integral": {
+   "min_gap": -1.1102230246251565e-16,
+   "violations": 0
+  },
+  "uncharged": {
+   "min_gap": 4.231979380264761e-07,
+   "violations": 0
+  }
+ },
+ "no_dec": {
+  "samples": 7740,
+  "matter_dec_holds": 1495,
+  "total_dec_holds": 5608,
+  "with_momentum": 5202,
+  "max_abs_horizon_charge": 1.285225533277644,
+  "horizon_charge": {
+   "min_gap": -0.7940325467433685,
+   "violations": 3956
+  },
+  "total_charge": {
+   "min_gap": -0.7940325467433685,
+   "violations": 3956
+  },
+  "charge_integral": {
+   "min_gap": -0.7940325467433685,
+   "violations": 3956
+  },
+  "uncharged": {
+   "min_gap": -0.7551798339274505,
+   "violations": 731
+  }
+ },
+ "total_dec_only": {
+  "samples": 9481,
+  "matter_dec_holds": 0,
+  "total_dec_holds": 9481,
+  "with_momentum": 0,
+  "max_abs_horizon_charge": 1.2997892252027274,
+  "horizon_charge": {
+   "min_gap": -0.8355932296920495,
+   "violations": 9481
+  },
+  "total_charge": {
+   "min_gap": -0.8355932296920495,
+   "violations": 9481
+  },
+  "charge_integral": {
+   "min_gap": -0.8355932296920495,
+   "violations": 9481
+  },
+  "uncharged": {
+   "min_gap": 9.01781427309345e-10,
+   "violations": 0
+  }
+ },
+ "charged_matter": {
+  "samples": 8420,
+  "matter_dec_holds": 8420,
+  "total_dec_holds": 8420,
+  "with_momentum": 3679,
+  "max_abs_horizon_charge": 0.9992915895463781,
+  "horizon_charge": {
+   "min_gap": -0.33842461905974536,
+   "violations": 1495
+  },
+  "total_charge": {
+   "min_gap": -0.6669722447189982,
+   "violations": 1143
+  },
+  "charge_integral": {
+   "min_gap": -2.220446049250313e-16,
+   "violations": 0
+  },
+  "uncharged": {
+   "min_gap": 0.00033689909615286506,
+   "violations": 0
+  }
+ },
+ "audit": {
+  "matter_dec": {
+   "data": 45,
+   "max_abs_J": 0.4581994992354937,
+   "J_error": 4.910740844632032e-06,
+   "mu_error": 1.3227003226745252e-05,
+   "min_matter_dec_slack": -8.030547883714623e-06
+  },
+  "charged_matter": {
+   "data": 48,
+   "max_abs_J": 0.5073000420740459,
+   "J_error": 2.8215016870872396e-06,
+   "mu_error": 2.5069827030732374e-05,
+   "min_matter_dec_slack": -2.484320568875995e-06
+  }
+ },
+ "checks": {
+  "matter DEC holds as built": true,
+  "no violation under matter DEC": true,
+  "RN equality reached": true,
+  "untrapped exterior forces |Q| <= rho": true,
+  "violations without DEC": true,
+  "total DEC is not enough": true,
+  "charged matter breaks both charge forms": true,
+  "integral form survives charged matter": true,
+  "constraint audit": true
+ }
+}

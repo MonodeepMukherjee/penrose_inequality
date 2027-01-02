@@ -10,6 +10,7 @@ public import PenroseInequality.LowerBound
 public import PenroseInequality.InteractionBound
 public import PenroseInequality.FarLimit
 public import PenroseInequality.FluxConstant
+public import PenroseInequality.DistanceConstant
 
 /-!
 # Both bounds for the least enclosing area
@@ -71,6 +72,22 @@ theorem area_penrose_flux [Nonempty ι] {α : ι → ℝ} {c : ι → E3} (hα :
     penroseMass (leastEnclosingArea (brillLindquist α c) c).toReal
       ≤ √(27 * √7 / 64) * (2 * ∑ i, α i) :=
   (penroseMass_area_le_capacity hα).trans (capacity_penrose_flux hα)
+
+/-- The least enclosing area satisfies the hypothesis `hA` of the earlier theorems. -/
+theorem isCoareaFloor_area {α : ι → ℝ} {c : ι → E3} (hα : ∀ i, 0 < α i) :
+    IsCoareaFloor (brillLindquist α c) c (leastEnclosingArea (brillLindquist α c) c).toReal :=
+  fun f h1 h2 h3 => by
+    rw [ENNReal.ofReal_toReal (leastEnclosingArea_ne_top hα)]
+    exact (leastEnclosingArea_le_capacity _ c).trans
+      (iInf_le_of_le f <| iInf_le_of_le h1 <| iInf_le_of_le h2 <| iInf_le _ h3)
+
+/-- Between `M / 2` and `M / √2` the constant improves with the distance `D ∑ α = D M / 2`. -/
+theorem area_le_nearConstant {α : ι → ℝ} {c : ι → E3} (hα : ∀ i, 0 < α i) {D : ℝ}
+    (hD1 : 1 ≤ D) (hD2 : D ≤ √2) (hsep : ∀ i j, i ≠ j → D * ∑ k, α k ≤ dist (c i) (c j)) :
+    (leastEnclosingArea (brillLindquist α c) c).toReal
+      ≤ nearConstant D * (16 * π * (2 * ∑ i, α i) ^ 2) :=
+  brillLindquist_area_le_nearConstant hα hD1 hD2 hsep (isCoareaFloor_area hα).isEnclosingAreaFloor
+    (brillLindquist_mass α c)
 
 /-- **Lower bound with interaction, for the least enclosing area**, at any distance. -/
 theorem interaction_le_area {α : ι → ℝ} (hα : ∀ i, 0 < α i) (c : ι → E3) :

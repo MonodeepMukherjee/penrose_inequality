@@ -18,7 +18,9 @@ with `1 ≤ D ≤ √2`, and the bound is `A ≤ G(D) 16π M²` with the explici
 `G(D) = 1 + (11 / 40) (2 - D²)`.
 
 It equals `1` at `D = √2` and `51 / 40 = 1.275` at `D = 1`, so on the whole interval it is
-better than the constant `1.3117` that is available at any distance. The proof has three steps:
+better than the constant `1.3117` of `SharperConstant`. The constant `27 √7 / 64 < 1.1163` of
+`FluxConstant` holds at any distance and is smaller than `G(D)` for `D ≤ 1.25`.
+The proof has three steps:
 
 * the spheres of `CloserHoles`, with `√2` replaced by `D`, have total area at most `64π S²`
   times `∑ x² (1 + (1 - x) / √(D² - x²))²`, where `x = α / S`;
@@ -53,7 +55,7 @@ theorem nearConstant_le {D : ℝ} (h1 : 1 ≤ D) : nearConstant D ≤ 51 / 40 :=
   unfold nearConstant
   nlinarith
 
-/-- For `D ≥ 1` the constant is better than the one available at any distance. -/
+/-- For `D ≥ 1` the constant is better than the one of `SharperConstant` for any distance. -/
 theorem nearConstant_lt_any_distance {D : ℝ} (h1 : 1 ≤ D) :
     nearConstant D < 18 / (128 * Real.log 2 - 75) := by
   have h2 := Real.log_two_gt_d9
@@ -308,8 +310,8 @@ theorem sum_conformalSphereArea_near_le {α : ι → ℝ} {c : ι → E3} (hα :
 /-- **Area bound with a distance-dependent constant.** For Brill–Lindquist data whose punctures
 are at mutual distance at least `D ∑ α = D M / 2`, with `1 ≤ D ≤ √2`, the least enclosing area
 is at most `(1 + (11 / 40) (2 - D²)) 16π M²`. This concerns time-symmetric data, where Bray's
-theorem gives the constant `1`. That the least enclosing area satisfies `hA` is not proved in
-this file. -/
+theorem gives the constant `1`. For the least enclosing area itself see
+`area_le_nearConstant` in `PenroseInequality.Sandwich`. -/
 theorem brillLindquist_area_le_nearConstant {α : ι → ℝ} {c : ι → E3} (hα : ∀ i, 0 < α i)
     {D : ℝ} (hD1 : 1 ≤ D) (hD2 : D ≤ √2)
     (hsep : ∀ i j, i ≠ j → D * ∑ k, α k ≤ dist (c i) (c j)) {A M : ℝ}

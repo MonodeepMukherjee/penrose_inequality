@@ -165,7 +165,7 @@ example (a : ℝ) (ha : 0 < a) (c : Fin 2 → E3) :
 #print axioms two_equal_le_area
 #print axioms leastEnclosingArea_single
 #print axioms tendsto_area_far
-#print axioms capacity_le_nearConstant
+#print axioms area_le_nearConstant
 
 /-! ### Spherical symmetry, `K ≠ 0` allowed: outermost horizon, charge, `Λ`, dimension `n` -/
 

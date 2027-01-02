@@ -16,7 +16,8 @@ not change. To second order, with `Y` of mean square `1`, the area changes by `4
 `q = 8 (l² + l + 1) η² - 16 (2l + 1) η ε + 24 ε²`.
 
 The expansion itself is derived in `docs/WRITEUP.md` and checked in
-`scripts/second_variation.py`; it is not formalized. This file proves what follows from `q`.
+`scripts/second_variation.py`; its calculus is in
+`PenroseInequality.SecondVariationExpansion`. This file proves what follows from `q`.
 -/
 
 @[expose] public section
