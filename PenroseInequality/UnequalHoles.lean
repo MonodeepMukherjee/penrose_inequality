@@ -119,7 +119,7 @@ theorem IsCoareaFloor.le_ellipsoid {ι : Type*} [Fintype ι] {α : ι → ℝ} {
 
 namespace UnequalHoles
 
-open PolyCheck PolyCheck.PolyExpr3
+open PolyCheck PolyCheck3 PolyCheck3.PolyExpr3
 
 /-! ### The mean over the sphere -/
 

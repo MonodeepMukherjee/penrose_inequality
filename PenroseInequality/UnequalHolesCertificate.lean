@@ -32,7 +32,7 @@ depend on how they were found.
 
 namespace Penrose.UnequalHoles
 
-open PolyCheck PolyCheck.PolyExpr3
+open PolyCheck3 PolyCheck3.PolyExpr3
 
 /-- Scale of `lightTab` and `heavyTab`. -/
 def scale : ℤ := 6250000000

@@ -371,6 +371,60 @@ example (a : ℝ) (ha : 0 < a) (c : Fin 2 → E3) :
 #print axioms Area.tendsto_area_far
 #print axioms Area.area_le_nearConstant
 
+/-! ### Two unequal holes at any distance, mass ratio at most `2` -/
+
+example (a b : ℝ) (ha : 0 < a) (hb : 0 < b) (hab : a ≤ 2 * b) (hba : b ≤ 2 * a) (p q : E3) :
+    √((Area.leastEnclosingArea (fun x => 1 + ∑ i, ![a, b] i / ‖x - ![p, q] i‖) ![p, q]).toReal
+      / (16 * π)) ≤ 2 * (a + b) := by
+  have h := Area.area_penrose_two_unequal (α := ![a, b]) (c := ![p, q])
+    (fun i => by fin_cases i <;> assumption) hab hba
+  rwa [Fin.sum_univ_two] at h
+#print axioms Area.area_penrose_two_unequal
+#print axioms capacity_penrose_two_unequal
+#print axioms perimeter_penrose_two_unequal
+#print axioms PolyCheck.PolyExpr3.nonneg_of_packed
+
+/-! ### Equal holes: the sharp bound at smaller distances -/
+
+example {ι : Type*} [Fintype ι] (a : ℝ) (ha : 0 < a) (c : ι → E3)
+    (far : ∀ i j, i ≠ j →
+      a * √((1 + √(Fintype.card ι)) ^ 2 + 1 / (Fintype.card ι : ℝ)) ≤ dist (c i) (c j)) :
+    √((Area.leastEnclosingArea (fun x => 1 + ∑ i, a / ‖x - c i‖) c).toReal / (16 * π))
+      ≤ 2 * (Fintype.card ι * a) :=
+  area_penrose_equal ha far
+
+#print axioms area_penrose_equal
+#print axioms perimeter_penrose_equal
+#print axioms equalDistance_three_lt
+
+/-! ### M11. Any number of black holes at any distance, constant `49 / 48`
+
+Not sharp. In the second statement `ρ = -Δψ ≥ 0` is the source in the Hamiltonian constraint of
+maximal conformally flat data with `K ≠ 0`; that equation is on paper only. -/
+
+example {ι : Type*} [Fintype ι] [Nonempty ι] (α : ι → ℝ) (c : ι → E3) (hα : ∀ i, 0 < α i) :
+    √((Area.leastEnclosingArea (fun x => 1 + ∑ i, α i / ‖x - c i‖) c).toReal / (16 * π))
+      ≤ 49 / 48 * (2 * ∑ i, α i) :=
+  Area.area_penrose_near_sharp hα
+
+example {ι : Type*} [Fintype ι] [Nonempty ι] (α : ι → ℝ) (c : ι → E3) (ρ : E3 → ℝ) (B M : ℝ)
+    (hα : ∀ i, 0 < α i) (h0 : ∀ y, 0 ≤ ρ y) (hB : ∀ y, ρ y ≤ B)
+    (hi : MeasureTheory.Integrable ρ)
+    (adm : Tendsto (fun x => 2 * ‖x‖ * ((1 + ∑ i, α i / ‖x - c i‖
+      + (4 * π)⁻¹ * ∫ y, ρ y / ‖x - y‖) - 1)) (Bornology.cobounded E3) (𝓝 M)) :
+    √((Area.leastEnclosingArea (fun x => 1 + ∑ i, α i / ‖x - c i‖
+      + (4 * π)⁻¹ * ∫ y, ρ y / ‖x - y‖) c).toReal / (16 * π)) ≤ 49 / 48 * M :=
+  Area.puncture_area_penrose_near_sharp hα h0 hB hi adm
+
+#print axioms Area.area_penrose_near_sharp
+#print axioms Area.puncture_area_penrose_near_sharp
+#print axioms Area.puncture_area_ne_top
+#print axioms perimeter_penrose_near_sharp
+#print axioms capacity_penrose_near_sharp
+#print axioms volume_superlevel_le
+#print axioms isoperimetric_fun
+#print axioms BrunnMinkowski3D.brunnMinkowski3D
+
 /-! ### Spherical symmetry, `K ≠ 0` allowed: outermost horizon, charge, `Λ`, dimension `n` -/
 
 #print axioms SphericalData.exists_penrose

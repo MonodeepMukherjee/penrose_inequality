@@ -22,7 +22,6 @@ audited with `#print axioms`.
 | M3‴ | **Lower bounds**, at any distance: $A \ge 16\pi\sum m_i^2$, and more when holes are close. For two equal holes $A \ge 16\pi M^2\frac{M+d}{M+2d}$ | exact for one hole, and in the limit of large distances | positive masses only | [`LowerBound`](PenroseInequality/LowerBound.lean), [`Sandwich`](PenroseInequality/Sandwich.lean) `interaction_le_area` |
 | | **A second, independent proof** of the coarea step and of lower bounds, for the least perimeter over *open* sets. The two definitions are compared in [`AreaComparison`](PenroseInequality/AreaComparison.lean) | as in M3, 1.0566 | as in M3, M3′ | [`Perimeter`](PenroseInequality/Perimeter.lean) `perimeter_penrose_closer`, [`PerimeterLower`](PenroseInequality/PerimeterLower.lean) `enclosingPerimeter_one`, [`CapacityInteraction`](PenroseInequality/CapacityInteraction.lean) |
 | **Two equal holes** | **Two equal black holes at any distance**: the least enclosing area satisfies the inequality | **sharp** | two holes, equal masses | [`TwoHoles`](PenroseInequality/TwoHoles.lean) `two_holes_perimeter` |
-| **Two holes of comparable mass** | **Two black holes at any distance, each with at least 30% of the total mass**: the least enclosing area satisfies the inequality | **sharp** | two holes, lighter one at least 30% of $M$ | [`UnequalHoles`](PenroseInequality/UnequalHoles.lean) `unequal_holes_area`, `unequal_holes_perimeter` |
 | M4 | If each of $n$ horizons satisfies the inequality alone, the total area satisfies it with a factor $1/\sqrt n$; arithmetic alone gives no better | $1/\sqrt n$ | none | [`Basic`](PenroseInequality/Basic.lean) |
 | M5 | A radial Jang graph with finite slope at one sphere never blows up further out, as long as the spheres there are untrapped. Going inwards, nothing is claimed | – | spherical symmetry | [`Jang`](PenroseInequality/Jang.lean) `jang_abs_lt_one` |
 | M6 | Near Schwarzschild, moving the throat lowers its area by $8\varepsilon^2\frac{(l-1)(l+2)}{l^2+l+1}$ (units $4\pi S^2$) | second order | the expansion is in Lean, given the integrals of a spherical harmonic; that other surfaces do no better is not proved | [`SecondVariationExpansion`](PenroseInequality/SecondVariationExpansion.lean) |
@@ -30,6 +29,10 @@ audited with `#print axioms`.
 | M8 | **M3 at a smaller distance**: any number of black holes, any positive masses | sharp | pairwise coordinate distance at least $0.61 M$ | [`CloserStill`](PenroseInequality/CloserStill.lean), [`EnclosingSphere`](PenroseInequality/EnclosingSphere.lean) `area_penrose_separation` |
 | M8′ | Any number of black holes, all within $\delta$ of some point | $\sqrt{1 + (2\delta/M)^2}$ on $M$, tends to 1 as they merge | positive masses only | [`EnclosingSphere`](PenroseInequality/EnclosingSphere.lean) `area_penrose_enclosed` |
 | M8″ | Any number of black holes, all within $\eta M/2$ of their **centre of mass**, $\eta < 1$. Example: all mutual distances at most $M/4$ | $1 + O(\eta^4)$ on $M$; $1.0147$ in the example | positive masses only | [`CentredSphere`](PenroseInequality/CentredSphere.lean) `area_penrose_centred`, `area_penrose_diameter` |
+| M9 | **M8 for $n \ge 3$ equal black holes, at smaller distances** | sharp | equal masses, distance at least $\frac{M}{2n}\sqrt{(1+\sqrt n)^2 + \frac1n}$: $0.466 M$ for three, $0.381 M$ for four | [`EqualHoles`](PenroseInequality/EqualHoles.lean) `area_penrose_equal` |
+| M10 | **Two unequal black holes at any distance**, $K = 0$ | sharp | two holes, neither mass parameter more than twice the other | [`TwoUnequal`](PenroseInequality/TwoUnequal.lean) `area_penrose_two_unequal` |
+| M10′ | **M10 for more unequal masses**: each hole has at least 30% of the total mass (mass ratio up to 7:3), by a separate proof | **sharp** | two holes, lighter one at least 30% of $M$ | [`UnequalHoles`](PenroseInequality/UnequalHoles.lean) `unequal_holes_area`, `unequal_holes_perimeter` |
+| M11 | **Any number of black holes at any distance, a better constant than M3′**; a source term in the conformal factor is allowed, which covers maximal conformally flat puncture data with $K \ne 0$ | $49/48 < 1.0209$ on $M$, **not sharp** | positive masses; source $\rho \ge 0$ bounded and integrable. That $K$ and the energy density give such a $\rho$ is on paper | [`AreaNearSharp`](PenroseInequality/AreaNearSharp.lean) `area_penrose_near_sharp`, `puncture_area_penrose_near_sharp` |
 
 Start with [`verify/Headline.lean`](verify/Headline.lean), which restates the main theorems with
 every hypothesis visible. [docs/WRITEUP.md](docs/WRITEUP.md) has the proofs in ordinary mathematics.
@@ -40,11 +43,11 @@ distance at least $\tfrac32 M$ ([`BrillLindquist`](PenroseInequality/BrillLindqu
 ([`AnyDistance`](PenroseInequality/AnyDistance.lean)) and $1.1453$
 ([`SharperConstant`](PenroseInequality/SharperConstant.lean)) at any distance.
 
-M8 improves M3. M8″ improves M3′ for holes within $0.31 M$ of their centre of mass, and M8′ for holes within $0.17 M$
-of any point. They hold for the same $A$, with no hypothesis about it.
+M8 improves M3, and M11 improves M3′. M8″ improves M11 for holes within $0.26 M$ of their centre of mass, and M8′ for holes
+within $0.10 M$ of any point. They hold for the same $A$, with no hypothesis about it.
 
 **[docs/AREA_BOUNDS.md](docs/AREA_BOUNDS.md)** has the latest results in detail, with 14 figures in 8K, and the results that are
-so far on paper only. [docs/RESULTS.md](docs/RESULTS.md) covers M3, the constant 1.1453, M8, M8′ and M8″.
+so far on paper only. [docs/RESULTS.md](docs/RESULTS.md) covers M3, the constant 1.1453, M8, M8′, M8″ and M11.
 
 ![Modules and what they prove](docs/figures/proof_map.png)
 
@@ -57,7 +60,7 @@ Lean theorems, for any number of holes and any positive masses. Curves are numer
 
 - **M1** defines $\mu$ and $J$ by the constraint equations written in spherical symmetry. Their
   derivation from a general metric is not formalized, because Mathlib has no scalar curvature.
-- **The area `A` in M3, M3′ and M8 to M8″** is the least area of a surface enclosing all the punctures. Holes close
+- **The area `A` in M3, M3′ and M8 to M10** is the least area of a surface enclosing all the punctures. Holes close
   enough to share a common horizon (two equal holes with $d < 0.766 M$, numerically) can have a horizon
   of larger area than `A`. These theorems do not bound that area; Bray's theorem does.
 - **The definition of `A`** is the least De Giorgi perimeter. That it equals the usual surface area for smooth
@@ -104,9 +107,11 @@ Each script takes from seconds to about two minutes, and fails if its check fail
 | [`second_variation.py`](scripts/second_variation.py) | The quadratic form of M6 agrees with the exact area |
 | [`two_hole_axisym.py`](scripts/two_hole_axisym.py) | Two equal holes: one common surface has the least area below $d \approx 0.612 M$, and it disappears at $d \approx 0.766 M$ |
 | [`sandwich_check.py`](scripts/sandwich_check.py) | 224 configurations of 2 to 8 holes: consistent with both bounds on $A$ |
+| [`equal_holes.py`](scripts/equal_holes.py) | The spheres behind the bound for equal holes, 2 to 12 holes at the least allowed distance: area below $16\pi M^2$ every time |
 | [`closer_holes.py`](scripts/closer_holes.py) | The spheres of M3 in 3D, 2 to 6 holes at the least allowed distance: area ≤ the proof's bound ≤ $16\pi M^2$ every time. For two equal holes, separate spheres centred at the punctures work down to $d \approx 0.607 M$ |
 | [`two_holes.py`](scripts/two_holes.py) | The ellipsoid around two equal holes has area below $16\pi M^2$ up to $d = M/\sqrt2$. Round spheres and confocal ellipsoids around both holes do not |
-| [`two_unequal_holes.py`](scripts/two_unequal_holes.py) | Two unequal holes closer than $0.61 M$: one ellipsoid is enough at every distance if the lighter hole has at least about 26% of the mass, and fails below that. An egg-shaped surface or two spheres worked in all 121 cases |
+| [`two_unequal_holes.py`](scripts/two_unequal_holes.py) | The ellipsoid of M10, recomputed from the surface for 400 pairs: area below $16\pi M^2$ every time. For mass ratios above about 7:3 the best ellipsoid fails at middle distances |
+| [`unequal_hole_surfaces.py`](scripts/unequal_hole_surfaces.py) | Two unequal holes closer than $0.61 M$: one ellipsoid is enough at every distance if the lighter hole has at least about 26% of the mass, and fails below that. An egg-shaped surface or two spheres worked in all 121 cases |
 | [`unequal_holes_certificate.py`](scripts/unequal_holes_certificate.py) | The surface and polynomial tables used in Lean for two holes of comparable mass, recomputed on a grid: every bound holds |
 | [`centred_sphere.py`](scripts/centred_sphere.py) | The sphere of M8″ around 4,000 random clusters of 2 to 6 holes: area within the bound proved in Lean |
 | [`test_function_lp.py`](scripts/test_function_lp.py) | The integral behind the constant 1.1453 stays below its bound for 54 configurations of 2 to 10 holes. A linear program puts the best constant of this method between 1.138 and 1.139 (an estimate) |
@@ -134,13 +139,13 @@ by `scripts/verify_and_log.py`. The layout and scripts follow
 
 ## Next steps
 
-1. Close the gap between M3′ (any distance, constant 1.0566) and M8 (sharp, distance at least
+1. Close the gap between M11 (any distance, constant $49/48$) and M8 (sharp, distance at least
    $0.61 M$). Spheres centred at the punctures stop near $0.6075 M$ for two equal holes, so M8 is close to the
    limit of that method. For two equal holes the sharp bound is in Lean at every distance. On paper it is
-   done for clusters within $0.19 M$. Two unequal holes, and three or more holes, at middle
-   distances are open for these methods, except two holes with at least 30% of the mass each, where the sharp
-   bound is in Lean. More unequal masses need an egg-shaped surface, and at some distances two spheres.
-2. Put the cluster bound into Lean (M8″ comes within $O(\eta^4)$ of it; the rest needs a deformed sphere), and the constant $49/48$. The last needs the
-   isoperimetric inequality.
+   done for clusters within $0.19 M$. M9 goes further for equal masses, and M10′ settles two holes with at least
+   30% of the mass each. More unequal pairs, and three or more holes, at the remaining middle distances are open for
+   these methods. Numerically, very unequal pairs need an egg-shaped surface, and at some distances two spheres.
+2. Put the cluster bound into Lean (M8″ comes within $O(\eta^4)$ of it; the rest needs a
+   deformed sphere).
 3. State the general conjecture in Lean. This needs scalar curvature, ADM limits and
    enclosing cuts on a manifold.

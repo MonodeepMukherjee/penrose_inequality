@@ -33,7 +33,9 @@ Here the kernel works with a few very large integers instead.
 
 @[expose] public section
 
-namespace Penrose.PolyCheck
+namespace Penrose.PolyCheck3
+
+open PolyCheck
 
 open Filter Topology
 
@@ -1177,6 +1179,6 @@ theorem val_hom_meanFrac (e : PolyExpr3) (x : ℝ) {v w : ℝ} (hv : 0 ≤ v) (h
 
 end PolyExpr3
 
-end Penrose.PolyCheck
+end Penrose.PolyCheck3
 
 end

@@ -26,6 +26,23 @@ jobs:
       - run: pip install -r requirements.txt && mkdir -p logs
       - run: |
           for s in second_variation spherical_adversary brill_lindquist_search bowen_york_spin \
-            closer_holes test_function_lp optimal_surfaces two_holes two_unequal_holes centred_sphere \
-            unequal_holes_certificate
+            closer_holes test_function_lp optimal_surfaces two_holes centred_sphere near_sharp \
+            unequal_hole_surfaces unequal_holes_certificate
           do python3 scripts/$s.py; done
+
+  area-numerics:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        scripts:
+          - calibration_check coarea_check two_hole_axisym two_hole_unequal equal_holes two_unequal_holes
+          - charged_spherical lambda_spherical higher_dim_spherical higher_dim_bl shell_limit
+          - sandwich_check
+          - merger_energy
+          - two_hole_certificate small_diameter_certificate interval_two_holes
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -r requirements.txt sympy mpmath contourpy
+      - run: |
+          for s in ${{ matrix.scripts }}; do python3 scripts/$s.py; done
