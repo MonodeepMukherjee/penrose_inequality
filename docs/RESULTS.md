@@ -1,0 +1,133 @@
+# Results, January 2027: closer black holes and a better constant
+
+Two theorems about Brill–Lindquist data: any number of black holes at rest, with any positive masses.
+$M$ is the ADM mass, $A$ is the least area of a surface enclosing all the
+punctures (the centres of the holes), and $d$ is the
+smallest coordinate distance between two of them.
+
+| Theorem | Before | Now | Lean |
+| :--- | :-: | :-: | :--- |
+| Sharp inequality $\sqrt{A/16\pi} \le M$ for separated punctures | $d \ge 1.5 M$ | $d \ge M/\sqrt2 \approx 0.707 M$ | [`brillLindquist_penrose_closer`](../PenroseInequality/CloserHoles.lean) |
+| $\sqrt{A/16\pi} \le c\,M$ at every distance | $c = 1.378$ | $c = 1.1453$ | [`brillLindquist_penrose_any_distance_sharper`](../PenroseInequality/SharperConstant.lean) |
+
+**What this is not.** These data have $K = 0$, and for $K = 0$ Bray proved the sharp inequality in full
+in 2001. So neither theorem is a new case of the Penrose inequality. What they add is a short,
+elementary, machine-checked proof. The general spacetime inequality is not proved here.
+
+**Which area is bounded.** Holes close enough to share a common horizon (two equal holes with
+$d < 0.766 M$, numerically) can have a horizon of larger area than $A$. At $d = M/\sqrt2$ it is about
+$0.985 \cdot 16\pi M^2$, against $0.918$ for separate spheres. These theorems bound $A$, not that horizon;
+Bray's theorem bounds both.
+
+**What is on paper only.** In both theorems $A$ enters through a property of the least enclosing area,
+stated as a hypothesis: for the first, that disjoint spheres around the holes have at least that
+much area; for the second, the coarea formula. Proofs: [WRITEUP.md](WRITEUP.md).
+
+## 1. The sharp inequality at distance $M/\sqrt2$
+
+Put one sphere around each hole. If their total area is at most $16\pi M^2$, so is $A$. The earlier
+proof used the largest value of the conformal factor on each sphere. The new one bounds its
+fourth-power mean, through an exact formula for the mean of $|x - c|^{-4}$, and uses slightly
+smaller spheres.
+
+![Area of enclosing surfaces against distance](figures/separation_thresholds.png)
+
+*Two equal holes: area of several enclosing surfaces against distance. The dashed vertical lines are the
+theorems, which hold for any number of holes and any positive masses. The curves are numerics.*
+
+Two equal holes, area divided by $16\pi M^2$ (the sharp inequality says at most 1):
+
+| $d/M$ | earlier spheres | new spheres | best centred spheres |
+| :-: | :-: | :-: | :-: |
+| 0.6 | 1.079 | 1.008 | 1.007 |
+| 0.72 | 0.954 | 0.910 | 0.910 |
+| 1 | 0.802 | 0.785 | 0.782 |
+| 1.5 | 0.689 | 0.690 | 0.681 |
+| 2.5 | 0.608 | 0.621 | 0.605 |
+
+The new spheres are chosen for distances near $M/\sqrt2$. Beyond about $1.45 M$ the earlier ones are slightly better.
+
+**How much room is left.** Least $d/M$ at which each argument works for two holes, where $q$ is the
+smaller hole's share of the mass:
+
+| $q$ | this proof's estimate | best spheres centred at the punctures | best two separate surfaces |
+| :-: | :-: | :-: | :-: |
+| 0.01 | 0.705 | 0.509 | 0.504 |
+| 0.05 | 0.698 | 0.531 | 0.522 |
+| 0.1 | 0.689 | 0.550 | 0.541 |
+| 0.2 | 0.674 | 0.577 | 0.570 |
+| 0.3 | 0.663 | 0.594 | 0.589 |
+| 0.5 | 0.653 | 0.607 | 0.604 |
+
+As $q \to 0$ the first column tends to $1/\sqrt2$, so this estimate cannot go lower for all masses.
+Below the last column, one surface around both holes is needed.
+
+**Attempts to break it.** 100 families of 2 to 6 holes in 3D, at exactly the least allowed distance:
+in lines, regular shapes, clusters, and with masses differing by more than six orders of magnitude.
+The area never exceeded the proof's bound, and the bound never exceeded $16\pi M^2$.
+
+## 2. Every distance, with constant 1.1453
+
+$$\sqrt{\frac{A}{16\pi}} \;\le\; \sqrt{\frac{18}{128\ln 2 - 75}}\; M, \qquad \sqrt{\frac{18}{128\ln 2 - 75}} \approx 1.14529$$
+
+The area is bounded by an integral over space of a test function that depends only on the conformal
+factor. The new test function switches on gradually instead of abruptly.
+
+![Constants valid at every distance](figures/any_distance_constant.png)
+
+*Left: constants valid at every distance. Right: the weight of each test function.*
+
+**How far this method can go.** Keep the two estimates in the proof: $|\nabla\psi| \le \sum \alpha_i/r_i^2$, and
+then a sum of radial kernels. A linear program finds the best function of $\psi$ for them:
+
+| grid | $c$, discretized | $c$, same function on a fine grid |
+| :-: | :-: | :-: |
+| 20 × 40 | 1.1288 | 1.1540 |
+| 40 × 80 | 1.1366 | 1.1426 |
+| 80 × 160 | 1.1378 | 1.1394 |
+| 160 × 320 | 1.1383 | 1.1387 |
+
+So the best constant of this method is about 1.138 to 1.139. This is a numerical estimate, not a
+rigorous bound. Better estimates might go lower.
+
+**Attempts to break it.** The integral was computed for 30 pairs of holes and 24 groups of 3 to 10.
+It came within 0.02% of the bound for nearly merged holes, and never exceeded it.
+
+## 3. More figures
+
+![Two holes merging](figures/merging_holes.png)
+
+*Two equal holes at four distances, with the least-area enclosing surface found numerically. At
+$0.6 M$ one common surface already has less area than two separate ones.*
+
+![Embedding of the Schwarzschild equatorial plane](figures/isometric_embedding.png)
+
+*The equatorial plane of one Schwarzschild black hole, drawn so that lengths are correct. The throat has
+area exactly $16\pi M^2$: equality in the Penrose inequality.*
+
+![One spinning hole](figures/spin.png)
+
+*One spinning Bowen–York hole, where $K \ne 0$. Numerics for 11 spins. Here $\mathrm{tr}\, K = 0$, so the
+lower curve has to stay below 1 by Bray's theorem; only the upper one, with the spin term, is a real test.*
+
+![Second variation](figures/second_variation.png)
+
+*Near one black hole, the change of area to second order (M6). For $\ell \ge 3$, both the round sphere
+and the level set of $\psi$ have too much area.*
+
+All figures are 7680 × 4320. To redraw one:
+```bash
+pip install matplotlib pillow && python3 scripts/make_figures.py separation_thresholds
+```
+
+## 4. How to check
+
+```bash
+lake exe cache get && lake build && bash scripts/verify_headline.sh
+```
+```bash
+python3 scripts/closer_holes.py && python3 scripts/test_function_lp.py
+```
+
+The first must end with `[PASS] 17 headline theorems`. It fails if any of them depends on anything
+beyond Lean's three standard axioms.
