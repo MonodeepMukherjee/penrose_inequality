@@ -387,3 +387,36 @@ Hence the leading correction from a degree-`l` term is
 So a deformation can always lower the leading `η⁶` excess if some `w_l` with `l ≥ 2` is nonzero.
 This matches §14 and explains why l ≤ 3 was enough for the sample. It is still leading order only:
 the O(η⁸) terms, and the coupling between different `l` at higher order, are not controlled here.
+
+## 16. General higher-order error bound for a degree-`l` deformation
+
+Test deformation: `f = ∑_{l} t_l w_l` with `|t_l| ≤ 1` (for example the leading-order optimum
+`t_l = (2l+1)/(l²+l+1)`). Let `ε = η²/(1−η)`, so that `|w_l| ≤ η^l` and `|f| ≤ F₀ := ε`. Define
+`Gq = ∑_{l≥2} (l(l+1)/2) η^l` (so `|∇f| ≤ Gq`), `Q₀ = Gq²`, `s₀ = η/(1−F₀)`,
+`V = s₀²/((1−s₀)(1−F₀))`, and `ρ = F₀ ∑_{l≥2} η^l (l+1)(1−F₀)^{−(l+2)}`, and
+`M_k(F₀) = (1−F₀)^{−k} − 1 − kF₀`. Then, with the exact quadratic model
+
+  `L = (1/64π) [24∫w² + ∑_l (8(l²+l+1) t_l² − 16(2l+1) t_l) ∫w_l²]`,
+
+  **`| R(f) − 1 − L | ≤ (1/64π) [ 32·4π ∑_{l≥2} η^l M_{l+1}(F₀) + 16·4π F₀ ρ + 24·4π (2ε ρ + ρ²) ]`**
+  **`+ (1/2) [F₀³ + F₀²V + 2F₀Q₀ + 3F₀V² + 2Q₀V + V³] + (tail)`.**
+
+Where the pieces come from:
+
+* `∫v = −∑_l (l+1)∫f w_l + ∑_l ∫Δ_{l+1} w_l` is exact, with `g^{−k} = 1 − kf + Δ_k`, `|Δ_k| ≤ M_k(F₀)`
+  (generalises §9);
+* `∫fv` differs from `∫fw` by `∫f r`, with `|r| ≤ ρ` (generalises §10);
+* `∫v²` differs from `∫w²` by `2∫wr + ∫r²` (generalises §10);
+* the cubic terms are bounded as in §11, with the general `F₀`, `V`, `Q₀`;
+* the tail is the Cauchy estimate of §12, valid for `η ≲ 0.15` under the same branch-point condition.
+
+The quadratic model is exact in its `f`-dependence, because `∫f²`, `∫|∇f|²` and `∫f w_l` are
+orthogonal sums over the degrees.
+
+**Numerical check.** For 120 random clusters with `η ∈ [0.05, 0.15]`, and the test deformation with
+`l = 2, 3` and `t = (5/7, 7/13)`, the non-tail bound holds, with the worst ratio of error to bound
+equal to `1e−4`. The margin is very large, so these constants are loose, and the check says little
+about their sharpness. The tail is not included in the check.
+
+**Status.** This is a paper bound with explicit constants, the structure is checked numerically for
+`l = 2, 3`, and the tail is still the crude Cauchy bound of §12. Nothing here is formalized.
