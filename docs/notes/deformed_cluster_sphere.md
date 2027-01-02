@@ -247,3 +247,22 @@ Checked on 386 random clusters with `η < 0.5`: the largest ratio of the actual 
 
 **Still missing:** the cubic terms of §7 and the tail of the pointwise expansion. The `∫f²` and `∫q`
 terms are exact (`∫f² = (25/49)∫w₂²`, `∫q = 6∫f²`), so they need no remainder.
+
+## 11. Cubic terms, and the tail (explicit bound for the cubic; tail empirical only)
+
+**Cubic terms.** Let `F₀ = (5/7)η²`, `Q₀ = (15/7)² η⁴`, and `V = s₀² / ((1 − s₀)(1 − F₀))` with
+`s₀ = η/(1 − F₀)`. Pointwise, `|f| ≤ F₀`, `q ≤ Q₀` and `|v| ≤ V` (from §8, since `g ≥ 1 − F₀`).
+The cubic part of §7 contributes to `A/(16πM²)` at most
+
+  `(1/2) [F₀³ + F₀²V + 2F₀Q₀ + 3F₀V² + 2Q₀V + V³]`,
+
+which for small η is about `9.9 η⁶`. This is rigorous given the pointwise bounds; the four
+sup bounds were asserted on every test cluster.
+
+Checked on 390 random clusters with `η < 0.5`: the largest ratio of the actual cubic contribution to
+this bound was `0.0071`.
+
+**Tail.** The integrand differs from the polynomial through `t⁶` (§7) by terms of weight `≥ η⁸`. On
+300 clusters the error scales as `η^7.8` (§7). **I have not derived an explicit constant for it**, so
+the deformed sphere still has no complete `C η⁶` bound. Finishing it needs a Taylor remainder
+estimate for `(1 + 1/g + v)⁴ g √(g² + q)` in the variables `(f, v, q)` on the box above.
