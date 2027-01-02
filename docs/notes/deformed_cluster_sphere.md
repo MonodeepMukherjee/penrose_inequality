@@ -420,3 +420,27 @@ about their sharpness. The tail is not included in the check.
 
 **Status.** This is a paper bound with explicit constants, the structure is checked numerically for
 `l = 2, 3`, and the tail is still the crude Cauchy bound of §12. Nothing here is formalized.
+
+## 17. Tightened constants for §16
+
+Three changes, all still rigorous:
+
+1. **The test coefficients enter.** For `f = ∑_{l∈S} t_l w_l`, use `F₀ = ∑_{l∈S} |t_l| η^l` and
+   `Gq = ∑_{l∈S} |t_l| (l(l+1)/2) η^l`, instead of the `l`-free sums `η²/(1−η)` and
+   `∑_{l≥2}(l(l+1)/2)η^l`. Here `S` is the set of modes that `f` actually contains.
+2. **Cauchy–Schwarz with the addition theorem.** `∫|w_l| ≤ (4π / √(2l+1)) η^l`, from
+   `∫ w_l² = (4π/(2l+1)) ∑ᵢⱼ pᵢ pⱼ hᵢ^l hⱼ^l P_l(ĉᵢ·ĉⱼ) ≤ (4π/(2l+1)) η^{2l}`. This replaces
+   `4π η^l` in the `∫v` remainder.
+3. The `∫fv`, `∫v²`, cubic and tail pieces keep their §16 form, with the new `F₀`, `Gq`.
+
+With `t = (5/7, 7/13)`, the bound is, for small η, about **29 η⁶**, against **70 η⁶** before
+(at `η = 0.1`, the average over 60 random clusters).
+
+**Check.** At `η = 0.1`, 60 random clusters, the largest `|error| / η⁶` is `0.0047`, and the largest
+ratio of error to the new bound is `1.7e−4`. So the bound is still about 6000 times the actual error.
+
+**Where the slack remains.** Almost all of it is in sup-norm steps: `|Δ_k| ≤ M_k`, `|r| ≤ ρ` and
+`|v| ≤ V` are each taken as a pointwise maximum, and the cubic terms multiply these maxima together.
+Sharper constants would need `L²` estimates on the products, using the exact norms
+`‖w_l‖₂`, which I have not done. I stopped here because further gains are of the same kind as the
+ones above, and the remaining gap is not an error in the derivation.
