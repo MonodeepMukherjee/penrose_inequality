@@ -37,24 +37,58 @@ with excess `(3/8π) ‖w₂‖²` at leading order. This is the structural fact
 task: an l = 2 deformation has a chance to absorb the leading error, and l ≥ 3 harmonics are
 `O(η⁶)` and left over.
 
-## 3. Deformed sphere (linearised, on paper)
+## 3. Quadratic form of the area functional (derived on paper)
 
-Let the surface be `r = S(1 + f(ω))` with `f` in span{l=1, l=2}. To first order in `f` and in
-`w`, the area integrand `r√(r² + |∇r|²) u⁴` at `r = S(1+f)` gives:
+Let the surface be `r = S g(ω)`, `g = 1 + f`. With `u` evaluated at `r`, the area is
+`A/S² = ∫ u⁴ g √(g² + |∇f|²) dω`, where `∇` is the unit-sphere gradient.
 
-* the monopole part is stationary: the linear-in-`f` terms from `r√(…)` and from
-  `u(S(1+f)) ≈ 2 + w − f` cancel at order `w⁰`;
-* the linear coupling between `f` and `w` is of order `16 ∫ w f` (with `S²` factored out);
-* the quadratic form in `f` is the second variation of the monopole area. Its sign is not
-  checked here.
+Write `u = 2 + δ`, with `δ = −f + w₂ + O(f², f w₂, η³)`. The leading `w₂` term comes from the
+l = 2 part of `W`, and `W` is evaluated at `g` so it carries a factor `1/g³ ≈ 1 − 3f`. Expanding:
 
-If the quadratic form is positive on l = 2, minimising over `f` gives a reduction of order
-`‖w₂‖²`, which is the size of the leading error. The exact constant, and the check that the l = 1
-part does not spoil it, are **not derived** in these notes.
+* `u⁴ = 16 − 32f + 32w₂ + 56f² − 144 f w₂ + 24 w₂² + …`;
+* `g√(g² + |∇f|²) = 1 + 2f + f² + |∇f|²/2 + …`.
+
+Multiplying and integrating over the sphere (`∫ w₂ = ∫ f w₂`-free terms vanish by orthogonality
+where stated):
+
+  `A/S² = 64π + 24 ∫w₂² + 8 ∫(f² + |∇f|²) − 80 ∫ f w₂ + O(η³ f, f², η⁶)`.
+
+Checks:
+
+* the linear terms in `f` cancel (the monopole sphere is stationary);
+* the `f²` coefficient `8` matches the second derivative of `(g+1)⁴/g²` at `g = 1`, which is `16`;
+* with no deformation, the `w₂²` coefficient `24` reproduces §1.
+
+On the l = 2 sector `∫|∇f|² = 6 ∫f²`, so the quadratic form is `56 ∫f²`. The l = 1 sector has
+quadratic coefficient `8(1 + 2) = 24` and no linear coupling at this order, so `f₁ = 0` at leading
+order.
+
+**Minimiser.** With `f = t w₂`, the correction to `A/(16πM²)` is
+`(1/64π)(24 + 56 t² − 80 t) ∫w₂²`. It is minimised at `t = 5/7`, giving
+
+  `A/(16πM²) = 1 − (1/14π) ∫w₂² + O(η⁶)` for `f = (5/7) w₂`.
+
+So the l = 2 deformation does more than cancel the O(η⁴) excess. It turns the leading coefficient
+from `+3/(8π)` to `−1/(14π)`. This is the sign change that Step 2 needs, provided the O(η⁶)
+terms do not spoil it.
+
+**Numerical check** (`quad.py`, scratch, three random 4 to 6 hole clusters with `η ≈ 0.25`). The
+exact ratio minus 1, and the prediction `(1/64π)(24 + 56t² − 80t)∫w₂²`, agree at `t = 0`, `0.5`,
+`5/7` and `1`:
+
+| t | exact − 1 (cluster 1) | predicted (cluster 1) |
+|---|---|---|
+| 0 | 1.174e−4 | 1.157e−4 |
+| 0.5 | −8.11e−6 | −9.64e−6 |
+| 5/7 | −2.03e−5 | −2.20e−5 |
+| 1 | 2.07e−6 | 0 |
+
+Differences are of order the O(η⁶) remainder, about 2% at `t = 0`, and the ordering of the four
+values is right for all three clusters. The O(η⁶) error is not controlled here.
 
 ## 4. Numerical evidence
 
-`scratch deform.py`, 150 random clusters of 3 to 8 holes, `η ∈ [0.05, 0.5]`, optimised over
+the scratch script `deform.py`, 150 random clusters of 3 to 8 holes, `η ∈ [0.05, 0.5]`, optimised over
 l = 1, 2 deformations with `|f| ≤ 0.5`, Powell with 600 evaluations per cluster:
 
 | | max `A/16πM²` | mean `A/16πM²` | clusters above 1 |
@@ -68,8 +102,10 @@ have converged.
 
 ## Open
 
-1. Derive the quadratic form and coupling constant explicitly, and check the sign of the second
-   variation on l = 2.
+1. Control the O(η⁶) remainder, including the `W` corrections at `g ≠ 1`, so the `−1/(14π)`
+   coefficient is a proved bound and not only a leading-order statement.
 2. Bound the remaining `O(η⁶)` term from l ≥ 3 uniformly over clusters with `η` up to the
    threshold, to see what threshold (beyond `0.19 M`) the argument reaches.
-3. Run the 5000-cluster comparison that Step 3 asks for, with a converged optimiser.
+3. Explain the 8 clusters above 1 in §4. The leading coefficient is negative, so they are either
+   larger-η cases where O(η⁶) terms matter or optimiser failures.
+4. Run the 5000-cluster comparison that Step 3 asks for, with a converged optimiser.
