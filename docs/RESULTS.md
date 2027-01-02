@@ -1,6 +1,6 @@
 # Results, January 2027: closer black holes and better constants
 
-Four theorems about Brill–Lindquist data: any number of black holes at rest, with any positive masses.
+Five theorems about Brill–Lindquist data: any number of black holes at rest, with any positive masses.
 $M$ is the ADM mass, $A$ is the least area of a surface enclosing all the
 punctures (the centres of the holes), and $d$ is the
 smallest coordinate distance between two of them.
@@ -11,8 +11,9 @@ smallest coordinate distance between two of them.
 | $\sqrt{A/16\pi} \le c\,M$ at every distance (M3′) | $c = 1.378$ | $c = 1.1453$ | [`brillLindquist_penrose_any_distance_sharper`](../PenroseInequality/SharperConstant.lean) |
 | Sharp inequality, any number of holes and any masses (M8) | $d \ge 0.707 M$ | $d \ge 0.61 M$ | [`brillLindquist_penrose_separation`](../PenroseInequality/CloserStill.lean) |
 | $\sqrt{A/16\pi} \le c\,M$ if all holes lie within $\delta$ of a point (M8′) | $c = 1.0566$ | $c = \sqrt{1 + (2\delta/M)^2}$, smaller for $\delta \le 0.17 M$ | [`brillLindquist_penrose_enclosed`](../PenroseInequality/EnclosingSphere.lean) |
+| Sharp inequality for two equal holes | $d \ge M/\sqrt2$ | every $d$ | [`two_holes_perimeter`](../PenroseInequality/TwoHoles.lean) |
 
-Sections 1 and 2 are about the first two, section 3 about the last two. The constant 1.1453 has since been
+Sections 1 and 2 are about the first two, section 3 about M8 and M8′. The constant 1.1453 has since been
 improved to 1.0566 by another argument: see the update below.
 
 **What this is not.** These data have $K = 0$, and for $K = 0$ Bray proved the sharp inequality in full
@@ -25,7 +26,30 @@ $0.985 \cdot 16\pi M^2$, against $0.918$ for separate spheres. These theorems bo
 Bray's theorem bounds both.
 
 **Update, 2 January 2027.** The constant is now 1.0566, and the coarea step, which was on paper, is now in Lean, so
-all four theorems hold for the least enclosing area itself. See [AREA_BOUNDS.md](AREA_BOUNDS.md). Proofs: [WRITEUP.md](WRITEUP.md).
+all five theorems hold for the least enclosing area itself. See [AREA_BOUNDS.md](AREA_BOUNDS.md). Proofs: [WRITEUP.md](WRITEUP.md).
+
+## Two equal holes at every distance
+
+From $d = M/\sqrt2$ outwards, one sphere around each hole is enough. Closer than that, use one surface
+around both: an ellipsoid with half-axes $\tfrac M2(1 + \tfrac35 s)$ along the line of the holes and
+$\tfrac M2(1 - \tfrac25 s)$ across it, where $s = (d/M)^2$. Areas are divided by $16\pi M^2$
+([`two_holes.py`](../scripts/two_holes.py)):
+
+| $d/M$ | this ellipsoid | best confocal ellipsoid | best round sphere |
+| :-: | :-: | :-: | :-: |
+| 0.1 | 0.99999 | 1.00000 | 1.00003 |
+| 0.2 | 0.99991 | 1.00007 | 1.00048 |
+| 0.3 | 0.99957 | 1.00035 | 1.00240 |
+| 0.4 | 0.99866 | 1.00109 | 1.00728 |
+| 0.5 | 0.99681 | 1.00255 | 1.01652 |
+| 0.6 | 0.99369 | 1.00502 | 1.03082 |
+| 0.65 | 0.99160 | 1.00669 | 1.03988 |
+| 0.7 | 0.98917 | 1.00867 | 1.05014 |
+| 0.7071 | 0.98880 | 1.00897 | 1.05170 |
+
+The margin is only about $0.045\,(d/M)^4$, so the proof needs precise bounds: see
+[WRITEUP.md](WRITEUP.md). Close holes have a common horizon, which can be larger than the least enclosing area
+and is not bounded here.
 
 ## 1. The sharp inequality at distance $M/\sqrt2$
 
@@ -167,8 +191,8 @@ one per hole, a configuration of three holes, two close and one further off, had
 | all holes within $\delta$ of a point | $\min(1.0566, \sqrt{1 + (2\delta/M)^2})$ | 1 |
 | every distance | 1.0566 | 1 with deformed surfaces, around clusters if needed; for two holes 1.0137 with round spheres |
 
-On paper, the sharp constant is also done for two equal holes at every distance and for holes within a
-diameter of $0.19 M$ ([AREA_BOUNDS.md](AREA_BOUNDS.md#on-paper-only)).
+For two equal holes the sharp constant is proved at every distance (see above). On paper it is also done for holes
+within a diameter of $0.19 M$ ([AREA_BOUNDS.md](AREA_BOUNDS.md#on-paper-only)).
 
 ## 4. More figures
 
@@ -203,7 +227,7 @@ pip install matplotlib pillow && python3 scripts/make_figures.py separation_thre
 lake exe cache get && lake build && bash scripts/verify_headline.sh
 ```
 ```bash
-python3 scripts/closer_holes.py && python3 scripts/test_function_lp.py && python3 scripts/optimal_surfaces.py
+python3 scripts/closer_holes.py && python3 scripts/test_function_lp.py && python3 scripts/optimal_surfaces.py && python3 scripts/two_holes.py
 ```
 
 The first must end with `[PASS]`. It fails if any of them depends on anything

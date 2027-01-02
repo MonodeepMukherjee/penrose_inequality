@@ -114,7 +114,7 @@ sharp bound itself is Bray's.
 
 | Result | Kind of proof |
 | :--- | :--- |
-| Two equal holes, **any** distance $d > 0$: an explicit enclosing surface has area below $16\pi M^2$ | two separate computer-assisted proofs: [`two_hole_certificate.py`](../scripts/two_hole_certificate.py) (exact fractions), [`interval_two_holes.py`](../scripts/interval_two_holes.py) (interval arithmetic). [Notes](notes/two_equal_holes.md) |
+| Two equal holes, **any** distance $d > 0$ (**now also in Lean**, by a different proof: [`TwoHoles`](../PenroseInequality/TwoHoles.lean)): an explicit enclosing surface has area below $16\pi M^2$ | two separate computer-assisted proofs: [`two_hole_certificate.py`](../scripts/two_hole_certificate.py) (exact fractions), [`interval_two_holes.py`](../scripts/interval_two_holes.py) (interval arithmetic). [Notes](notes/two_equal_holes.md) |
 | Any number of holes within coordinate diameter $0.19 M$ (two holes: $0.24 M$): the same | computer-assisted: [`small_diameter_certificate.py`](../scripts/small_diameter_certificate.py). [Notes](notes/small_clusters.md) |
 | Any distance, constant $49/48$ | by hand. [Notes](notes/any_distance_constant.md) |
 | $A$ of two clusters together is at least the sum of their separate $A$, if each fits in a ball of radius 0.55 times its own mass parameter. **Open in general** | by hand. [Notes](notes/superadditivity.md) |

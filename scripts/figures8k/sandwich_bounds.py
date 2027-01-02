@@ -108,8 +108,8 @@ def main():
     t(9.7, LOW - .048, "Floor:  A ≥ 16π(m₁² + m₂²) = ½ · 16πM²", 21, weight="bold",
       ha="right")
     t(.104, LOW - .048, "Theorem at every distance (Lean: LowerBound.lean)", 16, INK2)
-    t(.104, 1.06, "gap between our proof and Bray's theorem", 17)
-    t(TH * 1.05, 1.275, "From d = 0.61 M on,\nour Lean proof reaches the ceiling",
+    t(.104, 1.06, "gap to Bray's theorem, general masses", 17)
+    t(TH * 1.05, 1.275, "Any masses, any number of holes: our Lean proof reaches\nthe ceiling from d = 0.61 M on. Two equal holes: at every d",
       17.5, linespacing=1.35)
     t(.104, .925, "one common surface", 18, weight="bold")
     t(1.75, .875, "two separate surfaces", 18, weight="bold")

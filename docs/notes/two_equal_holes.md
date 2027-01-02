@@ -1,4 +1,4 @@
-> Working note, written and then checked by separate AI agents. Two independent computer-assisted proofs, on paper: `scripts/two_hole_certificate.py` and `scripts/interval_two_holes.py`. Not in Lean.
+> Working note, written and then checked by separate AI agents. Two independent computer-assisted proofs, on paper: `scripts/two_hole_certificate.py` and `scripts/interval_two_holes.py`. These two proofs are not in Lean. The same result has since been proved in Lean with one explicit ellipsoid: `PenroseInequality/TwoHoles.lean`.
 > Time-symmetric data ($K = 0$), where Bray's theorem (2001) already gives the sharp inequality.
 > No claim of novelty. "Area" is the least area enclosing the punctures, not the horizon area.
 
