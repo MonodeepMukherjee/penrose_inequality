@@ -1,0 +1,52 @@
+# Three equal holes on a line, 0.25 M to 0.61 M
+
+Status of the case of three equal masses on a line, with centre of mass at the origin and
+spacing `d` (in units of M; the holes sit at 0 and ±2·(d/M)·S with S = M/2). Every ratio is
+sqrt(A/16πM²), so the target is ≤ 1.
+
+## Two families
+
+**(1) Separate round spheres, one per hole** (centred on each hole, radius chosen by 1-D
+minimisation). Certified with `mpmath.iv` (cells uniform in cos θ and φ, 200 × 64 per sphere),
+hole positions as intervals over boxes of width 0.005 in d/M:
+
+- boxes cover d/M ∈ [0.390, 0.610]; worst box bound 0.98192 (at 0.400–0.405)
+- point bounds: 0.36 → 1.0273, 0.37 → 1.0150, 0.38 → 1.0034 (the family fails below ≈0.385)
+
+**(2) One star-shaped surface about the centre of mass**, r = exp(Σ k_lm Y_lm), real harmonics
+with the scipy phase convention. Numerical only (float, SLSQP, the enclosure checked on each
+hole direction). Fine-grid values:
+
+| d/M | deg 4 | deg 6 | deg 8 |
+|---|---|---|---|
+| 0.25 | 0.999227 | 0.999227 | 0.999227 |
+| 0.30 | 0.998401 | 0.998401 | 0.998401 |
+| 0.35 | 0.997025 | 0.997025 | 0.997025 |
+| 0.39 | 0.995364 | 0.995364 | 0.995361 |
+| 0.45 | 0.991470 | 0.991468 | 0.991437 |
+
+The family fails above about 0.55 M, so it is only needed for d/M ≤ 0.39.
+
+## What is still open
+
+- **0.25 ≤ d/M ≤ 0.39 has no rigorous bound.** Family (2) is numerical only.
+  - Plain interval arithmetic (`python-flint` arb) on the degree-4 integrand: the width shrinks
+    only linearly with the cell size, so it would need about 10⁹ cells. Not feasible.
+  - A centred (midpoint) form needs second-derivative bounds over each cell, which are not yet
+    derived. Estimated error per point ≈ (area)·h²·sup|∇²G|/24; for a margin of ~10⁻³ in the
+    squared ratio that needs h ≈ 0.002 rad.
+  - A Bernstein or Taylor-model form is the natural next step, but needs rigorous models for
+    exp, sqrt, reciprocal and sin θ division, which are not yet built.
+- **Polar caps.** Cells were cut at θ = θ₀ in the interval runs; the caps need a separate bound.
+- **Union step.** The bound on the least enclosing area from these surfaces is on paper only.
+  Lean has none of it. The cut-off for the union is the pointwise maximum of the per-hole
+  cut-offs, with energy at most the sum of the energies.
+- **Scope.** Three equal collinear holes only; unequal masses, non-collinear positions and other
+  hole numbers are not covered.
+
+## Reproduce
+
+Scratch scripts (not committed): `gap3.py` (setup), `gap3c.py` (enclosure-constrained SLSQP),
+`gap3fine.py`, `gap3part.py` (partition values), `cert_sep.py` (float sphere bound),
+`cert_iv.py` and `cert_box.py` (interval sphere certificates), `cert_single.py` and
+`run_deg4.py` (arb single-surface attempt).
