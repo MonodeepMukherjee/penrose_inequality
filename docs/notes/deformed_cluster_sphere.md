@@ -127,3 +127,22 @@ ratio there. This is why the sweep finds violations only at large η.
 
 This is a numerical observation, not a bound. Proving that `|r| ≤ C η⁶` with an explicit `C`,
 and finding the η at which the remainder exceeds the leading term, is still open.
+
+## 6. Explicit bound on the round-sphere remainder (paper, checked numerically)
+
+Let `η = max |cᵢ| / S` and `ε = η² / (1 − η)`. From `|w_l| ≤ η^l` on the sphere (each `|P_l| ≤ 1`
+and `∑ αᵢ/S = 1`), and `∑_{l≥2} η^l = ε`:
+
+* `∫(w² − w₂²) = ∑_{l≥3} ‖w_l‖² ≤ 4π η⁶ / (1 − η²)`;
+* `|∫ (8w³ + w⁴)| ≤ 4π (8ε³ + ε⁴)`.
+
+Hence, for the round centred sphere (no deformation),
+
+  `−(8ε³ + ε⁴)/16 ≤ A/(16πM²) − 1 − (3/8π)∫w₂² ≤ (1/16) [24 η⁶/(1 − η²) + 8ε³ + ε⁴]`.
+
+So the remainder after the leading `l = 2` term is `O(η⁶)` with an explicit constant. Checked on
+the 5000 clusters of the sweep: no violations, and the largest `|remainder| / bound` is `0.047`.
+
+**Not done.** This bounds the round sphere only. The remainder of the deformed sphere (§5) also
+includes the `f w` coupling at `g ≠ 1`, the `f³` and `f w₂²` terms, and the l = 1 part. Those terms
+have not been bounded, so the deformed sphere has no explicit `O(η⁶)` bound yet.
