@@ -76,7 +76,7 @@ CARDS = {
 SECOND = ("CapacityLower", "CapacityInteraction", "Perimeter", "PerimeterLower",
           "AreaComparison")
 # spheres below M/sqrt(2), drawn as one card without arrows
-CLOSER = ("SphericalMean", "CloserStill", "EnclosingSphere", "TwoHoles", "TwoHolesCertificate",
+CLOSER = ("EqualHoles", "SphericalMean", "CloserStill", "EnclosingSphere", "TwoHoles", "TwoHolesCertificate",
           "PolyCheck")
 W, H = 2.24, .87
 X0, DX = .30, 2.58
@@ -256,7 +256,7 @@ def draw(path, dpi):
         ax.text(X0 + .34, y, s, size=12.5, va="center")
         y -= .3
     ax.text(X0, y + .02, "$M$ ADM mass, $m_i$ hole masses,\n$d$ least coordinate distance\n"
-            "of two holes; M1 to M8 as in\nthe README", size=11.5, color=INK2, va="top",
+            "of two holes; M1 to M9 as in\nthe README", size=11.5, color=INK2, va="top",
             linespacing=1.25)
 
     # not formalized
@@ -292,12 +292,12 @@ def draw(path, dpi):
             size=11, va="top", linespacing=1.25, zorder=6)
     x, y = X0 + 2 * DX, YC[5] - H / 2
     ok = all(status[m] == "pass" for m in CLOSER)
-    box(ax, x, y, W, H, mix(TOPIC["holes"], .27), TOPIC["holes"], 2.2, 3,
+    box(ax, x, y - .05, W, H + .17, mix(TOPIC["holes"], .27), TOPIC["holes"], 2.2, 3,
         ls="-" if ok else (0, (4, 2.5)))
-    mark(ax, x + .2, y + H - .2, "pass" if ok else "open", TOPIC["holes"])
-    ax.text(x + .38, y + H - .2, "Sharp below $M/\\sqrt{2}$", size=12.4, weight="bold",
+    mark(ax, x + .2, y + H - .08, "pass" if ok else "open", TOPIC["holes"])
+    ax.text(x + .38, y + H - .08, "Sharp below $M/\\sqrt{2}$", size=12.4, weight="bold",
             va="center", zorder=6)
-    ax.text(x + .12, y + .57, "M8: SphericalMean, CloserStill,\nEnclosingSphere. Equal pairs:\nPolyCheck, TwoHoles(Certificate)", size=9.4, va="top",
+    ax.text(x + .12, y + .62, "M8: SphericalMean, CloserStill,\nEnclosingSphere. Equal pairs:\nPolyCheck, TwoHoles(Certificate).\nM9, $n$ equal holes: EqualHoles", size=8.6, va="top",
             linespacing=1.12, zorder=6)
     ax.text(X0, .19, "Status: last entry of benchmarks/results.jsonl. Arrows: Lean imports, "
             "without those implied by others. Cards are summaries. ADDED: a new file here, not a "

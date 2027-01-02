@@ -28,6 +28,7 @@ audited with `#print axioms`.
 | M7 | M1 with **trapped spheres outside**, a **positive mass theorem**, **charge**, a **cosmological constant**, and **every dimension** $n \ge 3$ | sharp | spherical symmetry | [`PositiveMass`](PenroseInequality/PositiveMass.lean), [`Charged`](PenroseInequality/Charged.lean), [`SphericalLambda`](PenroseInequality/SphericalLambda.lean), [`SphericalHigherDim`](PenroseInequality/SphericalHigherDim.lean) |
 | M8 | **M3 at a smaller distance**: any number of black holes, any positive masses | sharp | pairwise coordinate distance at least $0.61 M$ | [`CloserStill`](PenroseInequality/CloserStill.lean), [`EnclosingSphere`](PenroseInequality/EnclosingSphere.lean) `area_penrose_separation` |
 | M8′ | Any number of black holes, all within $\delta$ of some point | $\sqrt{1 + (2\delta/M)^2}$ on $M$, tends to 1 as they merge | positive masses only | [`EnclosingSphere`](PenroseInequality/EnclosingSphere.lean) `area_penrose_enclosed` |
+| M9 | **M8 for $n \ge 3$ equal black holes, at smaller distances** | sharp | equal masses, distance at least $\frac{M}{2n}\sqrt{(1+\sqrt n)^2 + \frac1n}$: $0.466 M$ for three, $0.381 M$ for four | [`EqualHoles`](PenroseInequality/EqualHoles.lean) `area_penrose_equal` |
 
 Start with [`verify/Headline.lean`](verify/Headline.lean), which restates the main theorems with
 every hypothesis visible. [docs/WRITEUP.md](docs/WRITEUP.md) has the proofs in ordinary mathematics.
@@ -54,7 +55,7 @@ Lean theorems, for any number of holes and any positive masses. Curves are numer
 
 - **M1** defines $\mu$ and $J$ by the constraint equations written in spherical symmetry. Their
   derivation from a general metric is not formalized, because Mathlib has no scalar curvature.
-- **The area `A` in M3, M3′, M8 and M8′** is the least area of a surface enclosing all the punctures. Holes close
+- **The area `A` in M3, M3′, M8, M8′ and M9** is the least area of a surface enclosing all the punctures. Holes close
   enough to share a common horizon (two equal holes with $d < 0.766 M$, numerically) can have a horizon
   of larger area than `A`. These theorems do not bound that area; Bray's theorem does.
 - **The definition of `A`** is the least De Giorgi perimeter. That it equals the usual surface area for smooth
@@ -98,6 +99,7 @@ Each script takes from seconds to about two minutes, and fails if its check fail
 | [`second_variation.py`](scripts/second_variation.py) | The quadratic form of M6 agrees with the exact area |
 | [`two_hole_axisym.py`](scripts/two_hole_axisym.py) | Two equal holes: one common surface has the least area below $d \approx 0.612 M$, and it disappears at $d \approx 0.766 M$ |
 | [`sandwich_check.py`](scripts/sandwich_check.py) | 224 configurations of 2 to 8 holes: consistent with both bounds on $A$ |
+| [`equal_holes.py`](scripts/equal_holes.py) | The spheres behind the bound for equal holes, 2 to 12 holes at the least allowed distance: area below $16\pi M^2$ every time |
 | [`closer_holes.py`](scripts/closer_holes.py) | The spheres of M3 in 3D, 2 to 6 holes at the least allowed distance: area ≤ the proof's bound ≤ $16\pi M^2$ every time. For two equal holes, separate spheres centred at the punctures work down to $d \approx 0.607 M$ |
 | [`two_holes.py`](scripts/two_holes.py) | The ellipsoid around two equal holes has area below $16\pi M^2$ up to $d = M/\sqrt2$. Round spheres and confocal ellipsoids around both holes do not |
 | [`test_function_lp.py`](scripts/test_function_lp.py) | The integral behind the constant 1.1453 stays below its bound for 54 configurations of 2 to 10 holes. A linear program puts the best constant of this method between 1.138 and 1.139 (an estimate) |
@@ -128,8 +130,8 @@ by `scripts/verify_and_log.py`. The layout and scripts follow
 1. Close the gap between M3′ (any distance, constant 1.0566) and M8 (sharp, distance at least
    $0.61 M$). Spheres centred at the punctures stop near $0.6075 M$ for two equal holes, so M8 is close to the
    limit of that method. For two equal holes the sharp bound is in Lean at every distance. On paper it is
-   done for clusters within $0.19 M$. Two unequal holes, and three or more holes, at middle
-   distances are open for these methods.
+   done for clusters within $0.19 M$. M9 goes further for
+   equal masses. Two unequal holes, and three or more holes, at the remaining middle distances are open for these methods.
 2. Put the cluster bound, and the constant $49/48$, into Lean. The last needs the
    isoperimetric inequality.
 3. State the general conjecture in Lean. This needs scalar curvature, ADM limits and

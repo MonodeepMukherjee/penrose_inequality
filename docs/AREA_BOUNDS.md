@@ -23,6 +23,7 @@ hold for both definitions ([`AreaComparison`](../PenroseInequality/AreaCompariso
 | :--- | :--- | :--- |
 | $\sqrt{A/16\pi} \le M$ | all distances at least $M/\sqrt2$ | [`area_penrose_closer`](../PenroseInequality/Sandwich.lean) |
 | $\sqrt{A/16\pi} \le M$ | all distances at least $0.61 M$ | [`area_penrose_separation`](../PenroseInequality/EnclosingSphere.lean) |
+| $\sqrt{A/16\pi} \le M$ | $n$ equal holes, distances at least $\frac{M}{2n}\sqrt{(1+\sqrt n)^2+\frac1n}$ | [`area_penrose_equal`](../PenroseInequality/EqualHoles.lean) |
 | $\sqrt{A/16\pi} \le \sqrt{1 + (2\delta/M)^2}\,M$ | all holes within $\delta$ of a point | [`area_penrose_enclosed`](../PenroseInequality/EnclosingSphere.lean) |
 | $\sqrt{A/16\pi} \le 1.0566\,M$ (before: 1.1453) | none | [`area_penrose_flux`](../PenroseInequality/Sandwich.lean) |
 | $A \le (1 + \tfrac{11}{40}(2 - D^2))\,16\pi M^2$ | distances at least $DM/2$, $1 \le D \le \sqrt2$ | [`area_le_nearConstant`](../PenroseInequality/Sandwich.lean) |
@@ -75,7 +76,22 @@ $$C \le \frac{27\sqrt7}{64}\cdot 16\pi M^2, \qquad \sqrt{\tfrac{27\sqrt7}{64}} <
 On paper, the classical isoperimetric inequality improves this to $49/48 < 1.0209$. That version is not in Lean.
 Details: [notes](notes/any_distance_constant.md).
 
-### 3. Lower bounds by a calibration
+### 3. Three or more equal holes
+
+Let all $\alpha_i = a$, so $M = 2na$, and put a sphere of radius $r = a/\sqrt n$ about each puncture. The estimate behind M3 gives
+
+$$\text{area} \le 4\pi r^2\Bigl(1 + \frac ar + \frac{(n-1)a}{\sqrt{d^2 - r^2}}\Bigr)^4 .$$
+
+If $d \ge a\sqrt{(1+\sqrt n)^2 + 1/n}$, the last term is at most $\sqrt n - 1$ and the bracket at most $2\sqrt n$. So each area is at
+most $64\pi n a^2$, and the total at most $64\pi n^2a^2 = 16\pi M^2$. The distance needed, rounded up:
+
+| $n$ | 3 | 4 | 10 | 100 |
+| :-: | :-: | :-: | :-: | :-: |
+| $d/M$ | 0.466 | 0.381 | 0.209 | 0.056 |
+
+For arbitrary masses the sharp bound needs $0.61$. For two equal holes it holds at every distance, so there this adds nothing.
+
+### 4. Lower bounds by a calibration
 
 The field $X = 16\sum \alpha_i^2\,(x - c_i)/\lvert x - c_i\rvert^3$ has no divergence away from the punctures, and
 $\lvert X\rvert \le 16u^2 \le (1 + u)^4 = \psi^4$. All its flux, $64\pi\sum\alpha_i^2 = 16\pi\sum m_i^2$, leaves through
@@ -120,7 +136,7 @@ sharp bound itself is Bray's.
 | $A$ of two clusters together is at least the sum of their separate $A$, if each fits in a ball of radius 0.55 times its own mass parameter. **Open in general** | by hand. [Notes](notes/superadditivity.md) |
 | For large distances, $A = 16\pi\bigl[\sum m_i^2 + \sum_{i<j} m_i m_j (m_i + m_j)/d_{ij}\bigr]$ up to second order in $1/d$ | by hand. [Notes](notes/lower_bound_with_interaction.md) |
 
-**Not closed:** three or more holes, or two unequal ones, that are closer than $0.61 M$ but not within $0.19 M$ ($0.24 M$ for two). There
+**Not closed:** three or more holes, or two unequal ones, that are closer than $0.61 M$ (for $n$ equal holes, than the distance in section 3) but not within $0.19 M$ ($0.24 M$ for two). There
 the elementary bounds stay above 1.
 
 **What failed.**
@@ -137,6 +153,7 @@ Checks on finite samples in floating point, not proofs. Each script exits with a
 | [`two_hole_axisym.py`](../scripts/two_hole_axisym.py) | Two equal holes: one common surface takes over at $d \approx 0.6119 M$, where $A \approx 0.9920 \cdot 16\pi M^2$. The common surface disappears at $d \approx 0.7662 M$ |
 | [`two_hole_unequal.py`](../scripts/two_hole_unequal.py) | 80 pairs with unequal masses: between the bounds |
 | [`sandwich_check.py`](../scripts/sandwich_check.py) | 224 configurations of 2 to 8 holes: a surface with area at most $16\pi M^2$ was found every time, and never one below $16\pi\sum m_i^2$. In one case the first search found only $1.033$; trying every grouping of the holes gave $0.988$ |
+| [`equal_holes.py`](../scripts/equal_holes.py) | The spheres of section 3 for 2 to 12 equal holes at the least allowed distance: at most $0.989 \cdot 16\pi M^2$ |
 | [`calibration_check.py`](../scripts/calibration_check.py) | $\lvert X\rvert \le \psi^4$ at 9.6 million points |
 | [`coarea_check.py`](../scripts/coarea_check.py) | The coarea identity, to 0.04% |
 | [`shell_limit.py`](../scripts/shell_limit.py) | Many small holes spread over a shell |

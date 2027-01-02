@@ -332,6 +332,19 @@ example (a : ℝ) (ha : 0 < a) (c : Fin 2 → E3) :
 #print axioms Area.tendsto_area_far
 #print axioms Area.area_le_nearConstant
 
+/-! ### Equal holes: the sharp bound at smaller distances -/
+
+example {ι : Type*} [Fintype ι] (a : ℝ) (ha : 0 < a) (c : ι → E3)
+    (far : ∀ i j, i ≠ j →
+      a * √((1 + √(Fintype.card ι)) ^ 2 + 1 / (Fintype.card ι : ℝ)) ≤ dist (c i) (c j)) :
+    √((Area.leastEnclosingArea (fun x => 1 + ∑ i, a / ‖x - c i‖) c).toReal / (16 * π))
+      ≤ 2 * (Fintype.card ι * a) :=
+  area_penrose_equal ha far
+
+#print axioms area_penrose_equal
+#print axioms perimeter_penrose_equal
+#print axioms equalDistance_three_lt
+
 /-! ### Spherical symmetry, `K ≠ 0` allowed: outermost horizon, charge, `Λ`, dimension `n` -/
 
 #print axioms SphericalData.exists_penrose
