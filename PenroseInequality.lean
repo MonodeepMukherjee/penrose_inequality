@@ -59,3 +59,5 @@ public import PenroseInequality.SphericalHigherDim
 public import PenroseInequality.DistanceConstant
 public import PenroseInequality.CapacityScaling
 public import PenroseInequality.SecondVariationExpansion
+public import PenroseInequality.KerrHorizon
+public import PenroseInequality.SchwarzschildBarrier

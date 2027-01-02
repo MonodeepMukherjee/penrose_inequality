@@ -34,6 +34,9 @@ audited with `#print axioms`.
 | M10′ | **M10 for more unequal masses**: each hole has at least 30% of the total mass (mass ratio up to 7:3), by a separate proof | **sharp** | two holes, lighter one at least 30% of $M$ | [`UnequalHoles`](PenroseInequality/UnequalHoles.lean) `unequal_holes_area`, `unequal_holes_perimeter` |
 | M11 | **Any number of black holes at any distance, a better constant than M3′**; a source term in the conformal factor is allowed, which covers maximal conformally flat puncture data with $K \ne 0$ | $49/48 < 1.0209$ on $M$, **not sharp** | positive masses; source $\rho \ge 0$ bounded and integrable. That $K$ and the energy density give such a $\rho$ is on paper | [`AreaNearSharp`](PenroseInequality/AreaNearSharp.lean) `area_penrose_near_sharp`, `puncture_area_penrose_near_sharp` |
 | M12 | **Energy, momentum and area** of maximal conformally flat puncture data with $K \ne 0$ and total momentum $P$: $(2\sum\alpha_i)^2 + \lvert P\rvert^2 \le M^2$, and $\sqrt{A/16\pi} \le \tfrac{49}{48} M^{3/4}(M^2 - \theta\lvert P\rvert^2)^{1/8}$ with $\theta = 1 - (4/7)^6 > 0.965$ | **not sharp**; at most 1 on $M$ if $\lvert P\rvert \ge 0.4 M$ | as M11, $M$ the ADM energy; the constraints enter as two hypotheses (nonnegative energy density, no matter current off the punctures) | [`Momentum`](PenroseInequality/Momentum.lean) `bareMass_momentum_le`, [`AreaMomentum`](PenroseInequality/AreaMomentum.lean) `puncture_area_penrose_momentum` |
+| M13 | **Kerr horizon**, area $A = 8\pi M r_+ = 4\pi(r_+^2 + a^2)$ with $r_+ = M + \sqrt{M^2 - a^2}$, $a = J/M$: $M^2 = \frac{A}{16\pi} + \frac{4\pi J^2}{A}$, so $\sqrt{A/16\pi} < M$ exactly when $J \ne 0$. For $A \ge 8\pi\lvert J\rvert$ the bound with the spin term says exactly that $\lvert J\rvert \le M^2$ and $A$ is at most the Kerr area. A boosted Kerr hole obeys the bound of M12 | exact | the two horizon formulas are definitions; that the Kerr metric has them is on paper | [`KerrHorizon`](PenroseInequality/KerrHorizon.lean) `kerr_penrose_equality`, `spin_bound_iff` |
+| M14 | **One large black hole with light satellites, closer than in M8**: any number of them, with share $y \le 30\%$ of the mass together | **sharp** | distances at least $\frac M2\bigl(1 + \frac{9}{20}\sqrt y - \frac{3}{25}y\bigr)$: $0.605 M$ for $y = 0.3$, $0.565 M$ for $0.1$, $0.522 M$ for $0.01$ | [`SchwarzschildBarrier`](PenroseInequality/SchwarzschildBarrier.lean) `area_penrose_satellites` |
+| M14′ | **Two holes at any distance**, the lighter one with share $y \le 1/8$ | $1 + y/6 \le 49/48$ on $M$, **not sharp** | two holes, positive masses | [`SchwarzschildBarrier`](PenroseInequality/SchwarzschildBarrier.lean) `area_penrose_light_companion` |
 
 Start with [`verify/Headline.lean`](verify/Headline.lean), which restates the main theorems with
 every hypothesis visible. [docs/WRITEUP.md](docs/WRITEUP.md) has the proofs in ordinary mathematics.
@@ -47,7 +50,7 @@ distance at least $\tfrac32 M$ ([`BrillLindquist`](PenroseInequality/BrillLindqu
 M8 improves M3, and M11 improves M3′. M8″ improves M11 for holes within $0.26 M$ of their centre of mass, and M8′ for holes
 within $0.10 M$ of any point. They hold for the same $A$, with no hypothesis about it.
 
-**[docs/AREA_BOUNDS.md](docs/AREA_BOUNDS.md)** has the latest results in detail, with 14 figures in 8K, and the results that are
+**[docs/AREA_BOUNDS.md](docs/AREA_BOUNDS.md)** has the latest results in detail, with figures, and the results that are
 so far on paper only. [docs/RESULTS.md](docs/RESULTS.md) covers M3, the constant 1.1453, M8, M8′, M8″, M11 and M12.
 
 ![Modules and what they prove](docs/figures/proof_map.png)
@@ -57,7 +60,20 @@ so far on paper only. [docs/RESULTS.md](docs/RESULTS.md) covers M3, the constant
 *Two equal black holes: area of several enclosing surfaces against distance. Dashed vertical lines are
 Lean theorems, for any number of holes and any positive masses. Curves are numerics.*
 
+![Kerr area and the bound with spin](docs/figures/kerr_spin_area_landscape.png)
+
+*M13. The Kerr curve is exact. Points are numerics for spinning Bowen–York data.*
+
+![Throats, enclosing surfaces and what is proved for two holes](docs/figures/schwarzschild_throat_enclosure.png)
+
+*M14. Bottom right: the grey region has no sharp bound in Lean.*
+
 ### What the formal statements do not cover
+
+- **M13** is about Kerr only. The inequality with the spin term is not proved for general data, and no angular momentum
+  is defined from $K$ here: in `puncture_spin_bound_of_momentum`, `J` is any real number.
+- **M14** does not close the gap between M8 and M11. Two holes with a lighter partner below 30% of the mass, closer than
+  the distance in M14, still have no sharp bound in Lean.
 
 - **M12** assumes `|Ā|² ≤ 8ρψ⁷` and the momentum constraint in weak form, which also defines `P`. That puncture
   data satisfy them, and that `P` is the ADM momentum, is on paper. These data have nonnegative scalar curvature, so
@@ -67,7 +83,7 @@ Lean theorems, for any number of holes and any positive masses. Curves are numer
   derivation from a general metric is not formalized, because Mathlib has no scalar curvature.
 - **The area `A` in M3, M3′ and M8 to M10** is the least area of a surface enclosing all the punctures. Holes close
   enough to share a common horizon (two equal holes with $d < 0.766 M$, numerically) can have a horizon
-  of larger area than `A`. These theorems do not bound that area; Bray's theorem does.
+  of larger area than `A`. These theorems do not bound that area; Bray's theorem does. The same holds for M14.
 - **The definition of `A`** is the least De Giorgi perimeter. That it equals the usual surface area for smooth
   surfaces (divergence theorem), and that smooth surfaces give the same infimum (Sard's theorem), is standard
   but not formalized here.
@@ -76,8 +92,8 @@ Lean theorems, for any number of holes and any positive masses. Curves are numer
 - **Two equal holes** closer than $M/\sqrt2$: one ellipsoid around both has area below $16\pi M^2$. The proof
   ends in polynomial inequalities, which a checker proved correct in Lean settles inside the kernel.
 - **Two holes of comparable mass** closer than $0.61 M$: the same, with an ellipsoid about the centre of mass. The
-  30% is a limit of this proof, not of the inequality. Two holes with a lighter partner than that, closer than
-  $0.61 M$, are not covered by a sharp bound in Lean.
+  30% is a limit of this proof, not of the inequality. For a lighter partner than that, M14
+  gives the sharp bound down to a distance between $0.5 M$ and $0.61 M$, and nothing sharp below it.
 - M3 and M8 are special cases of Bray's theorem, which is stronger than M3′, M8′ and M8″ as well. Their value here is
   short, elementary, checked proofs.
 
@@ -108,6 +124,7 @@ Each script takes from seconds to about two minutes, and fails if its check fail
 | :--- | :--- |
 | [`brill_lindquist_search.py`](scripts/brill_lindquist_search.py) | 52 two-hole configurations: no violation. The ratio $A/16\pi M^2$ tends to 1 as the holes merge |
 | [`bowen_york_spin.py`](scripts/bowen_york_spin.py) | One spinning hole, $K \ne 0$, $J/M^2$ up to 0.928: no violation, also with the spin term $4\pi J^2/A$ added |
+| [`kerr_schwarzschild_sweep.py`](scripts/kerr_schwarzschild_sweep.py) | One spinning hole by a second solver, and 128 pairs of equal spinning holes ($J/M^2$ up to 0.915): no violation, also with the spin term. The spheres of M14, recomputed. Draws the two figures above |
 | [`spherical_adversary.py`](scripts/spherical_adversary.py) | About 20,000 random data sets: no violation under the energy condition, thousands without it |
 | [`second_variation.py`](scripts/second_variation.py) | The quadratic form of M6 agrees with the exact area |
 | [`two_hole_axisym.py`](scripts/two_hole_axisym.py) | Two equal holes: one common surface has the least area below $d \approx 0.612 M$, and it disappears at $d \approx 0.766 M$ |
@@ -148,8 +165,8 @@ by `scripts/verify_and_log.py`. The layout and scripts follow
    $0.61 M$). Spheres centred at the punctures stop near $0.6075 M$ for two equal holes, so M8 is close to the
    limit of that method. For two equal holes the sharp bound is in Lean at every distance. On paper it is
    done for clusters within $0.19 M$. M9 goes further for equal masses, and M10′ settles two holes with at least
-   30% of the mass each. More unequal pairs, and three or more holes, at the remaining middle distances are open for
-   these methods. Numerically, very unequal pairs need an egg-shaped surface, and at some distances two spheres.
+   30% of the mass each. M14 lowers the distance for very unequal masses to between $0.5 M$ and $0.605 M$. More unequal
+   pairs closer than that, and three or more holes, are open for these methods. Numerically, very unequal pairs need an egg-shaped surface, and at some distances two spheres.
 2. Put the cluster bound into Lean (M8″ comes within $O(\eta^4)$ of it; the rest needs a
    deformed sphere).
 3. State the general conjecture in Lean. This needs scalar curvature, ADM limits and

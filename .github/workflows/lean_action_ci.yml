@@ -40,9 +40,10 @@ jobs:
           - charged_spherical lambda_spherical higher_dim_spherical higher_dim_bl shell_limit
           - sandwich_check
           - merger_energy
+          - kerr_schwarzschild_sweep
           - two_hole_certificate small_diameter_certificate interval_two_holes
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -r requirements.txt sympy mpmath contourpy
+      - run: pip install -r requirements.txt sympy mpmath contourpy matplotlib
       - run: |
           for s in ${{ matrix.scripts }}; do python3 scripts/$s.py; done

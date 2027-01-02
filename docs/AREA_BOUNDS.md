@@ -26,6 +26,8 @@ hold for both definitions ([`AreaComparison`](../PenroseInequality/AreaCompariso
 | $\sqrt{A/16\pi} \le M$ | $n$ equal holes, distances at least $\frac{M}{2n}\sqrt{(1+\sqrt n)^2+\frac1n}$ | [`area_penrose_equal`](../PenroseInequality/EqualHoles.lean) |
 | $\sqrt{A/16\pi} \le M$ | two holes at any distance, mass ratio at most 2 | [`area_penrose_two_unequal`](../PenroseInequality/TwoUnequal.lean) |
 | $\sqrt{A/16\pi} \le M$ | two holes at any distance, each with at least 30% of the mass | [`unequal_holes_area`](../PenroseInequality/UnequalHoles.lean) |
+| $\sqrt{A/16\pi} \le M$ | one large hole, the others with share $y \le 0.3$ of the mass together, distances at least $\frac M2(1 + \frac{9}{20}\sqrt y - \frac{3}{25}y)$ | [`area_penrose_satellites`](../PenroseInequality/SchwarzschildBarrier.lean) |
+| $\sqrt{A/16\pi} \le (1 + \tfrac y6)\,M$ | two holes at any distance, the lighter with share $y \le \tfrac18$ | [`area_penrose_light_companion`](../PenroseInequality/SchwarzschildBarrier.lean) |
 | $\sqrt{A/16\pi} \le \sqrt{1 + (2\delta/M)^2}\,M$ | all holes within $\delta$ of a point | [`area_penrose_enclosed`](../PenroseInequality/EnclosingSphere.lean) |
 | $\sqrt{A/16\pi} \le 1.0147\,M$ | all mutual distances at most $M/4$ | [`area_penrose_diameter`](../PenroseInequality/CentredSphere.lean) |
 | $\sqrt{A/16\pi} \le \tfrac{49}{48}\,M$ | none | [`area_penrose_near_sharp`](../PenroseInequality/AreaNearSharp.lean) |
@@ -129,6 +131,74 @@ Details: [notes](notes/lower_bound_with_interaction.md).
 
 *The field stays below the area density, and all its flux must escape.*
 
+### 6. One large hole with light satellites
+
+In isotropic coordinates a single hole of mass $m$ has its throat at $r = m/2$, with area $4\pi(2m)^2 = 16\pi m^2$. Any other
+sphere about the puncture has area radius $2m + (r - m/2)^2/r$, so it is larger (`throat_le`).
+
+Let the large hole have share $1 - y$ of the mass and the satellites $y$ together, and let $S = M/2$. Put a sphere about
+each puncture, slightly inside its own throat: radius $S\frac{1-y}{1+y}$ for the large hole, and
+$\alpha_j/(2 - \frac{7}{10}\sqrt y)$ for a satellite. To first order in $y$ the areas lose $2y$ from the smaller large hole and
+gain $2y\,S/d$ from the satellites' potential. So distances a little over $S$ are enough, and the
+$\sqrt y$ in the condition pays for the second order. The rest is two rational inequalities in $\sqrt y$, with
+explicit positive coefficients that Lean checks.
+
+| satellites' share $y$ | 0.3 | 0.2 | 0.1 | 0.05 | 0.01 | $\to 0$ |
+| :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+| distance needed, $d/M$ | 0.605 | 0.589 | 0.565 | 0.547 | 0.522 | 0.5 |
+
+**Closer than that**, for $y \le 1/8$: if all the satellites are within $S$ of the large hole, one sphere of radius
+$S(1 + \frac32 y)$ about it encloses everything, and if all distances are at least $S$, separate spheres work. Both give the constant
+$1 + y/6$. Two holes are always in one of the two cases.
+
+![Throats, enclosing surfaces and what is proved for two holes](figures/schwarzschild_throat_enclosure.png)
+
+*Curves and surfaces in (a) and (b) are numerical; the map (c) shows theorems.*
+
+Areas at $d = M/2$, over $16\pi M^2$ (numerical):
+
+| mass ratio | best egg-shaped surface | best two spheres |
+| :-: | :-: | :-: |
+| 1 : 1 | 0.9965 | 1.1323 |
+| 7 : 3 | 0.9972 | 1.0965 |
+| 5 : 1 | 0.9984 | 1.0459 |
+| 10 : 1 | 0.9992 | 1.0181 |
+
+So below the distance of this section a proof needs a surface that is neither an ellipsoid nor spheres. That is not done here.
+
+## Spin: the Kerr horizon
+
+[`KerrHorizon`](../PenroseInequality/KerrHorizon.lean) takes the radius $r_+ = M + \sqrt{M^2 - a^2}$ and the area
+$A = 8\pi M r_+ = 4\pi(r_+^2 + a^2)$ of the Kerr horizon as definitions, with $a = J/M$. The metric itself is not formalized.
+
+| Statement | Condition | Lean |
+| :--- | :--- | :--- |
+| $M^2 = \frac{A}{16\pi} + \frac{4\pi J^2}{A}$ | $\lvert J\rvert \le M^2$ | `kerr_penrose_equality_J` |
+| $\sqrt{A/16\pi} < M$ if and only if $J \ne 0$ | $\lvert J\rvert \le M^2$ | `kerr_penrose_lt_iff` |
+| $A = 4\pi(2M)^2 = 16\pi M^2$, the Schwarzschild area of M2 | $J = 0$ | `kerrArea_zero`, `kerrArea_zero_eq_schwarzschild` |
+| $\frac{A}{16\pi} + \frac{4\pi J^2}{A} \le M^2$ if and only if $\lvert J\rvert \le M^2$ and $A \le A_{\rm Kerr}(M, J)$ | $A \ge 8\pi\lvert J\rvert$ | `spin_bound_iff` |
+| A Kerr hole of energy $E$ and momentum $p$ lies strictly below the bound of M12 | $\lvert p\rvert < E$ | `boosted_kerr_le_momentum_bound` |
+| The bound of M12 lies below the extremal Kerr area $8\pi E^2$ | $\lvert p\rvert \ge 0.991 E$ | `momentumCeiling_le_extremal` |
+| $\frac{A}{16\pi} + \frac{4\pi J^2}{A} \le M^2$ for the data of M12 and a number $J$ | $8\pi\lvert J\rvert \le A$, and $P$ so large that the bound of M12 is at most the Kerr area | `Area.puncture_spin_bound_of_momentum` |
+
+In the last line $J$ is not derived from $K$. The inequality with the spin term is not proved for general data.
+
+![Kerr area and the bound with spin](figures/kerr_spin_area_landscape.png)
+
+One spinning Bowen–York hole against Kerr with the same $M$ and $J$ (numerical):
+
+| $J/M^2$ | $A/16\pi M^2$ | Kerr | $(\frac{A}{16\pi} + \frac{4\pi J^2}{A})/M^2$ |
+| :-: | :-: | :-: | :-: |
+| 0.238 | 0.98553 | 0.98557 | 0.99996 |
+| 0.553 | 0.9147 | 0.9165 | 0.9984 |
+| 0.827 | 0.7614 | 0.7810 | 0.9861 |
+| 0.916 | 0.6289 | 0.7000 | 0.9628 |
+| 0.928 | 0.5658 | 0.6863 | 0.9463 |
+
+These data cannot spin faster than about $0.928$, however large $J$ is, so the range up to $0.99$ is covered by Kerr only. Pairs of equal
+spinning holes, 128 cases with aligned or opposite spins, also satisfy the bound. They are initial data at one
+moment, not an evolved merger.
+
 ## Spherical symmetry, $K \ne 0$ allowed
 
 These extend M1. All assume spherical symmetry; they are classical mathematics, now checked in Lean.
@@ -161,7 +231,7 @@ sharp bound itself is Bray's.
 | $A$ of two clusters together is at least the sum of their separate $A$, if each fits in a ball of radius 0.55 times its own mass parameter. **Open in general** | by hand. [Notes](notes/superadditivity.md) |
 | For large distances, $A = 16\pi\bigl[\sum m_i^2 + \sum_{i<j} m_i m_j (m_i + m_j)/d_{ij}\bigr]$ up to second order in $1/d$ | by hand. [Notes](notes/lower_bound_with_interaction.md) |
 
-**Not closed:** three or more holes, or two with a lighter partner below 30% of the mass, that are closer than $0.61 M$ (for $n$ equal holes, than the distance in section 3) but not within $0.19 M$ ($0.24 M$ for two). There
+**Not closed:** three or more holes, or two with a lighter partner below 30% of the mass, that are closer than $0.61 M$ (for $n$ equal holes, than the distance in section 3; for light satellites, than that in section 6) but not within $0.19 M$ ($0.24 M$ for two). There
 the elementary bounds stay above 1.
 
 **What failed.**
@@ -180,6 +250,7 @@ Checks on finite samples in floating point, not proofs. Each script exits with a
 | [`sandwich_check.py`](../scripts/sandwich_check.py) | 224 configurations of 2 to 8 holes: a surface with area at most $16\pi M^2$ was found every time, and never one below $16\pi\sum m_i^2$. In one case the first search found only $1.033$; trying every grouping of the holes gave $0.988$ |
 | [`two_unequal_holes.py`](../scripts/two_unequal_holes.py) | The ellipsoid of section 4 for 400 pairs, and its polynomial bounds at 200,000 random points |
 | [`equal_holes.py`](../scripts/equal_holes.py) | The spheres of section 3 for 2 to 12 equal holes at the least allowed distance: at most $0.989 \cdot 16\pi M^2$ |
+| [`kerr_schwarzschild_sweep.py`](../scripts/kerr_schwarzschild_sweep.py) | Spinning Bowen–York holes, one and two, and the spheres of section 6 at 180 + 2800 points. The single hole agrees with `bowen_york_spin.py` to $3\cdot10^{-6}$; the mass of pairs changes by at most $3\cdot10^{-4}$ with resolution |
 | [`calibration_check.py`](../scripts/calibration_check.py) | $\lvert X\rvert \le \psi^4$ at 9.6 million points |
 | [`coarea_check.py`](../scripts/coarea_check.py) | The coarea identity, to 0.04% |
 | [`shell_limit.py`](../scripts/shell_limit.py) | Many small holes spread over a shell |
@@ -198,7 +269,7 @@ Checks on finite samples in floating point, not proofs. Each script exits with a
 ![Status of the problem](figures/problem_status_map.png)
 ![Modules](figures/proof_map.png)
 
-All figures are 7680 × 4320. To redraw one:
+Figures are 7680 × 4320, and 3840 × 2160 for the two drawn by `kerr_schwarzschild_sweep.py`. To redraw one:
 ```bash
 pip install numpy scipy matplotlib pillow && python3 scripts/figures8k/sandwich_bounds.py
 ```
