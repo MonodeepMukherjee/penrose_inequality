@@ -299,3 +299,27 @@ and the l ≤ 2 deformation cannot remove it. A regular tetrahedron of equal mas
 `η` of the centre of mass, even at small `η`. The l = 2 deformation only removes the O(η⁴) error
 where the quadrupole is nonzero. Removing the O(η⁶) error would need l = 3 (octupole) terms, which
 are not in this note.
+
+## 13. Does an l = 3 deformation remove the tetrahedron's η⁶ excess? (numerical)
+
+Regular tetrahedron, equal masses, vertices at distance `η S` from the centre of mass. The deformation
+is a general polynomial of degree 1 to 3 on the sphere with the mean removed (so it spans `l ≤ 3`),
+optimised with BFGS on `R(f)` from several starts, with `|f| ≤ 0.4`:
+
+| η | round `R − 1` | best deformed `R − 1` | `η⁶` |
+|---|---|---|---|
+| 0.1 | +1.2e−7 | −3.0e−8 | 1.0e−6 |
+| 0.2 | +7.7e−6 | −1.8e−6 | 6.4e−5 |
+| 0.3 | +9.0e−5 | −2.0e−5 | 7.3e−4 |
+| 0.4 | +5.2e−4 | −1.0e−4 | 4.1e−3 |
+
+At `η = 0.3` the optimum has `max|f| = 0.008`, and its energy in degrees `≤ 2` is `2.5e−12` of the
+total, so it is purely l = 3.
+
+**What this shows.** For this configuration, adding an l = 3 deformation turns the positive η⁶ excess
+into a deficit, so `R ≤ 1` holds. The l ≤ 2 deformation could not do this (§12).
+
+**What it does not show.** One configuration, one local optimiser, and numerical values only. It does
+not prove a bound for all clusters, and it does not give the constant. Such a bound would need the
+l = 3 analogue of §3 (the quadratic form on l = 3, the coupling to the octupole part of `w`, and the
+sign of the result), which is not derived here.
