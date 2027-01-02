@@ -13,7 +13,11 @@ claim of novelty: see [Related work](#related-work).
 Until now one step was on paper: that the least enclosing area $A$ is at most the infimum $C$ of
 $\int \psi^4 \lvert\nabla f\rvert$. It is now proved in Lean. So the theorems hold for $A$ itself, defined as the
 infimum of the De Giorgi perimeter in the metric $\psi^4\delta$ over bounded sets that
-contain a neighbourhood of every puncture ([`Perimeter`](../PenroseInequality/Perimeter.lean)).
+contain a neighbourhood of every puncture ([`AreaDefinition`](../PenroseInequality/AreaDefinition.lean)).
+
+A second, independent proof of this step was merged at the same time, for the least perimeter over *open* sets
+([`Perimeter`](../PenroseInequality/Perimeter.lean), [`PerimeterLower`](../PenroseInequality/PerimeterLower.lean)). The constant 1.0566 and the lower bounds
+hold for both definitions ([`AreaComparison`](../PenroseInequality/AreaComparison.lean)). Theorems listed here are in the namespace `Penrose.Area`.
 
 | Statement | Condition | Lean |
 | :--- | :--- | :--- |

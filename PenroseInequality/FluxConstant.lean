@@ -5,7 +5,7 @@ Authors: Monodeep Mukherjee
 -/
 module
 
-public import PenroseInequality.CapacityLower
+public import PenroseInequality.CapacitySum
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 
 /-!
@@ -29,7 +29,7 @@ The inequality `2ab ≤ a² + b²` combines them.
 
 @[expose] public section
 
-namespace Penrose
+namespace Penrose.Area
 
 open Real MeasureTheory Set Finset Filter Topology Metric
 open scoped ENNReal
@@ -601,6 +601,6 @@ theorem flux_constant_lt : √(27 * √7 / 64) < 1.0566 := by
   norm_num at h ⊢
   linarith
 
-end Penrose
+end Penrose.Area
 
 end

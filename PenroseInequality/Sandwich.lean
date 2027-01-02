@@ -35,7 +35,7 @@ not bound the horizon area; Bray's theorem does.
 
 @[expose] public section
 
-namespace Penrose
+namespace Penrose.Area
 
 open Real MeasureTheory Set Finset Filter Topology Metric
 open scoped ENNReal
@@ -147,6 +147,6 @@ theorem tendsto_area_far {κ : Type*} {l : Filter κ} {α : ι → ℝ}
     (fun _ => sum_sq_le_leastEnclosingArea fun i => (hα i).le)
     fun n => leastEnclosingArea_le_capacity _ (c n)
 
-end Penrose
+end Penrose.Area
 
 end

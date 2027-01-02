@@ -101,6 +101,75 @@ example {ι : Type*} [Fintype ι] [Nonempty ι] (α : ι → ℝ) (c : ι → E3
 #print axioms capacity_penrose_any_distance
 #print axioms enclosingCapacity_ne_top
 
+/-! ### The explicit area is positive, and exactly `16 π M²` for one black hole -/
+
+example {ι : Type*} [Fintype ι] (α : ι → ℝ) (c : ι → E3) (hα : ∀ i, 0 < α i) (i : ι) :
+    ENNReal.ofReal (64 * π * α i ^ 2)
+      ≤ enclosingCapacity (fun x => 1 + ∑ i, α i / ‖x - c i‖) c :=
+  le_enclosingCapacity hα i
+
+example (α : ℝ) (c : E3) (hα : 0 < α) :
+    enclosingCapacity (fun x => 1 + ∑ _i : Unit, α / ‖x - c‖) (fun _ : Unit => c)
+      = ENNReal.ofReal (16 * π * (2 * α) ^ 2) :=
+  enclosingCapacity_one (α := fun _ : Unit => α) fun _ => hα
+#print axioms le_enclosingCapacity
+#print axioms enclosingCapacity_one
+#print axioms capacity_penrose_eq_one
+
+/-! ### The lower bound that counts every black hole -/
+
+example {ι : Type*} [Fintype ι] [Nonempty ι] (α : ι → ℝ) (c : ι → E3) (hα : ∀ i, 0 < α i) :
+    ENNReal.ofReal (64 * π * ∑ i, ∑ j, α i ^ 2 * α j / (α i + 27 / 16 * dist (c i) (c j)))
+      ≤ enclosingCapacity (fun x => 1 + ∑ i, α i / ‖x - c i‖) c :=
+  interaction_le_enclosingCapacity hα
+
+example {ι : Type*} [Fintype ι] [Nonempty ι] (α : ι → ℝ) (c : ι → E3) (hα : ∀ i, 0 < α i) :
+    ENNReal.ofReal (64 * π * ∑ i, α i ^ 2)
+      ≤ enclosingCapacity (fun x => 1 + ∑ i, α i / ‖x - c i‖) c :=
+  sum_le_enclosingCapacity hα
+#print axioms interaction_le_enclosingCapacity
+#print axioms sum_le_enclosingCapacity
+#print axioms tendsto_interaction
+
+/-! ### The coarea step: the same bounds for De Giorgi's perimeter -/
+
+example {ι : Type*} (ψ : E3 → ℝ) (c : ι → E3) :
+    enclosingPerimeter ψ c = ⨅ (Ω : Set E3) (_ : IsOpen Ω) (_ : Bornology.IsBounded Ω)
+      (_ : ∀ i, c i ∈ Ω), ⨆ (X : E3 → E3) (_ : ContDiff ℝ 1 X) (_ : HasCompactSupport X)
+      (_ : ∀ᵐ x, ‖X x‖ ≤ ψ x ^ 4),
+      ENNReal.ofReal (∫ x in Ω, ∑ k, fderiv ℝ X x (EuclideanSpace.single k 1) k) := rfl
+
+example {ι : Type*} (ψ : E3 → ℝ) (hψ : Measurable ψ) (c : ι → E3) :
+    enclosingPerimeter ψ c ≤ enclosingCapacity ψ c :=
+  enclosingPerimeter_le_capacity hψ c
+
+example {ι : Type*} [Fintype ι] [Nonempty ι] (α : ι → ℝ) (c : ι → E3) (hα : ∀ i, 0 < α i)
+    (far : ∀ i j, i ≠ j → √2 * ∑ k, α k ≤ dist (c i) (c j)) :
+    √((enclosingPerimeter (fun x => 1 + ∑ i, α i / ‖x - c i‖) c).toReal / (16 * π))
+      ≤ 2 * ∑ i, α i :=
+  perimeter_penrose_closer hα far
+
+example {ι : Type*} [Fintype ι] [Nonempty ι] (α : ι → ℝ) (c : ι → E3) (hα : ∀ i, 0 < α i) :
+    √((enclosingPerimeter (fun x => 1 + ∑ i, α i / ‖x - c i‖) c).toReal / (16 * π))
+      ≤ √(18 / (128 * Real.log 2 - 75)) * (2 * ∑ i, α i) :=
+  perimeter_penrose_any_distance hα
+
+example {ι : Type*} [Fintype ι] (α : ι → ℝ) (c : ι → E3) (hα : ∀ i, 0 < α i) :
+    ENNReal.ofReal (64 * π * ∑ i, ∑ j, α i ^ 2 * α j / (α i + 27 / 16 * dist (c i) (c j)))
+      ≤ enclosingPerimeter (fun x => 1 + ∑ i, α i / ‖x - c i‖) c :=
+  interaction_le_enclosingPerimeter hα
+
+example (α : ℝ) (c : E3) (hα : 0 < α) :
+    enclosingPerimeter (fun x => 1 + ∑ _i : Unit, α / ‖x - c‖) (fun _ : Unit => c)
+      = ENNReal.ofReal (16 * π * (2 * α) ^ 2) :=
+  enclosingPerimeter_one (α := fun _ : Unit => α) fun _ => hα
+#print axioms enclosingPerimeter_le_capacity
+#print axioms enclosingPerimeter_ne_top
+#print axioms perimeter_penrose_closer
+#print axioms perimeter_penrose_any_distance
+#print axioms interaction_le_enclosingPerimeter
+#print axioms enclosingPerimeter_one
+
 /-! ### M4. From one component to `n`: the constant `1 / √n` -/
 
 #print axioms penroseMass_sum_le_sqrt_card
@@ -120,52 +189,54 @@ example {ι : Type*} [Fintype ι] [Nonempty ι] (α : ι → ℝ) (c : ι → E3
 bounded measurable sets containing a neighbourhood of every puncture. -/
 
 example {ι : Type*} (ψ : E3 → ℝ) (c : ι → E3) :
-    leastEnclosingArea ψ c = ⨅ (E : Set E3) (_ : Encloses c E), ⨆ (X : E3 → E3)
-      (_ : IsCalibrating ψ X), ENNReal.ofReal (∫ x in E, divergence X x) := rfl
+    Area.leastEnclosingArea ψ c = ⨅ (E : Set E3) (_ : Area.Encloses c E), ⨆ (X : E3 → E3)
+      (_ : Area.IsCalibrating ψ X), ENNReal.ofReal (∫ x in E, Area.divergence X x) := rfl
 
-example (ψ : E3 → ℝ) (X : E3 → E3) : IsCalibrating ψ X ↔
+example (ψ : E3 → ℝ) (X : E3 → E3) : Area.IsCalibrating ψ X ↔
     ContDiff ℝ 1 X ∧ HasCompactSupport X ∧ ∀ᵐ x, ‖X x‖ ≤ ψ x ^ 4 :=
   ⟨fun h => ⟨h.1, h.2, h.3⟩, fun h => ⟨h.1, h.2.1, h.2.2⟩⟩
 
 example {ι : Type*} (ψ : E3 → ℝ) (c : ι → E3) :
-    leastEnclosingArea ψ c ≤ enclosingCapacity ψ c :=
-  leastEnclosingArea_le_capacity ψ c
+    Area.leastEnclosingArea ψ c ≤ enclosingCapacity ψ c :=
+  Area.leastEnclosingArea_le_capacity ψ c
 
 example {ι : Type*} [Fintype ι] (α : ι → ℝ) (c : ι → E3) (hα : ∀ i, 0 < α i)
     (far : ∀ i j, i ≠ j → √2 * ∑ k, α k ≤ dist (c i) (c j)) :
     √(∑ i, (2 * α i) ^ 2)
-        ≤ √((leastEnclosingArea (fun x => 1 + ∑ i, α i / ‖x - c i‖) c).toReal / (16 * π)) ∧
-      √((leastEnclosingArea (fun x => 1 + ∑ i, α i / ‖x - c i‖) c).toReal / (16 * π))
+        ≤ √((Area.leastEnclosingArea (fun x => 1 + ∑ i, α i / ‖x - c i‖) c).toReal / (16 * π)) ∧
+      √((Area.leastEnclosingArea (fun x => 1 + ∑ i, α i / ‖x - c i‖) c).toReal / (16 * π))
         ≤ ∑ i, 2 * α i :=
-  area_sandwich hα far
+  Area.area_sandwich hα far
 
 example {ι : Type*} [Fintype ι] (α : ι → ℝ) (c : ι → E3) (hα : ∀ i, 0 ≤ α i) :
     ENNReal.ofReal (64 * π * ∑ i, α i ^ 2)
-      ≤ leastEnclosingArea (fun x => 1 + ∑ i, α i / ‖x - c i‖) c :=
-  sum_sq_le_leastEnclosingArea hα
+      ≤ Area.leastEnclosingArea (fun x => 1 + ∑ i, α i / ‖x - c i‖) c :=
+  Area.sum_sq_le_leastEnclosingArea hα
 
 example {ι : Type*} [Fintype ι] [Nonempty ι] (α : ι → ℝ) (c : ι → E3) (hα : ∀ i, 0 < α i) :
-    √((leastEnclosingArea (fun x => 1 + ∑ i, α i / ‖x - c i‖) c).toReal / (16 * π))
+    √((Area.leastEnclosingArea (fun x => 1 + ∑ i, α i / ‖x - c i‖) c).toReal / (16 * π))
       ≤ √(27 * √7 / 64) * (2 * ∑ i, α i) :=
-  area_penrose_flux hα
+  Area.area_penrose_flux hα
 
 example (a : ℝ) (ha : 0 < a) (c : Fin 2 → E3) :
     ENNReal.ofReal (16 * π * (4 * a) ^ 2 *
       ((4 * a + dist (c 0) (c 1)) / (4 * a + 2 * dist (c 0) (c 1))))
-      ≤ leastEnclosingArea (fun x => 1 + ∑ i, a / ‖x - c i‖) c :=
-  two_equal_le_area ha c
-#print axioms leastEnclosingArea_le_capacity
-#print axioms area_penrose_closer
-#print axioms area_penrose_any_distance
-#print axioms area_penrose_flux
-#print axioms flux_constant_lt
-#print axioms area_sandwich
-#print axioms sum_sq_le_leastEnclosingArea
-#print axioms interaction_le_area
-#print axioms two_equal_le_area
-#print axioms leastEnclosingArea_single
-#print axioms tendsto_area_far
-#print axioms area_le_nearConstant
+      ≤ Area.leastEnclosingArea (fun x => 1 + ∑ i, a / ‖x - c i‖) c :=
+  Area.two_equal_le_area ha c
+#print axioms Area.leastEnclosingArea_le_capacity
+#print axioms leastEnclosingArea_le_enclosingPerimeter
+#print axioms perimeter_penrose_flux
+#print axioms Area.area_penrose_closer
+#print axioms Area.area_penrose_any_distance
+#print axioms Area.area_penrose_flux
+#print axioms Area.flux_constant_lt
+#print axioms Area.area_sandwich
+#print axioms Area.sum_sq_le_leastEnclosingArea
+#print axioms Area.interaction_le_area
+#print axioms Area.two_equal_le_area
+#print axioms Area.leastEnclosingArea_single
+#print axioms Area.tendsto_area_far
+#print axioms Area.area_le_nearConstant
 
 /-! ### Spherical symmetry, `K ≠ 0` allowed: outermost horizon, charge, `Λ`, dimension `n` -/
 

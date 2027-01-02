@@ -17,12 +17,12 @@ give
 As `D → ∞` the bound tends to `64 π ∑ α i ^ 2 = 16 π ∑ m i ^ 2` with `m i = 2 α i`, the total
 horizon area of isolated Schwarzschild holes. Only this upper bound is proved here. The matching
 lower bound is a hypothesis in `tendsto_enclosingCapacity_of_le`; it is proved, at any distance,
-as `sum_sq_le_enclosingCapacity` in `PenroseInequality.CapacityLower`.
+as `sum_sq_le_enclosingCapacity` in `PenroseInequality.CapacitySum`.
 -/
 
 @[expose] public section
 
-namespace Penrose
+namespace Penrose.Area
 
 open Real MeasureTheory Set Finset Filter Topology Metric
 open scoped ENNReal
@@ -184,6 +184,6 @@ theorem tendsto_enclosingCapacity_of_le (hα : ∀ i, 0 < α i)
 
 end Limit
 
-end Penrose
+end Penrose.Area
 
 end

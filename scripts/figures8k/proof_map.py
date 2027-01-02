@@ -60,8 +60,8 @@ CARDS = {
     "Capacity": ("area", 3, 3, "M3\u2033", "M3 and M3\u2032 for\nthe capacity $C$"),
     "FarLimit": ("area", 4, 5, "ADDED", "Far apart: lim sup $C$\n"
                  "$\\leq 16\\pi \\Sigma m_i^2$"),
-    "Perimeter": ("area", 4, 3, "ADDED", "Definition of the least\nenclosing area $A$"),
-    "CapacityLower": ("area", 4, 4, "ADDED", "$C \\geq 16\\pi \\Sigma m_i^2$\nat any distance"),
+    "AreaDefinition": ("area", 4, 3, "ADDED", "Definition of the least\nenclosing area $A$"),
+    "CapacitySum": ("area", 4, 4, "ADDED", "$C \\geq 16\\pi \\Sigma m_i^2$\nat any distance"),
     "CapacityScaling": ("area", 4, 2, "ADDED", "Scaling, symmetry and\nmonotonicity of $C$"),
     "InteractionBound": ("area", 5, 4, "ADDED", "Lower bound on $C$ that\nsees the distances"),
     "Coarea": ("area", 5, 3, "ADDED", "$A \\leq C$: this step was\non paper before"),
@@ -72,6 +72,9 @@ CARDS = {
     "SecondVariation": ("var", 0, 5, "M6", "Algebra of the\nquadratic form"),
     "SecondVariationExpansion": ("var", 1, 5, "ADDED", "Derives the M6 form"),
 }
+# a parallel development, drawn as one panel without arrows
+SECOND = ("CapacityLower", "CapacityInteraction", "Perimeter", "PerimeterLower",
+          "AreaComparison")
 W, H = 2.24, .87
 X0, DX = .30, 2.58
 YC = [6.98, 5.72, 4.40, 3.25, 2.10, .95]       # centres of the rows
@@ -97,9 +100,9 @@ def read_repo():
                 last[e["module"]] = e
     status, deps = {}, {}
     on_disk = {f[:-5] for f in os.listdir(os.path.join(ROOT, LIB)) if f.endswith(".lean")}
-    for m in sorted(on_disk - set(CARDS)):
+    for m in sorted(on_disk - set(CARDS) - set(SECOND)):
         print("warning: no card for", m)
-    for m in CARDS:
+    for m in (*CARDS, *SECOND):
         if m not in on_disk:
             status[m], deps[m] = "absent", set()
             continue
@@ -211,7 +214,7 @@ def draw(path, dpi):
     n = sum(s == "pass" for s in status.values())
     ax.text(X0, 8.55, "What is proved, and what rests on what", size=31, weight="bold",
             va="center")
-    ax.text(X0, 7.93, f"{n} of {len(CARDS)} modules pass the strict Lean check. They cover "
+    ax.text(X0, 7.93, f"{n} of {len(status)} modules pass the strict Lean check. They cover "
             "special cases of the Penrose inequality, not the general spacetime theorem.",
             size=16, color=INK2, va="center")
 
@@ -274,6 +277,16 @@ def draw(path, dpi):
         route(ax, *e)
     for m in CARDS:
         card(ax, m, status[m])
+    x, y = X0 + DX, YC[4] - .5
+    ok = all(status[m] == "pass" for m in SECOND)
+    box(ax, x, y, 2 * DX - .34, 1.06, mix(TOPIC["area"], .2), TOPIC["area"], 2.2, 3,
+        ls="-" if ok else (0, (4, 2.5)))
+    mark(ax, x + .24, y + .88, "pass" if ok else "open", TOPIC["area"])
+    ax.text(x + .45, y + .88, "A second proof, over open sets", size=14, weight="bold",
+            va="center", zorder=6)
+    ax.text(x + .16, y + .7, "CapacityLower, CapacityInteraction, Perimeter,\nPerimeterLower: "
+            "again $A \\leq C$ and lower bounds.\nAreaComparison: links the two definitions of $A$",
+            size=11, va="top", linespacing=1.25, zorder=6)
     ax.text(X0, .19, "Status: last entry of benchmarks/results.jsonl. Arrows: Lean imports, "
             "without those implied by others. Cards are summaries. ADDED: a new file here, not a "
             "claim that the result is new.", size=11.5, color=INK2, va="center")
@@ -282,8 +295,8 @@ def draw(path, dpi):
     Image.MAX_IMAGE_PIXELS = None
     im = Image.open(path).convert("RGB")
     im.save(path, optimize=True)
-    print(path, im.size, f"{os.path.getsize(path) / 1e6:.2f} MB", f"{n}/{len(CARDS)} pass;",
-          "not passing:", [m for m in CARDS if status[m] != "pass"])
+    print(path, im.size, f"{os.path.getsize(path) / 1e6:.2f} MB", f"{n}/{len(status)} pass;",
+          "not passing:", [m for m in status if status[m] != "pass"])
 
 
 if __name__ == "__main__":

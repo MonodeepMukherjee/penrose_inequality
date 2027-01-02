@@ -5,7 +5,7 @@ Authors: Monodeep Mukherjee
 -/
 module
 
-public import PenroseInequality.Perimeter
+public import PenroseInequality.AreaDefinition
 public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 public import Mathlib.Analysis.Calculus.ContDiff.RCLike
 public import Mathlib.Analysis.Calculus.Rademacher
@@ -26,7 +26,7 @@ is monotone, the integral of `m'` over `[0, 1]` is at most `m 1 - m 0 ≤ ∫ ψ
 
 @[expose] public section
 
-namespace Penrose
+namespace Penrose.Area
 
 open MeasureTheory Set Filter Topology Metric
 open scoped ENNReal
@@ -318,6 +318,6 @@ theorem leastEnclosingArea_le_capacity {ι : Type*} (ψ : E3 → ℝ) (c : ι �
   rw [intervalIntegral.integral_const, sub_zero, one_smul] at hle
   exact (ENNReal.toReal_le_toReal hfin hJ).1 (by linarith [hub.2])
 
-end Penrose
+end Penrose.Area
 
 end

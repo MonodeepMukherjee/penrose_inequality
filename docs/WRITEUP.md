@@ -155,16 +155,55 @@ fall linearly to 0 across shells of width `ε`. Then `|∇f| ≤ 1/ε` in the sh
 
 So the hypothesis of M3′ implies that of M3, and this is proved in Lean.
 
-**The least enclosing area.** `A ≤ C` is also in Lean (`Coarea`). Let `J(t)` be the integral of `ψ⁴|∇f|` over `{f ≤ t}`.
-For a field `X` with `|X| ≤ ψ⁴` and compact support, integrate `div X` against the ramp `min(1, (f - t)₊/h)`:
+**The coarea step.** The least enclosing area is at most `C`. Lean proves this for De Giorgi's perimeter,
 
-    ∫ ramp · div X = -(1/h) ∫_{t < f ≤ t+h} ∇f·X ≤ (J(t+h) - J(t))/h.
+    P(Ω) = sup { ∫_Ω div X : X is C¹ with compact support, |X| ≤ ψ⁴ almost everywhere },
 
-As `h → 0`, the perimeter of `{f > t}` is at most `J'(t)` wherever `J` is differentiable, which is almost everywhere since
-`J` is monotone. So `A ≤ J'(t)` for almost every `t` in `(0, 1)`, and `A ≤ ∫₀¹ J' ≤ J(1) - J(0) ≤ ∫ ψ⁴|∇f|`.
+and `P = inf P(Ω)` over bounded open `Ω` containing the punctures (`enclosingPerimeter`). The full coarea
+formula is not needed. Let `m(t) = ∫_{f ≤ t} ψ⁴|∇f|` and `g = min(1, max(0, (f - t)/ε))`. Then `∇g = ∇f/ε` on
+the band `t < f ≤ t + ε` and 0 elsewhere, so for every allowed `X`
 
-**Lower bounds.** See [AREA_BOUNDS.md](AREA_BOUNDS.md): `A ≥ 16π Σ mᵢ²` at any distance, with a further term for the
-interaction. For one hole `A = C = 16πM²`.
+    ∫ g div X = -∫ ∇g·X ≤ (m(t + ε) - m(t))/ε.
+
+As `ε → 0` this gives `∫_{f>t} div X ≤ m′(t)` wherever `m′(t)` exists, with a right side that does not depend on `X`. So
+`P({f > t}) ≤ m′(t)` for almost every `t`. Since `m` is monotone, `∫₀¹ m′ ≤ m(1) - m(0) ≤ ∫ ψ⁴|∇f|`. Each set
+`{f > t}` with `0 < t < 1` is open, bounded and contains the punctures, hence `P ≤ C`.
+
+**Still on paper only.** For a set with smooth boundary, `P(Ω)` is the area of the boundary (divergence theorem).
+Allowing only smooth sets gives the same infimum, because almost every level set of a smooth function is
+smooth (Sard). Both facts are standard.
+
+**Lower bound.** `C ≥ 64παᵢ²` for every puncture, and `C = 64πα² = 16πM²` for one black hole. Both are in Lean.
+On the ray `x = cᵢ + sω`, `ψ ≥ 1 + αᵢ/s`, so
+
+    s²ψ⁴ ≥ ((s + αᵢ)²/s)² ≥ (4αᵢ)² = 16αᵢ².
+
+For almost every `ω`, `f` is differentiable at almost every point of the ray (Rademacher), and `f` falls
+from 1 to 0 along it, so `∫ |∇f| ds ≥ 1`. In polar coordinates `∫ ψ⁴|∇f| ≥ 4π · 16αᵢ²`. For one hole the
+sphere `s = α` has area exactly `64πα²`, so this is an equality.
+
+**Several holes.** Write `dᵢⱼ = |cᵢ - cⱼ|`. At any distances,
+
+    C ≥ 64π Σᵢ Σⱼ αᵢ²αⱼ / (αᵢ + (27/16) dᵢⱼ).
+
+The terms `i = j` give `64π Σαᵢ²`, the separate horizon areas. As the holes merge, the bound tends to
+`64πS² = 16πM²`. All of this is in Lean. Put `wᵢ = Σⱼ αᵢ²αⱼ/(αᵢ + (27/16)dᵢⱼ)`. The ray argument gives
+`∫ 16wᵢ|x - cᵢ|⁻²|∇f| ≥ 64πwᵢ`, so it is enough that `Σ 16wᵢ/rᵢ² ≤ ψ⁴`, where `rᵢ = |x - cᵢ|`. With `u = Σαᵢ/rᵢ`
+and `rⱼ ≤ rᵢ + dᵢⱼ`, each term of `wᵢ/rᵢ²` is at most `max(1, 16u/27)·(αᵢ/rᵢ)(αⱼ/rⱼ)`. Adding them up leaves
+
+    16u² max(1, 16u/27) ≤ (1 + u)⁴,
+
+which is `(1 - u)² ≥ 0` in the first case and `27(1+u)⁴ - 256u³ = (u-3)²(27u²+14u+3) ≥ 0` in the second.
+For separated holes the bound is not sharp. Two equal holes at distance `M/√2` get `0.587·16πM²`, while the
+best spheres centred at the punctures give the upper bound `0.918·16πM²`.
+
+**The same lower bounds hold for `P`.** Given `Ω`, test with `X = Σ 16wᵢ χᵢ (x - cᵢ)/|x - cᵢ|³`, where the smooth cutoff
+`χᵢ` is 0 near `cᵢ`, and is 1 from inside `Ω` until past all of `Ω`. Then `|X| ≤ Σ 16wᵢ/rᵢ² ≤ ψ⁴`, and
+`∫_Ω div X = 64π Σwᵢ`. So `P = C = 16πM²` for one black hole. This is in Lean too.
+
+**A larger interaction term.** Lean also has `C ≥ A ≥ 64π Σᵢ (αᵢ² + Σ_{j≠i} 2αᵢ²αⱼ/(αᵢ + αⱼ + dᵢⱼ))`, where `A` is the least
+perimeter over measurable sets containing a neighbourhood of each puncture, so `A ≤ P` (`AreaComparison`). Two
+equal holes at distance `M/√2` get `0.707·16πM²`. Proof: [notes](notes/lower_bound_with_interaction.md).
 
 ## M5. A barrier for the Jang equation
 

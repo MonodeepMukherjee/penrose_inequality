@@ -20,6 +20,7 @@ audited with `#print axioms`.
 | M3′ | **The same at any distance: no separation condition** | $\sqrt{27\sqrt7/64} < 1.0566$ on $M$, **not sharp** | positive masses only | [`FluxConstant`](PenroseInequality/FluxConstant.lean), [`Sandwich`](PenroseInequality/Sandwich.lean) `area_penrose_flux` |
 | M3″ | M3 and M3′ **for the least enclosing area itself** (De Giorgi perimeter), coarea step included | as in M3, M3′ | as in M3, M3′ | [`Coarea`](PenroseInequality/Coarea.lean), [`Sandwich`](PenroseInequality/Sandwich.lean) `area_penrose_closer` |
 | M3‴ | **Lower bounds**, at any distance: $A \ge 16\pi\sum m_i^2$, and more when holes are close. For two equal holes $A \ge 16\pi M^2\frac{M+d}{M+2d}$ | exact for one hole, and in the limit of large distances | positive masses only | [`LowerBound`](PenroseInequality/LowerBound.lean), [`Sandwich`](PenroseInequality/Sandwich.lean) `interaction_le_area` |
+| | **A second, independent proof** of the coarea step and of lower bounds, for the least perimeter over *open* sets. The two definitions are compared in [`AreaComparison`](PenroseInequality/AreaComparison.lean) | as in M3, 1.0566 | as in M3, M3′ | [`Perimeter`](PenroseInequality/Perimeter.lean) `perimeter_penrose_closer`, [`PerimeterLower`](PenroseInequality/PerimeterLower.lean) `enclosingPerimeter_one`, [`CapacityInteraction`](PenroseInequality/CapacityInteraction.lean) |
 | M4 | If each of $n$ horizons satisfies the inequality alone, the total area satisfies it with a factor $1/\sqrt n$; arithmetic alone gives no better | $1/\sqrt n$ | none | [`Basic`](PenroseInequality/Basic.lean) |
 | M5 | A radial Jang graph with finite slope at one sphere never blows up further out, as long as the spheres there are untrapped. Going inwards, nothing is claimed | – | spherical symmetry | [`Jang`](PenroseInequality/Jang.lean) `jang_abs_lt_one` |
 | M6 | Near Schwarzschild, moving the throat lowers its area by $8\varepsilon^2\frac{(l-1)(l+2)}{l^2+l+1}$ (units $4\pi S^2$) | second order | the expansion is in Lean, given the integrals of a spherical harmonic; that other surfaces do no better is not proved | [`SecondVariationExpansion`](PenroseInequality/SecondVariationExpansion.lean) |
@@ -52,7 +53,8 @@ Lean theorems, for any number of holes and any positive masses. Curves are numer
   enough to share a common horizon (two equal holes with $d < 0.766 M$, numerically) can have a horizon
   of larger area than `A`. M3 and M3′ do not bound that area; Bray's theorem does.
 - **The definition of `A`** is the least De Giorgi perimeter. That it equals the usual surface area for smooth
-  surfaces is the divergence theorem, which is not formalized here.
+  surfaces (divergence theorem), and that smooth surfaces give the same infimum (Sard's theorem), is standard
+  but not formalized here.
 - **M6** assumes the integrals of a spherical harmonic; that such functions exist is not proved in Lean.
 - **M7** concerns symmetric spheres only: "outermost" means outermost among them.
 - M3 is a special case of Bray's theorem, which is stronger than M3′ as well. Their value here is

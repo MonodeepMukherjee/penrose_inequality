@@ -5,7 +5,7 @@ Authors: Monodeep Mukherjee
 -/
 module
 
-public import PenroseInequality.Perimeter
+public import PenroseInequality.AreaDefinition
 public import Mathlib.Algebra.Order.Chebyshev
 public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
@@ -33,7 +33,7 @@ This bounds the area from below; it is not the Penrose inequality, which bounds 
 
 @[expose] public section
 
-namespace Penrose
+namespace Penrose.Area
 
 open Real MeasureTheory Set Finset Filter Topology Metric
 open scoped ENNReal
@@ -301,6 +301,6 @@ theorem sq_sum_div_card_le_leastEnclosingArea {α : ι → ℝ} {c : ι → E3} 
   have hp := pi_pos
   gcongr
 
-end Penrose
+end Penrose.Area
 
 end

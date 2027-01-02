@@ -5,7 +5,7 @@ Authors: Monodeep Mukherjee
 -/
 module
 
-public import PenroseInequality.CapacityLower
+public import PenroseInequality.CapacitySum
 
 /-!
 # A lower bound that sees the distances
@@ -22,7 +22,7 @@ inequality.
 
 @[expose] public section
 
-namespace Penrose
+namespace Penrose.Area
 
 open Real MeasureTheory Set Finset Filter Topology Metric
 open scoped ENNReal
@@ -264,6 +264,6 @@ theorem two_equal_le_enclosingCapacity {a : ℝ} (ha : 0 < a) (c : Fin 2 → E3)
   rw [← two_equal_interaction ha c]
   exact interaction_le_enclosingCapacity (fun _ => ha) c
 
-end Penrose
+end Penrose.Area
 
 end
