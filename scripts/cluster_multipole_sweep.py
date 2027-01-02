@@ -186,17 +186,20 @@ def plot(path_jsonl, path_png):
     n = np.array([r["n"] for r in rows])
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.8, 7.2), dpi=300,
                                    gridspec_kw={"width_ratios": [1.6, 1]})
-    ax1.scatter(eta, r_round, s=3, c="#888888", alpha=0.5, label="M8'' round sphere")
-    sc = ax1.scatter(eta, r_def, s=3, c=n, cmap="viridis", alpha=0.7,
+    ax1.scatter(eta, r_round, s=3, c="#888888", alpha=0.5, zorder=2,
+                label="M8'' round sphere")
+    sc = ax1.scatter(eta, r_def, s=4, c=n, cmap="viridis", alpha=0.9, zorder=3,
                      label="l = 1, 2 deformed sphere")
-    ax1.axhline(1.0, color="k", lw=1, label="A = 16 pi M^2")
-    ax1.axhline(49 / 48, color="#b03030", lw=1, ls="--", label="M11 constant 49/48")
+    ax1.axhline(1.0, color="k", lw=1, zorder=1, label="A = 16 pi M^2")
+    ax1.set_ylim(0.998, 1.010)
+    ax1.text(0.98, 0.02, "M11 constant 49/48 = 1.0208 lies above this window",
+             transform=ax1.transAxes, ha="right", va="bottom", fontsize=9)
     ax1.set_xlabel("eta = max |c_i| / S  (S = M/2)")
     ax1.set_ylabel("A / (16 pi M^2)")
     ax1.set_title("5000 random clusters, n = 3 to 8")
-    ax1.legend(loc="upper left", fontsize=9, markerscale=3)
+    ax1.legend(loc="upper left", fontsize=9, markerscale=3, framealpha=0.9)
     fig.colorbar(sc, ax=ax1, label="number of holes n")
-    bins = np.linspace(0.99, 1.009, 80)
+    bins = np.linspace(0.998, 1.010, 120)
     ax2.hist(r_round, bins=bins, color="#888888", alpha=0.6, label="round (M8'')")
     ax2.hist(r_def, bins=bins, color="#1f77b4", alpha=0.6, label="l = 1, 2 deformed")
     ax2.axvline(1.0, color="k", lw=1)
