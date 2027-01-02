@@ -15,6 +15,8 @@ violate |X| <= psi^4 where both u's are small. This kills the argument, not the 
 
 ## PROVED 1: truncated weight (all configurations)
 
+Lean: `PenroseInequality/TruncatedWeight.lean` checks the lemma `W_add_le` (all four cases), the threshold `root_exists`, and `W_le`, `W_mono`. The integration step, which needs the coarea and divergence arguments, is not in Lean.
+
 s0 = (2^(1/4)-1)/(2-2^(1/4)) = 0.23336 (solves (1+2s)^4 = 2(1+s)^4).
 W(s) = (1+s)^4 for s>=s0;  W(s) = (1+s+s0)^4-(1+s0)^4 for 0<=s<s0. Continuous, increasing, W(0)=0, W <= (1+s)^4.
 Lemma: W(s)+W(t) <= (1+s+t)^4 for all s,t>=0. Proof.
