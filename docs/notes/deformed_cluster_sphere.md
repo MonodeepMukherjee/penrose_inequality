@@ -220,3 +220,30 @@ ratio of residual to bound is `0.024`.
 **Still missing for the full constant:** explicit bounds for `∫fv`, `∫v²`, the cubic terms of §7,
 and the tail of the pointwise expansion. Their structure is the same (products of the bounds in §8
 and `M_k`), but they are not yet written out.
+
+## 10. Explicit bounds on the `∫fv` and `∫v²` remainders (paper, checked numerically)
+
+Notation: `w = v|_{f=0} = ∑ᵢ pᵢ ∑_{l≥2} hᵢ^l P_l(n·ĉᵢ)`, `r = v − w`, `ε_w = η²/(1−η)`, and
+
+  `ρ₁ = F₀ ∑_{l≥2} η^l (l+1)(1 − F₀)^{−(l+2)}`, `F₀ = (5/7)η²`.
+
+**Pointwise bound on `r`.** Since `|(1+x)^{−k} − 1| ≤ k|x|(1 − |x|)^{−k−1}`, and `|f| ≤ F₀`,
+`|r| ≤ ρ₁`. Also `|w| ≤ ε_w` and `|w₂| ≤ η²`.
+
+**`∫fv`.** With `f = (5/7)w₂` and `∫ w₂ w = ∫ w₂²` (orthogonality of degrees), the exact identity
+
+  `∫fv − (5/7)∫w₂² = (5/7) ∫ w₂ r`,  so  `|∫fv − (5/7)∫w₂²| ≤ (5/7)·4π η² ρ₁`.
+
+For small η this is about `19.2 η⁶`.
+
+**`∫v²`.** `∫v² = ∫w² + 2∫w r + ∫r²`, and `∫w² − ∫w₂² = ∑_{l≥3}‖w_l‖² ∈ [0, 4π η⁶/(1 − η²)]`, so
+
+  `|∫v² − ∫w₂²| ≤ 4π [η⁶/(1 − η²) + 2 ε_w ρ₁ + ρ₁²]`.
+
+For small η this is about `4π (37/7) η⁶ ≈ 66.4 η⁶`.
+
+Checked on 386 random clusters with `η < 0.5`: the largest ratio of the actual error to the bound was
+`0.016` for `∫fv` and `0.012` for `∫v²`.
+
+**Still missing:** the cubic terms of §7 and the tail of the pointwise expansion. The `∫f²` and `∫q`
+terms are exact (`∫f² = (25/49)∫w₂²`, `∫q = 6∫f²`), so they need no remainder.
