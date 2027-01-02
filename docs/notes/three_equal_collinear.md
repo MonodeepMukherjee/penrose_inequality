@@ -50,3 +50,21 @@ Scratch scripts (not committed): `gap3.py` (setup), `gap3c.py` (enclosure-constr
 `gap3fine.py`, `gap3part.py` (partition values), `cert_sep.py` (float sphere bound),
 `cert_iv.py` and `cert_box.py` (interval sphere certificates), `cert_single.py` and
 `run_deg4.py` (arb single-surface attempt).
+
+## The union step (on paper)
+
+Let Σ_i be a closed surface that encloses hole i, with region Ω_i, and let U = ∪Ω_i. Then:
+
+1. U contains every hole, and ∂U ⊂ ∪_i Σ_i. So the boundary of U is admissible for the least
+   enclosing area, and its area is at most Σ_i Area(Σ_i). This is the elementary step; it needs
+   only that the boundary of a finite union lies in the union of the boundaries.
+2. For the capacity formulation used in the repo (`enclosingCapacity`, an infimum over Lipschitz
+   cut-offs f with f = 1 near each hole), take the pointwise maximum f = max_i f_i of per-hole
+   cut-offs. Then f = 1 near every hole, and |∇f| ≤ max_i |∇f_i| ≤ Σ_i |∇f_i| almost everywhere,
+   so the energy ∫ψ⁴|∇f| is at most Σ_i of the per-hole energies.
+3. Per-hole energies: for a cut-off that ramps from 1 to 0 across a thin shell about Σ_i, the
+   energy tends to ∫_{Σ_i} ψ⁴ dA as the shell narrows. This limit is the step not yet written
+   down; it is needed to turn the sphere areas into energies.
+
+Numerically the sum of the three sphere areas is the quantity certified in the boxes above, so
+step 1 gives the bound for 0.39 ≤ d/M ≤ 0.61 once step 3 is in place.
