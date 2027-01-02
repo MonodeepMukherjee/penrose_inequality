@@ -79,6 +79,28 @@ example {ι : Type*} [Fintype ι] [Nonempty ι] (α : ι → ℝ) (c : ι → E3
 #print axioms brillLindquist_penrose_any_distance_sharper
 #print axioms sharper_constant_lt
 
+/-! ### M3 and M3' for an explicit area: no hypothesis about `A` -/
+
+example {ι : Type*} [Fintype ι] (ψ : E3 → ℝ) (c : ι → E3) :
+    enclosingCapacity ψ c = ⨅ (f : E3 → ℝ) (_ : ∃ K, LipschitzWith K f)
+      (_ : HasCompactSupport f) (_ : ∀ i, ∀ᶠ x in 𝓝 (c i), f x = 1),
+      ∫⁻ x, ENNReal.ofReal (ψ x ^ 4 * ‖fderiv ℝ f x‖) := rfl
+
+example {ι : Type*} [Fintype ι] (α : ι → ℝ) (c : ι → E3) (hα : ∀ i, 0 < α i)
+    (far : ∀ i j, i ≠ j → √2 * ∑ k, α k ≤ dist (c i) (c j)) :
+    √((enclosingCapacity (fun x => 1 + ∑ i, α i / ‖x - c i‖) c).toReal / (16 * π))
+      ≤ 2 * ∑ i, α i :=
+  capacity_penrose_closer hα far
+
+example {ι : Type*} [Fintype ι] [Nonempty ι] (α : ι → ℝ) (c : ι → E3) (hα : ∀ i, 0 < α i) :
+    √((enclosingCapacity (fun x => 1 + ∑ i, α i / ‖x - c i‖) c).toReal / (16 * π))
+      ≤ √(18 / (128 * Real.log 2 - 75)) * (2 * ∑ i, α i) :=
+  capacity_penrose_any_distance hα
+#print axioms IsCoareaFloor.isEnclosingAreaFloor
+#print axioms capacity_penrose_closer
+#print axioms capacity_penrose_any_distance
+#print axioms enclosingCapacity_ne_top
+
 /-! ### M4. From one component to `n`: the constant `1 / √n` -/
 
 #print axioms penroseMass_sum_le_sqrt_card
