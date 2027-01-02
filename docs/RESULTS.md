@@ -267,11 +267,23 @@ not a bound for every configuration.
 $10^{-9}$, as Bray's theorem requires. Surfaces around clusters are needed for this. With only one common surface or
 one per hole, a configuration of three holes, two close and one further off, had nothing below 1.048.
 
+**Very close holes on a line: sharp.** Let any number of holes, with any positive masses, lie on a line within $M/80$ of their
+centre of mass (M13). Then $\sqrt{A/16\pi} \le M$ for the least enclosing area. The round sphere of radius $S = M/2$ is not good
+enough here: its area is too large by a multiple of $q^2$, where $q = \sum \alpha_i z_i^2/S^3$ is the quadrupole moment. The
+surface $r = S(1 + \tfrac57 q P_2(\cos\theta))$ has area at most $16\pi M^2$.
+
+Two steps are in Lean: the estimate of that area with all error terms, and the fact that $A$ is at most the area of any
+enclosing star-shaped surface of revolution ([`RevolutionSurface`](../PenroseInequality/RevolutionSurface.lean)). In 3,602 random clusters
+the surface had $1 - \text{area}/16\pi M^2$ between $0.05702\,q^2$ and $0.05715\,q^2$; second-order theory gives $\tfrac{2}{35} q^2 \approx 0.05714\,q^2$. The round sphere was too large in every case
+([`collinear_cluster.py`](../scripts/collinear_cluster.py)). $M/80$ is what the error bounds allow, not a real limit. Holes off a line need
+another surface. These data have $K = 0$, so Bray's theorem covers them.
+
 **Where the gap is now.**
 
 | | proved here | numerics |
 | :--- | :-: | :-: |
 | sharp constant, any number of holes | $d \ge 0.61 M$ | every distance tried |
+| sharp constant, holes on a line | also if all $d \le M/80$ | every distance tried |
 | all holes within $\delta$ of a point | $\min(\tfrac{49}{48}, \sqrt{1 + (2\delta/M)^2})$ | 1 |
 | all mutual distances at most $M/4$ | 1.0147 | 1 |
 | every distance | $49/48$ | 1 with deformed surfaces, around clusters if needed; for two holes 1.0137 with round spheres |

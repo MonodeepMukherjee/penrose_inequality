@@ -79,7 +79,8 @@ SECOND = ("CapacityLower", "CapacityInteraction", "Perimeter", "PerimeterLower",
 # spheres below M/sqrt(2), drawn as one card without arrows
 CLOSER = ("EqualHoles", "SphericalMean", "CloserStill", "EnclosingSphere", "CentredSphere",
           "TwoHoles", "TwoHolesCertificate", "PolyCheck", "PolyPack", "TwoUnequal",
-          "TwoUnequalCertificate")
+          "TwoUnequalCertificate", "PolyCheck3", "UnequalHoles", "UnequalHolesCertificate",
+          "RevolutionSurface", "TightEstimates", "TightIntegrand", "TightCluster", "AreaCollinear")
 # the constant 49/48, drawn as one card without arrows
 NEAR = ("BrunnMinkowski.Plane", "BrunnMinkowski.Space", "Isoperimetric", "Flux", "Layer",
         "VolumeBound", "NearSharp", "Punctures", "AreaNearSharp", "Smear",
@@ -264,7 +265,7 @@ def draw(path, dpi):
         ax.text(X0 + .34, y, s, size=12.5, va="center")
         y -= .3
     ax.text(X0, y + .02, "$M$ ADM mass, $m_i$ hole masses,\n$d$ least coordinate distance\n"
-            "of two holes; M1 to M12 as in\nthe README", size=11.5, color=INK2, va="top",
+            "of two holes; M1 to M13 as in\nthe README", size=11.5, color=INK2, va="top",
             linespacing=1.25)
 
     # not formalized
@@ -315,8 +316,8 @@ def draw(path, dpi):
     ax.text(x + .38, y + H - .08, "Sharp below $M/\\sqrt{2}$", size=12.4, weight="bold",
             va="center", zorder=6)
     ax.text(x + .12, y + .62, "Many holes: CloserStill, EqualHoles,\n"
-            "EnclosingSphere, CentredSphere.\nTwo, at any distance: TwoHoles,\n"
-            "TwoUnequal (mass ratio up to 2)", size=8.6, va="top",
+            "EnclosingSphere, CentredSphere.\nOn a line: AreaCollinear (M13).\n"
+            "Two: TwoHoles, UnequalHoles", size=8.6, va="top",
             linespacing=1.12, zorder=6)
     ax.text(X0, .19, "Status: last entry of benchmarks/results.jsonl. Arrows: Lean imports, "
             "without those implied by others. Cards are summaries. ADDED: a new file here, not a "
