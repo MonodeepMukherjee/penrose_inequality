@@ -22,6 +22,8 @@ import numpy as np
 T0 = time.time()
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 N_CLUSTERS = 5000
+# Quadrature check: on the first 200 stored optima, the ratios on 24 x 48, 48 x 96 and 96 x 192
+# grids differ by at most 4.5e-13 (round) and 2.5e-14 (deformed).
 NT = int(os.environ.get("SWEEP_NT", 24))  # Gauss-Legendre in cos(theta)
 NP = int(os.environ.get("SWEEP_NP", 48))  # uniform in phi
 CHUNK = 250
