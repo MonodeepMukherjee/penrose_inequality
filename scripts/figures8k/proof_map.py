@@ -78,7 +78,9 @@ SECOND = ("CapacityLower", "CapacityInteraction", "Perimeter", "PerimeterLower",
 # spheres below M/sqrt(2), drawn as one card without arrows
 CLOSER = ("EqualHoles", "SphericalMean", "CloserStill", "EnclosingSphere", "CentredSphere",
           "TwoHoles", "TwoHolesCertificate", "PolyCheck", "PolyPack", "TwoUnequal",
-          "TwoUnequalCertificate")
+          "TwoUnequalCertificate", "RadialSurface", "PolyMean", "SurfaceCell",
+          "SurfaceCellBound", "CellQuarterThird", "CellNineFortieths", "CellFifth",
+          "TwoUnequalFour")
 W, H = 2.24, .87
 X0, DX = .30, 2.58
 YC = [6.98, 5.72, 4.40, 3.25, 2.10, .95]       # centres of the rows
@@ -300,7 +302,7 @@ def draw(path, dpi):
             va="center", zorder=6)
     ax.text(x + .12, y + .62, "Many holes: CloserStill, EqualHoles,\n"
             "EnclosingSphere, CentredSphere.\nTwo, at any distance: TwoHoles,\n"
-            "TwoUnequal (mass ratio up to 2)", size=8.6, va="top",
+            "TwoUnequalFour (mass ratio up to 4)", size=8.6, va="top",
             linespacing=1.12, zorder=6)
     ax.text(X0, .19, "Status: last entry of benchmarks/results.jsonl. Arrows: Lean imports, "
             "without those implied by others. Cards are summaries. ADDED: a new file here, not a "

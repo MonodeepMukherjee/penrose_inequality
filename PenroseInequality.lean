@@ -21,7 +21,9 @@ public import PenroseInequality.PolyMean
 public import PenroseInequality.SurfaceCell
 public import PenroseInequality.SurfaceCellBound
 public import PenroseInequality.CellQuarterThird
-public import PenroseInequality.TwoUnequalThree
+public import PenroseInequality.CellNineFortieths
+public import PenroseInequality.CellFifth
+public import PenroseInequality.TwoUnequalFour
 public import PenroseInequality.AreaDefinition
 public import PenroseInequality.CapacitySum
 public import PenroseInequality.InteractionBound
