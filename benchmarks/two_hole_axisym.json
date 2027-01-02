@@ -1,0 +1,255 @@
+{
+ "units": "M = 1, areas over 16 pi M^2",
+ "crossover_d": 0.6119482612647167,
+ "crossover_area": 0.9919629885946639,
+ "crossover_error": 3.3144331723633513e-10,
+ "common_disappears_d": 0.766197428240384,
+ "fold_top_height": 0.6326595511589787,
+ "common_disappears_error": 3.485183253104651e-10,
+ "rows": [
+  {
+   "d_over_M": 0.05,
+   "separate": 17.987383379986017,
+   "common": 0.9999996430742466,
+   "inner_common": null,
+   "area": 0.9999996430742466,
+   "type": "common",
+   "error": 3.6842351391896955e-09,
+   "separate_solutions": 1
+  },
+  {
+   "d_over_M": 0.1,
+   "separate": 6.120953961085462,
+   "common": 0.9999942992977566,
+   "inner_common": null,
+   "area": 0.9999942992977566,
+   "type": "common",
+   "error": 8.705667298158914e-10,
+   "separate_solutions": 1
+  },
+  {
+   "d_over_M": 0.2,
+   "separate": 2.5304194912414184,
+   "common": 0.9999093638885239,
+   "inner_common": null,
+   "area": 0.9999093638885239,
+   "type": "common",
+   "error": 1.6279422254683595e-10,
+   "separate_solutions": 1
+  },
+  {
+   "d_over_M": 0.3,
+   "separate": 1.6803058715836023,
+   "common": 0.9995447693029917,
+   "inner_common": null,
+   "area": 0.9995447693029917,
+   "type": "common",
+   "error": 4.2696735036429345e-10,
+   "separate_solutions": 1
+  },
+  {
+   "d_over_M": 0.4,
+   "separate": 1.3202200543312728,
+   "common": 0.9985693960121813,
+   "inner_common": 1.3528925411928878,
+   "area": 0.9985693960121813,
+   "type": "common",
+   "error": 7.53848095058629e-11,
+   "separate_solutions": 1
+  },
+  {
+   "d_over_M": 0.5,
+   "separate": 1.1249605746862343,
+   "common": 0.9964999041132834,
+   "inner_common": 1.170249545272785,
+   "area": 0.9964999041132834,
+   "type": "common",
+   "error": 2.0545920520476102e-10,
+   "separate_solutions": 1
+  },
+  {
+   "d_over_M": 0.55,
+   "separate": 1.0578244146689144,
+   "common": 0.9948417626469692,
+   "inner_common": 1.1104250874837391,
+   "area": 0.9948417626469692,
+   "type": "common",
+   "error": 9.23809917452445e-11,
+   "separate_solutions": 1
+  },
+  {
+   "d_over_M": 0.6,
+   "separate": 1.003453547285659,
+   "common": 0.9926030527983762,
+   "inner_common": 1.0641692968635548,
+   "area": 0.9926030527983762,
+   "type": "common",
+   "error": 1.5755752258428402e-10,
+   "separate_solutions": 1
+  },
+  {
+   "d_over_M": 0.6119482612647167,
+   "separate": 0.9919629885946639,
+   "common": 0.991962988594583,
+   "inner_common": 1.0547536653850402,
+   "area": 0.991962988594583,
+   "type": "common = separate",
+   "error": 1.6242052147674713e-10,
+   "separate_solutions": 1
+  },
+  {
+   "d_over_M": 0.65,
+   "separate": 0.9585666134045835,
+   "common": 0.9895939016755846,
+   "inner_common": 1.0283695458762894,
+   "area": 0.9585666134045835,
+   "type": "separate",
+   "error": 7.613942809570062e-11,
+   "separate_solutions": 1
+  },
+  {
+   "d_over_M": 0.7,
+   "separate": 0.9209087674258574,
+   "common": 0.9854987529179539,
+   "inner_common": 1.0010669178950318,
+   "area": 0.9209087674258574,
+   "type": "separate",
+   "error": 5.085043497388142e-12,
+   "separate_solutions": 1
+  },
+  {
+   "d_over_M": 0.75,
+   "separate": 0.8888818284995005,
+   "common": 0.9795961242567125,
+   "inner_common": 0.9813665984820583,
+   "area": 0.8888818284995005,
+   "type": "separate",
+   "error": 3.911870827266739e-12,
+   "separate_solutions": 1
+  },
+  {
+   "d_over_M": 0.76,
+   "separate": 0.8830439023221655,
+   "common": 0.9780068309701992,
+   "inner_common": 0.978420944330454,
+   "area": 0.8830439023221655,
+   "type": "separate",
+   "error": 8.179901200833228e-12,
+   "separate_solutions": 1
+  },
+  {
+   "d_over_M": 0.766197428240384,
+   "separate": 0.8795117404175945,
+   "common": null,
+   "inner_common": null,
+   "area": 0.8795117404175945,
+   "type": "separate",
+   "error": 1.0149547868820719e-11,
+   "separate_solutions": 1
+  },
+  {
+   "d_over_M": 0.8,
+   "separate": 0.8613228549008018,
+   "common": null,
+   "inner_common": null,
+   "area": 0.8613228549008018,
+   "type": "separate",
+   "error": 1.1669665234137483e-11,
+   "separate_solutions": 1
+  },
+  {
+   "d_over_M": 0.9,
+   "separate": 0.8163549710194744,
+   "common": null,
+   "inner_common": null,
+   "area": 0.8163549710194744,
+   "type": "separate",
+   "error": 1.1255441023649837e-11,
+   "separate_solutions": 1
+  },
+  {
+   "d_over_M": 1,
+   "separate": 0.7812481488642721,
+   "common": null,
+   "inner_common": null,
+   "area": 0.7812481488642721,
+   "type": "separate",
+   "error": 4.160194411184648e-11,
+   "separate_solutions": 1
+  },
+  {
+   "d_over_M": 1.25,
+   "separate": 0.7199993808845839,
+   "common": null,
+   "inner_common": null,
+   "area": 0.7199993808845839,
+   "type": "separate",
+   "error": 5.829114968491922e-11,
+   "separate_solutions": 1
+  },
+  {
+   "d_over_M": 1.5,
+   "separate": 0.6805553104062733,
+   "common": null,
+   "inner_common": null,
+   "area": 0.6805553104062733,
+   "type": "separate",
+   "error": 2.815347954765457e-11,
+   "separate_solutions": 1
+  },
+  {
+   "d_over_M": 2,
+   "separate": 0.6328124458660347,
+   "common": null,
+   "inner_common": null,
+   "area": 0.6328124458660347,
+   "type": "separate",
+   "error": 3.1391778065881226e-11,
+   "separate_solutions": 1
+  },
+  {
+   "d_over_M": 3,
+   "separate": 0.5868055496127029,
+   "common": null,
+   "inner_common": null,
+   "area": 0.5868055496127029,
+   "type": "separate",
+   "error": 5.1099124931397455e-11,
+   "separate_solutions": 1
+  },
+  {
+   "d_over_M": 5,
+   "separate": 0.5512499996662942,
+   "common": null,
+   "inner_common": null,
+   "area": 0.5512499996662942,
+   "type": "separate",
+   "error": 3.1039948389377514e-11,
+   "separate_solutions": 1,
+   "far_field_gap": 3.3370584073821874e-10
+  },
+  {
+   "d_over_M": 10,
+   "separate": 0.5253124999940175,
+   "common": null,
+   "inner_common": null,
+   "area": 0.5253124999940175,
+   "type": "separate",
+   "error": 3.721201125017615e-11,
+   "separate_solutions": 1,
+   "far_field_gap": 5.982436768192656e-12
+  },
+  {
+   "d_over_M": 20,
+   "separate": 0.512578124999947,
+   "common": null,
+   "inner_common": null,
+   "area": 0.512578124999947,
+   "type": "separate",
+   "error": 3.685918237295027e-11,
+   "separate_solutions": 1,
+   "far_field_gap": 5.295763827461997e-14
+  }
+ ],
+ "failures": []
+}

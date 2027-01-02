@@ -21,8 +21,9 @@ hypothesis about an area.
   around each sphere.
 * `capacity_penrose_closer` and `capacity_penrose_any_distance`: both bounds, for the capacity.
 
-On paper only, not in Lean: by the coarea formula, the least area enclosing the punctures is
-at most `enclosingCapacity`. These are special cases of, or weaker than, Bray's theorem.
+By the coarea formula the least area enclosing the punctures is at most `enclosingCapacity`:
+`leastEnclosingArea_le_capacity` in `PenroseInequality.Coarea`.
+These are special cases of, or weaker than, Bray's theorem.
 -/
 
 @[expose] public section

@@ -17,25 +17,29 @@ audited with `#print axioms`.
 | M1 | **Spacetime inequality in spherical symmetry**, with $K \ne 0$, and what equality forces | sharp | dominant energy condition, apparent-horizon boundary, no trapped sphere outside, $K$ decays | [`Spherical`](PenroseInequality/Spherical.lean) `penrose`, `rigidity` |
 | M2 | Schwarzschild attains equality. A flat Schwarzschild slice has $M = 0$ and $A = 16\pi m^2$, so **the decay of $K$ cannot be dropped** | exact | none | [`Schwarzschild`](PenroseInequality/Schwarzschild.lean) |
 | M3 | **Any number of black holes, any positive masses** (Brill–Lindquist data, $K = 0$) | sharp | pairwise coordinate distance at least $M/\sqrt2 \approx 0.71 M$ | [`CloserHoles`](PenroseInequality/CloserHoles.lean) `brillLindquist_penrose_closer` |
-| M3′ | **The same at any distance: no separation condition** | $\sqrt{18/(128 \ln 2 - 75)} < 1.1453$ on $M$, **not sharp** | positive masses only | [`SharperConstant`](PenroseInequality/SharperConstant.lean) `brillLindquist_penrose_any_distance_sharper` |
-| M3″ | M3 and M3′ **with no hypothesis about an area**, when $A$ is defined as the infimum of $\int \psi^4 \lvert\nabla f\rvert$ over test functions $f$ | as in M3, M3′ | as in M3, M3′ | [`Capacity`](PenroseInequality/Capacity.lean) `capacity_penrose_closer`, `capacity_penrose_any_distance` |
-| M3‴ | That $A$ is at least $64\pi\alpha_i^2$ for every hole, so it is positive. For one black hole it is exactly $16\pi M^2$: equality | exact for one hole | positive masses only | [`CapacityLower`](PenroseInequality/CapacityLower.lean) `le_enclosingCapacity`, `enclosingCapacity_one` |
-| M3⁗ | For several holes, $A \ge 64\pi\sum_{i,j} \alpha_i^2\alpha_j/(\alpha_i + \tfrac{27}{16}d_{ij}) \ge 64\pi\sum_i\alpha_i^2$, with $d_{ij}$ the distance between holes | tends to $16\pi M^2$ as the holes merge; not sharp when they are apart | positive masses only | [`CapacityInteraction`](PenroseInequality/CapacityInteraction.lean) `interaction_le_enclosingCapacity` |
-| **Coarea step** | M3 and M3′ for the **least enclosing perimeter** (De Giorgi, metric $\psi^4\delta$, over bounded open sets containing the holes), with no hypothesis about it. The lower bounds hold too; for one black hole it is exactly $16\pi M^2$ | as in M3, M3′ | as in M3, M3′ | [`Perimeter`](PenroseInequality/Perimeter.lean) `perimeter_penrose_closer`, `perimeter_penrose_any_distance`; [`PerimeterLower`](PenroseInequality/PerimeterLower.lean) `enclosingPerimeter_one` |
-| **Two equal holes** | **Two equal black holes at any distance**: the least enclosing perimeter and $A$ of M3″ satisfy the inequality | **sharp** | two holes, equal masses | [`TwoHoles`](PenroseInequality/TwoHoles.lean) `two_holes_perimeter` |
+| M3′ | **The same at any distance: no separation condition** | $\sqrt{27\sqrt7/64} < 1.0566$ on $M$, **not sharp** | positive masses only | [`FluxConstant`](PenroseInequality/FluxConstant.lean), [`Sandwich`](PenroseInequality/Sandwich.lean) `area_penrose_flux` |
+| M3″ | M3 and M3′ **for the least enclosing area itself** (De Giorgi perimeter), coarea step included | as in M3, M3′ | as in M3, M3′ | [`Coarea`](PenroseInequality/Coarea.lean), [`Sandwich`](PenroseInequality/Sandwich.lean) `area_penrose_closer` |
+| M3‴ | **Lower bounds**, at any distance: $A \ge 16\pi\sum m_i^2$, and more when holes are close. For two equal holes $A \ge 16\pi M^2\frac{M+d}{M+2d}$ | exact for one hole, and in the limit of large distances | positive masses only | [`LowerBound`](PenroseInequality/LowerBound.lean), [`Sandwich`](PenroseInequality/Sandwich.lean) `interaction_le_area` |
+| | **A second, independent proof** of the coarea step and of lower bounds, for the least perimeter over *open* sets. The two definitions are compared in [`AreaComparison`](PenroseInequality/AreaComparison.lean) | as in M3, 1.0566 | as in M3, M3′ | [`Perimeter`](PenroseInequality/Perimeter.lean) `perimeter_penrose_closer`, [`PerimeterLower`](PenroseInequality/PerimeterLower.lean) `enclosingPerimeter_one`, [`CapacityInteraction`](PenroseInequality/CapacityInteraction.lean) |
+| **Two equal holes** | **Two equal black holes at any distance**: the least enclosing area satisfies the inequality | **sharp** | two holes, equal masses | [`TwoHoles`](PenroseInequality/TwoHoles.lean) `two_holes_perimeter` |
 | M4 | If each of $n$ horizons satisfies the inequality alone, the total area satisfies it with a factor $1/\sqrt n$; arithmetic alone gives no better | $1/\sqrt n$ | none | [`Basic`](PenroseInequality/Basic.lean) |
 | M5 | A radial Jang graph with finite slope at one sphere never blows up further out, as long as the spheres there are untrapped. Going inwards, nothing is claimed | – | spherical symmetry | [`Jang`](PenroseInequality/Jang.lean) `jang_abs_lt_one` |
-| M6 | Near Schwarzschild, the least area drops by $8\varepsilon^2\frac{(l-1)(l+2)}{l^2+l+1}$ (units $4\pi S^2$) | second order | the quadratic form is derived on paper and checked numerically; only its algebra is in Lean | [`SecondVariation`](PenroseInequality/SecondVariation.lean) |
+| M6 | Near Schwarzschild, moving the throat lowers its area by $8\varepsilon^2\frac{(l-1)(l+2)}{l^2+l+1}$ (units $4\pi S^2$) | second order | the expansion is in Lean, given the integrals of a spherical harmonic; that other surfaces do no better is not proved | [`SecondVariationExpansion`](PenroseInequality/SecondVariationExpansion.lean) |
+| M7 | M1 with **trapped spheres outside**, a **positive mass theorem**, **charge**, a **cosmological constant**, and **every dimension** $n \ge 3$ | sharp | spherical symmetry | [`PositiveMass`](PenroseInequality/PositiveMass.lean), [`Charged`](PenroseInequality/Charged.lean), [`SphericalLambda`](PenroseInequality/SphericalLambda.lean), [`SphericalHigherDim`](PenroseInequality/SphericalHigherDim.lean) |
 
 Start with [`verify/Headline.lean`](verify/Headline.lean), which restates the main theorems with
 every hypothesis visible. [docs/WRITEUP.md](docs/WRITEUP.md) has the proofs in ordinary mathematics.
 
-M3 and M3′ improve two earlier results, which are still in the library with shorter proofs:
+M3 and M3′ improve earlier results, which are still in the library:
 distance at least $\tfrac32 M$ ([`BrillLindquist`](PenroseInequality/BrillLindquist.lean)
-`brillLindquist_penrose`), and the constant $\sqrt{243/128} < 1.378$ at any distance
-([`AnyDistance`](PenroseInequality/AnyDistance.lean) `brillLindquist_penrose_any_distance`).
+`brillLindquist_penrose`), and the constants $1.378$
+([`AnyDistance`](PenroseInequality/AnyDistance.lean)) and $1.1453$
+([`SharperConstant`](PenroseInequality/SharperConstant.lean)) at any distance.
 
-**[docs/RESULTS.md](docs/RESULTS.md)** has the numbers and all figures for these two improvements.
+**[docs/AREA_BOUNDS.md](docs/AREA_BOUNDS.md)** has the latest results in detail, with 14 figures in 8K, and the results that are
+so far on paper only. [docs/RESULTS.md](docs/RESULTS.md) covers M3 and the constant 1.1453.
+
+![Modules and what they prove](docs/figures/proof_map.png)
 
 ![Area of enclosing surfaces against distance](docs/figures/separation_thresholds.png)
 
@@ -49,17 +53,11 @@ Lean theorems, for any number of holes and any positive masses. Curves are numer
 - **The area `A` in M3 and M3′** is the least area of a surface enclosing all the punctures. Holes close
   enough to share a common horizon (two equal holes with $d < 0.766 M$, numerically) can have a horizon
   of larger area than `A`. M3 and M3′ do not bound that area; Bray's theorem does.
-- **M3** bounds every number `A` that is at most the total area of each family of disjoint spheres
-  centred at the punctures. The least enclosing area has this property, but that one-line
-  remark is not formalized.
-- **M3′** uses a different property of the least enclosing area: `A ≤ ∫ ψ⁴ |∇f|` for Lipschitz `f`
-  with compact support that is 1 near the punctures. This follows from the coarea formula, which is
-  not in Mathlib. The next two points replace it.
-- **M3″** proves in Lean that the property used in M3′ implies the one used in M3. So both hold
-  for that infimum.
-- **The coarea step** proves in Lean that the least enclosing perimeter is at most that infimum. On paper
-  only, and standard: for a smooth surface this perimeter is its area (divergence theorem), and allowing
-  only smooth surfaces gives the same infimum (Sard's theorem).
+- **The definition of `A`** is the least De Giorgi perimeter. That it equals the usual surface area for smooth
+  surfaces (divergence theorem), and that smooth surfaces give the same infimum (Sard's theorem), is standard
+  but not formalized here.
+- **M6** assumes the integrals of a spherical harmonic; that such functions exist is not proved in Lean.
+- **M7** concerns symmetric spheres only: "outermost" means outermost among them.
 - **Two equal holes** closer than $M/\sqrt2$: one ellipsoid around both has area below $16\pi M^2$. The proof
   ends in polynomial inequalities, which a checker proved correct in Lean settles inside the kernel.
 - M3 is a special case of Bray's theorem, which is stronger than M3′ as well. Their value here is
@@ -85,7 +83,8 @@ the inequality is false (Ben-Dov 2004).
 
 ## Numerics
 
-Each script takes seconds and fails if its check fails.
+Each script takes from seconds to about two minutes, and fails if its check fails. More are listed in
+[docs/AREA_BOUNDS.md](docs/AREA_BOUNDS.md#numerics).
 
 | Script | Result |
 | :--- | :--- |
@@ -93,9 +92,11 @@ Each script takes seconds and fails if its check fails.
 | [`bowen_york_spin.py`](scripts/bowen_york_spin.py) | One spinning hole, $K \ne 0$, $J/M^2$ up to 0.928: no violation, also with the spin term $4\pi J^2/A$ added |
 | [`spherical_adversary.py`](scripts/spherical_adversary.py) | About 20,000 random data sets: no violation under the energy condition, thousands without it |
 | [`second_variation.py`](scripts/second_variation.py) | The quadratic form of M6 agrees with the exact area |
+| [`two_hole_axisym.py`](scripts/two_hole_axisym.py) | Two equal holes: one common surface has the least area below $d \approx 0.612 M$, and it disappears at $d \approx 0.766 M$ |
+| [`sandwich_check.py`](scripts/sandwich_check.py) | 224 configurations of 2 to 8 holes: consistent with both bounds on $A$ |
 | [`closer_holes.py`](scripts/closer_holes.py) | The spheres of M3 in 3D, 2 to 6 holes at the least allowed distance: area ≤ the proof's bound ≤ $16\pi M^2$ every time. For two equal holes, separate spheres centred at the punctures work down to $d \approx 0.607 M$ |
 | [`two_holes.py`](scripts/two_holes.py) | The ellipsoid around two equal holes has area below $16\pi M^2$ up to $d = M/\sqrt2$. Round spheres and confocal ellipsoids around both holes do not |
-| [`test_function_lp.py`](scripts/test_function_lp.py) | The integral behind M3′ stays below its bound for 54 configurations of 2 to 10 holes. A linear program puts the best constant of this method between 1.138 and 1.139 (an estimate) |
+| [`test_function_lp.py`](scripts/test_function_lp.py) | The integral behind the constant 1.1453 stays below its bound for 54 configurations of 2 to 10 holes. A linear program puts the best constant of this method between 1.138 and 1.139 (an estimate) |
 
 These are checks on finite samples, not proofs. The Bowen–York data have $\mathrm{tr}\, K = 0$, so
 their scalar curvature is $|K|^2 \ge 0$ and the inequality without the spin term already follows from
@@ -119,12 +120,11 @@ by `scripts/verify_and_log.py`. The layout and scripts follow
 
 ## Next steps
 
-1. Close the gap between M3′ (any distance, constant 1.1453) and M3 (sharp, distance at least
-   $M/\sqrt2$). Neither method reaches it: the estimate behind M3 fails below $M/\sqrt2$ for very
-   unequal masses, and the one behind M3′ appears to stop near 1.138. For holes close together,
-   round spheres have too much area (M6 with $\eta = 0$), and so do the level sets of $\psi$
-   (M6 with $\eta = \varepsilon$, $l \ge 3$). For two equal holes the gap is closed, with ellipsoids. Next:
-   two unequal holes, then more than two.
-2. Formalize the expansion behind M6.
+1. Close the gap between M3′ (any distance, constant 1.0566) and M3 (sharp, distance at least
+   $M/\sqrt2$). For two equal holes the sharp bound is in Lean at every distance. On paper it is
+   done for clusters within $0.19 M$. Two unequal holes, and three or more holes, at middle
+   distances are open for these methods.
+2. Put the cluster bound, and the constant $49/48$, into Lean. The last needs the
+   isoperimetric inequality.
 3. State the general conjecture in Lean. This needs scalar curvature, ADM limits and
    enclosing cuts on a manifold.

@@ -29,8 +29,9 @@ The pointwise bound on the conformal factor is replaced by an `L⁴` bound on ea
 
 This is a special case of Bray's theorem on time-symmetric data. It is not the general Penrose
 inequality. Below `√2` the `L⁴` estimate fails for very unequal masses, but the inequality
-itself does not. The area `A` enters through the hypothesis `IsEnclosingAreaFloor`. That the
-least area enclosing the punctures has this property is on paper only, not in Lean.
+itself does not. The area `A` enters through the hypothesis `IsEnclosingAreaFloor`. The least
+area enclosing the punctures has this property: see `area_penrose_closer` in
+`PenroseInequality.Sandwich`.
 -/
 
 @[expose] public section
@@ -523,8 +524,8 @@ theorem sum_conformalSphereArea_closer_le {α : ι → ℝ} {c : ι → E3} (hα
 /-- **Sharp Penrose inequality for closer black holes.** For Brill–Lindquist data whose
 punctures are at mutual distance at least `√2 ∑ α = M / √2`, the least enclosing area `A`
 satisfies `√(A / 16π) ≤ M`. This is a special case of Bray's theorem on time-symmetric data,
-not the general Penrose inequality, and the constant `√2` is not claimed to be optimal. That the
-least enclosing area satisfies `hA` is proved on paper only. -/
+not the general Penrose inequality, and the constant `√2` is not claimed to be optimal. The
+least enclosing area satisfies `hA`: see `area_penrose_closer`. -/
 theorem brillLindquist_penrose_closer {α : ι → ℝ} {c : ι → E3} (hα : ∀ i, 0 < α i)
     (hsep : ∀ i j, i ≠ j → √2 * ∑ k, α k ≤ dist (c i) (c j)) {A M : ℝ}
     (hA : IsEnclosingAreaFloor (brillLindquist α c) c A)

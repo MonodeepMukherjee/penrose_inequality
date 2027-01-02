@@ -17,7 +17,7 @@ does not tend to 0, and the ADM mass of the flat metric is 0.
 ## M3, earlier version: separated black holes
 
 From here on `A` is the least area of a surface enclosing all the punctures. That `A` is at most the
-total area of disjoint spheres around them is used in M3 but not formalized.
+total area of disjoint spheres around them is proved in Lean (see "One area for M3 and M3′").
 
 `ψ = 1 + Σ αᵢ/|x - cᵢ|` and `S = Σ αᵢ`, so `M = 2S`. Suppose all distances are at least `3S`.
 On the sphere `|x - cᵢ| = αᵢ`, the i-th term is 1 and each other distance is at least
@@ -66,7 +66,8 @@ at most `64πS² = 16πM²`. The balls are disjoint, since `rᵢ + rⱼ ≤ S < 
 bound is `1 - 2y + 2y/√(D² - 1) + O(y²)` for distance `DS`, which needs `D ≥ √2`. The spheres themselves
 last longer: for two equal holes the best spheres centred at the punctures work down to about `0.607 M` and the
 best separate surfaces to about `0.604 M` (numerical, `scripts/closer_holes.py`). Any closer, one
-common surface is needed. No proof here gives the sharp constant at any distance below `M/√2`.
+common surface is needed. No Lean proof here gives the sharp constant at any
+distance below `M/√2`; on paper there are two special cases ([AREA_BOUNDS.md](AREA_BOUNDS.md)).
 
 **Common horizons.** Two equal holes closer than about `0.766 M` also have a common horizon around both
 (numerical). At `M/√2` its area is about `0.985 · 16πM²`, more than that of the separate spheres, `0.918`. So `A`
@@ -76,7 +77,7 @@ is then not the area of that horizon. Neither M3 nor M3′ bounds the horizon ar
 
 Let `u = ψ - 1`, `S = Σ αᵢ`, `M = 2S`. For a Lipschitz `f` with compact support and `f = 1` near the
 punctures, almost every level set `f = s`, `0 < s < 1`, encloses them, so the coarea formula gives
-`A ≤ ∫ ψ⁴|∇f|`. This step is not formalized.
+`A ≤ ∫ ψ⁴|∇f|`. This step is in Lean (`leastEnclosingArea_le_capacity`).
 
 **Test function.** Take `f = F(u)` with `F = 0` for `u ≤ 1/2`, `F = 1` for `u ≥ T`, and
 `F'(u) = (3/D)(1 + u)⁻⁴` between, where `D = (3/2)⁻³ - (1 + T)⁻³`. The weight cancels:
@@ -119,7 +120,27 @@ choice of `F` is an equality as `T → ∞`.
 1.1442. Suppose one only uses `f = F(u)`, `u = Σ αᵢ/rᵢ`, and `|∇u| ≤ Σ αᵢ/rᵢ²`, and bounds the
 integrand by a sum of radial kernels. Then the best `F` solves a linear program, and it gives a
 constant between 1.138 and 1.139 (a numerical estimate, `scripts/test_function_lp.py`, not a rigorous
-bound). This suggests that a sharp proof needs another idea.
+bound). The next section avoids the bound on `|∇u|` and does better.
+
+## M3′, current version: constant 1.0566 at any distance
+
+Keep `f = F(u)`, but use the exact flux of `∇u`. For a bounded weight `w` supported in `[a, T]`, `a > 0`,
+
+    ∫ w(u)|∇u|² dx = 4πS ∫ w.
+
+Indeed `W(u) = ∫₀ᵘ w` is Lipschitz with compact support and constant near each puncture, and
+`∫ ∇φ·(x - c)/|x - c|³ dx = -4πφ(c)` for such `φ`. Take `φ = W(u)` and sum with weights `-αᵢ`.
+
+Let `N = ∫ w` and `f = W(u)/N`. By Cauchy–Schwarz,
+
+    C² ≤ N⁻² ∫ w|∇u|² · ∫ ψ⁸ w = (4πS/N) ∫ ψ⁸ w.
+
+Take `w = (u - 1/2)₊ (1 + u)⁻⁸` for `u ≤ T`. By Jensen `(u - 1/2)₊ ≤ Σ (αᵢ/S)(S/rᵢ - 1/2)₊`, so
+`∫ ψ⁸ w ≤ 4πS³ ∫_{1/2}^∞ (t - 1/2) t⁻⁴ dt = (8/3)πS³`. As `T → ∞`, `N → 1/(42 (3/2)⁶)`, and
+
+    C² ≤ (64πS²)² · 5103/4096,    C ≤ (27√7/64) · 16πM².
+
+Lean uses `2ab ≤ a² + b²` under the integral in place of Cauchy–Schwarz (`FluxConstant`).
 
 ## One area for M3 and M3′
 
@@ -180,6 +201,10 @@ best spheres centred at the punctures give the upper bound `0.918·16πM²`.
 `χᵢ` is 0 near `cᵢ`, and is 1 from inside `Ω` until past all of `Ω`. Then `|X| ≤ Σ 16wᵢ/rᵢ² ≤ ψ⁴`, and
 `∫_Ω div X = 64π Σwᵢ`. So `P = C = 16πM²` for one black hole. This is in Lean too.
 
+**A larger interaction term.** Lean also has `C ≥ A ≥ 64π Σᵢ (αᵢ² + Σ_{j≠i} 2αᵢ²αⱼ/(αᵢ + αⱼ + dᵢⱼ))`, where `A` is the least
+perimeter over measurable sets containing a neighbourhood of each puncture, so `A ≤ P` (`AreaComparison`). Two
+equal holes at distance `M/√2` get `0.707·16πM²`. Proof: [notes](notes/lower_bound_with_interaction.md).
+
 ## Two equal holes at every distance
 
 Take masses `αᵢ = S/2`, `M = 2S`, distance `d = 2Sa`, and `s = a²`. For `d ≥ M/√2` use M3. Otherwise `a ≤ 5/7`, and one
@@ -217,7 +242,7 @@ positive answer implies the inequality, and the kernel runs it (about 40 s, no e
 coming from inside, its derivative there is at least 0. So this cannot happen, and likewise for
 `v = -1`. Going inwards the sign is the other way round and blow-up is not excluded.
 
-## M6. Second variation (on paper; the algebra of the result is in Lean)
+## M6. Second variation (in Lean, given the integrals of `Y` and `|∇Y|`)
 
 Take `ψ = 1 + S/r + εY(S/r)^(l+1)` and the surface `r = S e^w`, `w = ηY`, with `Y` of mean square 1.
 The area is `S² ∫ ψ⁴ e^(2w) √(1 + |∇w|²)`. To second order,

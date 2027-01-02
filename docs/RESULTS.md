@@ -20,16 +20,8 @@ $d < 0.766 M$, numerically) can have a horizon of larger area than $A$. At $d = 
 $0.985 \cdot 16\pi M^2$, against $0.918$ for separate spheres. These theorems bound $A$, not that horizon;
 Bray's theorem bounds both.
 
-**What is on paper only.** In the first and the third, $A$ enters through a property of the least enclosing area,
-stated as a hypothesis: for the first, that disjoint spheres around the holes have at least that
-much area; for the second, the coarea formula. Lean proves that the second property implies the
-first ([`Capacity`](../PenroseInequality/Capacity.lean)), so both hold for the infimum of $\int\psi^4\lvert\nabla f\rvert$. That infimum is exactly $16\pi M^2$ for one black hole
-([`CapacityLower`](../PenroseInequality/CapacityLower.lean)), and at least the sum of the separate horizon areas for
-several ([`CapacityInteraction`](../PenroseInequality/CapacityInteraction.lean)). Lean also proves the coarea step
-([`Perimeter`](../PenroseInequality/Perimeter.lean)): the least enclosing perimeter, in De Giorgi's sense, is at
-most that infimum. So both theorems hold for it with no hypothesis about an area. What is left on paper
-is standard: that this perimeter is the area for smooth surfaces, and that smooth surfaces give the
-same infimum. Proofs: [WRITEUP.md](WRITEUP.md).
+**Update, 2 January 2027.** The constant is now 1.0566, and the coarea step, which was on paper, is now in Lean, so
+all three theorems hold for the least enclosing area itself. See [AREA_BOUNDS.md](AREA_BOUNDS.md). Proofs: [WRITEUP.md](WRITEUP.md).
 
 ## Two equal holes at every distance
 
@@ -119,7 +111,7 @@ then a sum of radial kernels. A linear program finds the best function of $\psi$
 | 160 × 320 | 1.1383 | 1.1387 |
 
 So the best constant of this method is about 1.138 to 1.139. This is a numerical estimate, not a
-rigorous bound. Better estimates might go lower.
+rigorous bound. Other estimates do go lower: the exact flux of $\nabla\psi$ gives 1.0566 ([AREA_BOUNDS.md](AREA_BOUNDS.md)).
 
 **Attempts to break it.** The integral was computed for 30 pairs of holes and 24 groups of 3 to 10.
 It came within 0.02% of the bound for nearly merged holes, and never exceeded it.
@@ -160,5 +152,5 @@ lake exe cache get && lake build && bash scripts/verify_headline.sh
 python3 scripts/closer_holes.py && python3 scripts/test_function_lp.py && python3 scripts/two_holes.py
 ```
 
-The first must end with `[PASS] 35 headline theorems`. It fails if any of them depends on anything
+The first must end with `[PASS]`. It fails if any of them depends on anything
 beyond Lean's three standard axioms.
