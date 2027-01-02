@@ -286,6 +286,23 @@ example (α : ℝ) (hα : 0 < α) (c : Fin 2 → E3) :
 #print axioms two_holes_perimeter
 #print axioms two_holes_capacity
 
+/-! ### Two black holes, each with at least 30% of the mass: sharp at every distance -/
+
+example (α : Fin 2 → ℝ) (hα : ∀ i, 0 < α i) (share : ∀ i, 3 / 10 * ∑ k, α k ≤ α i)
+    (c : Fin 2 → E3) :
+    √((Area.leastEnclosingArea (fun x => 1 + ∑ i, α i / ‖x - c i‖) c).toReal / (16 * π))
+      ≤ 2 * ∑ i, α i :=
+  Area.unequal_holes_area hα share c
+
+example (α : Fin 2 → ℝ) (hα : ∀ i, 0 < α i) (share : ∀ i, 3 / 10 * ∑ k, α k ≤ α i)
+    (c : Fin 2 → E3) :
+    √((enclosingPerimeter (fun x => 1 + ∑ i, α i / ‖x - c i‖) c).toReal / (16 * π))
+      ≤ 2 * ∑ i, α i :=
+  unequal_holes_perimeter hα share c
+#print axioms Area.unequal_holes_area
+#print axioms unequal_holes_perimeter
+#print axioms unequal_holes_capacity
+
 /-! ### M4. From one component to `n`: the constant `1 / √n` -/
 
 #print axioms penroseMass_sum_le_sqrt_card

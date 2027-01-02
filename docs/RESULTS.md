@@ -14,6 +14,7 @@ smallest coordinate distance between two of them.
 | The same within $\eta M/2$ of the centre of mass (M8″) | $c = 1.0566$ | $c = 1 + O(\eta^4)$, smaller than M11 for $\eta \le 0.53$; $1.0147$ at $\eta = \tfrac12$ | [`brillLindquist_penrose_centred`](../PenroseInequality/CentredSphere.lean) |
 | $\sqrt{A/16\pi} \le c\,M$ at every distance (M11) | $c = 1.0566$ | $c = 49/48 < 1.0209$ | [`area_penrose_near_sharp`](../PenroseInequality/AreaNearSharp.lean) |
 | Sharp inequality for two equal holes | $d \ge M/\sqrt2$ | every $d$ | [`two_holes_perimeter`](../PenroseInequality/TwoHoles.lean) |
+| Sharp inequality for two holes, each with at least 30% of the mass | $d \ge 0.61 M$ | every $d$ | [`unequal_holes_area`](../PenroseInequality/UnequalHoles.lean) |
 
 Sections 1 and 2 are about the first two, section 3 about M8, M8′ and M8″. The constant 1.1453 has since been
 improved to 1.0566 and then to $49/48$ by other arguments: see below.
@@ -92,6 +93,32 @@ $\tfrac M2(1 - \tfrac25 s)$ across it, where $s = (d/M)^2$. Areas are divided by
 The margin is only about $0.045\,(d/M)^4$, so the proof needs precise bounds: see
 [WRITEUP.md](WRITEUP.md). Close holes have a common horizon, which can be larger than the least enclosing area
 and is not bounded here.
+
+## Two unequal holes
+
+**Proved in Lean.** If each of two holes has at least 30% of the mass, then $\sqrt{A/16\pi} \le M$ at every distance
+([`UnequalHoles`](../PenroseInequality/UnequalHoles.lean), proof in the [write-up](WRITEUP.md#two-holes-of-comparable-mass-at-every-distance)).
+M10 ([`TwoUnequal`](../PenroseInequality/TwoUnequal.lean)) proves the same for mass ratios up to 2, that is, a lighter share of at least
+one third, with a different ellipsoid and checker. This is a special case of Bray's theorem, with a short elementary proof.
+
+**The rest of this section is numerical**, and is why the proof stops at 30%. Let $q \le \tfrac12$ be the lighter hole's share of the mass. From $d = 0.61 M$
+the sharp bound is a theorem (M8). Closer than that, [`unequal_hole_surfaces.py`](../scripts/unequal_hole_surfaces.py) asks
+which surfaces have area below $16\pi M^2$.
+
+| $q$ | the best ellipsoid works up to $d/M$ |
+| :-: | :-: |
+| 0.01 | 0.23 |
+| 0.05 | 0.26 |
+| 0.1 | 0.30 |
+| 0.2 | 0.42 |
+| 0.25 | 0.57 |
+| 0.3 to 0.5 | 0.61 (the whole range) |
+
+- **Comparable masses.** One ellipsoid is enough at every distance from $q \approx 0.257$. From $q \approx 0.276$ an explicit one
+  is: centred at the centre of mass, with half-axes $\tfrac M2(1 + 2.6\,q(1-q)s)$ and $\tfrac M2(1 - 1.5\,q(1-q)s)$, $s = (d/M)^2$.
+- **Very unequal masses.** Every ellipsoid is too large at middle distances, by up to about 0.1% at $d = M/2$ and $q = 0.1$.
+  An egg-shaped surface (14 Legendre modes) or two separate spheres worked in all 121 cases tried. The hardest have the
+  light hole near the heavy one's horizon, $d \approx M/2$: for $q = 0.005$ the margin there is about $10^{-5}$.
 
 ## 1. The sharp inequality at distance $M/\sqrt2$
 

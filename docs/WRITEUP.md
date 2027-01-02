@@ -306,6 +306,32 @@ variable is divided out first.
 square by taking each tail at its worst, and halves the square where that is not enough. Lean proves that a
 positive answer implies the inequality, and the kernel runs it (about 40 s, no extra axioms).
 
+## Two holes of comparable mass at every distance
+
+Let the lighter hole have a share `q` of the mass, `3/10 ≤ q ≤ 1/2`, and let `S = M/2`, `d = 2Sa`. For `d ≥ 0.61 M` use
+M8. Otherwise `a ≤ 61/100`, and one ellipsoid has area at most `16πM² = 64πS²`. Its centre is the centre of mass, so the holes
+lie at `Sb` and `-Sb'` on the axis, `b = 2a(1-q)`, `b' = 2aq`. With `e = bb'` its half-axes are `SP` along the axis
+and `SB` across it, `P = 1 + 18e/25`, `B = 1 - 9e/25`. All of this is in Lean.
+
+As for equal holes, the area is the integral over the unit sphere of `S²G(t)ψ⁴`, where `t = ω·e` and
+
+    G = B√(P²(1-t²) + B²t²),     r_β² = B²(1-t²) + (Pt-β)²,     ψ = 1 + q/r_b + (1-q)/r_{-b'}.
+
+Put `a = 61u/100`, `1 - 2q = 2v/5`, with `u, v ∈ [0, 1]`. Lean proves, for all such `u, v` and `|t| ≤ 1`:
+
+1. `1/r_b` and `1/r_{-b'}` are at most explicit polynomials in `(ut, u², v)`, and `G` is at most a polynomial;
+2. the mean over the sphere of the resulting bound for `Gψ⁴` is at most 16. This mean is a polynomial in `u, v`.
+
+**The checker.** These are three-variable polynomials of degree up to 52, with too many coefficients to expand
+one by one. `PolyCheck3.lean` maps the box to the positive octant by `x = X/(1+X)`, and evaluates the cleared
+numerator once at three large powers of two. If the coefficients are known to be small enough, they are
+the digits of that one integer, and a single bitwise "and" shows that none is negative. Where that fails, the
+box is halved. The sphere mean is read off from the digits in the same way. Lean proves that a positive
+answer implies the inequality, and the kernel runs all 11 checks in about 20 s, with no extra axioms.
+
+The polynomials come from a linear program; the proof only uses the inequalities. The share 30% is where this was
+done. Below about 26% no ellipsoid works at all distances (numerically).
+
 ## M8. Distance 0.61 M is enough
 
 Same notation, all distances at least `D S` with `D = 1.22`, so `0.61 M`. All of this section is in Lean.
