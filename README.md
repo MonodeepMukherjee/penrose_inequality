@@ -117,6 +117,7 @@ Each script takes from seconds to about two minutes, and fails if its check fail
 | [`two_holes.py`](scripts/two_holes.py) | The ellipsoid around two equal holes has area below $16\pi M^2$ up to $d = M/\sqrt2$. Round spheres and confocal ellipsoids around both holes do not |
 | [`two_unequal_holes.py`](scripts/two_unequal_holes.py) | The ellipsoid of M10, recomputed from the surface for 400 pairs: area below $16\pi M^2$ every time. For mass ratios above about 7:3 the best ellipsoid fails at middle distances |
 | [`unequal_hole_surfaces.py`](scripts/unequal_hole_surfaces.py) | Two unequal holes closer than $0.61 M$: one ellipsoid is enough at every distance if the lighter hole has at least about 26% of the mass, and fails below that. An egg-shaped surface or two spheres worked in all 121 cases |
+| [`egg_surface.py`](scripts/egg_surface.py) | An explicit egg around two holes, $r = 1/p(\cos\theta)$ with $p$ a cubic: area below $16\pi M^2$ in all 9,801 cases with the lighter hole at 10% to 50% of the mass and $d \le 0.61 M$. Not proved |
 | [`unequal_holes_certificate.py`](scripts/unequal_holes_certificate.py) | The surface and polynomial tables used in Lean for two holes of comparable mass, recomputed on a grid: every bound holds |
 | [`centred_sphere.py`](scripts/centred_sphere.py) | The sphere of M8″ around 4,000 random clusters of 2 to 6 holes: area within the bound proved in Lean |
 | [`test_function_lp.py`](scripts/test_function_lp.py) | The integral behind the constant 1.1453 stays below its bound for 54 configurations of 2 to 10 holes. A linear program puts the best constant of this method between 1.138 and 1.139 (an estimate) |
@@ -149,7 +150,10 @@ by `scripts/verify_and_log.py`. The layout and scripts follow
    limit of that method. For two equal holes the sharp bound is in Lean at every distance. On paper it is
    done for clusters within $0.19 M$. M9 goes further for equal masses, and M10′ settles two holes with at least
    30% of the mass each. More unequal pairs, and three or more holes, at the remaining middle distances are open for
-   these methods. Numerically, very unequal pairs need an egg-shaped surface, and at some distances two spheres.
+   these methods. For a lighter hole with 10% to 30% of the mass an explicit
+   egg works numerically; that its area is the right quantity is in Lean
+   ([`StarSurface`](PenroseInequality/StarSurface.lean)), that it is below $16\pi M^2$ is not. Lighter holes than that
+   need at some distances two spheres.
 2. Put the cluster bound into Lean (M8″ comes within $O(\eta^4)$ of it; the rest needs a
    deformed sphere).
 3. State the general conjecture in Lean. This needs scalar curvature, ADM limits and

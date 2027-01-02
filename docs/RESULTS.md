@@ -120,6 +120,20 @@ which surfaces have area below $16\pi M^2$.
   An egg-shaped surface (14 Legendre modes) or two separate spheres worked in all 121 cases tried. The hardest have the
   light hole near the heavy one's horizon, $d \approx M/2$: for $q = 0.005$ the margin there is about $10^{-5}$.
 
+### An explicit egg, for a lighter share from 10%
+
+With the origin on the axis, $\tfrac35 d$ from the heavier hole, take the surface $r = 1/p(\cos\theta)$. Here $p$ is a cubic
+whose coefficients are polynomials in $d$ and $q$, written out in [`egg_surface.py`](../scripts/egg_surface.py).
+
+- **In Lean:** the least enclosing area is at most the area of such a surface, if the holes are inside. The area is
+  the integral over the unit sphere, $t = \cos\theta$, of $\sqrt{p^2 + (1-t^2)p'^2}\;p^{-3}\,\psi^4$. This is
+  `IsCoareaFloor.le_axial_star` in [`StarSurface`](../PenroseInequality/StarSurface.lean). `le_star` there covers every surface
+  $r = 1/F(\omega)$ for which the homogeneous extension of $F$ is Lipschitz.
+- **Numerical only:** for $0.1 \le q \le 0.5$ and $d \le 0.61 M$ that area is below $16\pi M^2$, by a fraction of at least $0.030\,v^2$ with
+  $v = 4q(1-q)(d/M)^2$, on a grid of 9,801 cases. So the sharp bound for $q < 0.3$ is **not proved here** yet.
+- **What a proof needs.** As for $q \ge 0.3$, polynomial bounds for the two distances and the area factor. By a linear
+  program at single configurations, degree 9 in $t$ is enough for $q = 0.2$; for $q = 0.1$ and $d = 0.61 M$ it is 17.
+
 ## 1. The sharp inequality at distance $M/\sqrt2$
 
 Put one sphere around each hole. If their total area is at most $16\pi M^2$, so is $A$. The earlier
