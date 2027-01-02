@@ -82,7 +82,8 @@ CLOSER = ("EqualHoles", "SphericalMean", "CloserStill", "EnclosingSphere", "Cent
           "TwoUnequalCertificate")
 # the constant 49/48, drawn as one card without arrows
 NEAR = ("BrunnMinkowski.Plane", "BrunnMinkowski.Space", "Isoperimetric", "Flux", "Layer",
-        "VolumeBound", "NearSharp", "Punctures", "AreaNearSharp")
+        "VolumeBound", "NearSharp", "Punctures", "AreaNearSharp", "Smear",
+        "MomentumScalar", "Momentum", "MomentumArea", "AreaMomentum")
 W, H = 2.24, .87
 X0, DX = .30, 2.58
 YC = [6.98, 5.72, 4.40, 3.25, 2.10, .95]       # centres of the rows
@@ -263,7 +264,7 @@ def draw(path, dpi):
         ax.text(X0 + .34, y, s, size=12.5, va="center")
         y -= .3
     ax.text(X0, y + .02, "$M$ ADM mass, $m_i$ hole masses,\n$d$ least coordinate distance\n"
-            "of two holes; M1 to M11 as in\nthe README", size=11.5, color=INK2, va="top",
+            "of two holes; M1 to M12 as in\nthe README", size=11.5, color=INK2, va="top",
             linespacing=1.25)
 
     # not formalized
@@ -302,9 +303,9 @@ def draw(path, dpi):
     box(ax, x, y, W, 1.06, mix(TOPIC["area"], .27), TOPIC["area"], 2.2, 3,
         ls="-" if ok else (0, (4, 2.5)))
     mark(ax, x + .2, y + .88, "pass" if ok else "open", TOPIC["area"])
-    ax.text(x + .38, y + .88, "M11: factor 49/48", size=13, weight="bold", va="center", zorder=6)
-    ax.text(x + .12, y + .72, "On $M$, any distance, source allowed.\nBrunnMinkowski, Isoperimetric, Flux,\n"
-            "Layer, VolumeBound, NearSharp,\nPunctures, AreaNearSharp",
+    ax.text(x + .38, y + .88, "M11, M12: 49/48", size=13, weight="bold", va="center", zorder=6)
+    ax.text(x + .12, y + .72, "Factor on $M$, any distance; $K \\neq 0$ with\na source and momentum allowed.\n"
+            "9 files to AreaNearSharp (M11),\n5 to AreaMomentum (M12)",
             size=8.6, va="top", linespacing=1.2, zorder=6)
     x, y = X0 + 2 * DX, YC[5] - H / 2
     ok = all(status[m] == "pass" for m in CLOSER)

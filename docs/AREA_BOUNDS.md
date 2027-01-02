@@ -28,6 +28,7 @@ hold for both definitions ([`AreaComparison`](../PenroseInequality/AreaCompariso
 | $\sqrt{A/16\pi} \le \sqrt{1 + (2\delta/M)^2}\,M$ | all holes within $\delta$ of a point | [`area_penrose_enclosed`](../PenroseInequality/EnclosingSphere.lean) |
 | $\sqrt{A/16\pi} \le 1.0147\,M$ | all mutual distances at most $M/4$ | [`area_penrose_diameter`](../PenroseInequality/CentredSphere.lean) |
 | $\sqrt{A/16\pi} \le \tfrac{49}{48}\,M$ | none | [`area_penrose_near_sharp`](../PenroseInequality/AreaNearSharp.lean) |
+| $(A/16\pi)^4 \le (\tfrac{49}{48})^8 M^6 (M^2 - \theta\lvert P\rvert^2)$, $\theta = 1 - (4/7)^6$ | momentum $P$, $K \ne 0$, two constraint hypotheses: [RESULTS.md](RESULTS.md#data-with-momentum) | [`puncture_area_penrose_momentum`](../PenroseInequality/AreaMomentum.lean) |
 | $\sqrt{A/16\pi} \le 1.0566\,M$ (before: 1.1453), by a shorter proof | none | [`area_penrose_flux`](../PenroseInequality/Sandwich.lean) |
 | $A \le (1 + \tfrac{11}{40}(2 - D^2))\,16\pi M^2$ | distances at least $DM/2$, $1 \le D \le \sqrt2$ | [`area_le_nearConstant`](../PenroseInequality/Sandwich.lean) |
 | $A \ge 16\pi \sum m_i^2$ | none | [`sum_sq_le_leastEnclosingArea`](../PenroseInequality/LowerBound.lean) |

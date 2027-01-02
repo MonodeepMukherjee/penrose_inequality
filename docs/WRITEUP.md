@@ -180,6 +180,39 @@ least enclosing area is at most `C`. Lean: `NearSharp`, `Punctures`, `AreaNearSh
 **Why it is not sharp.** For one hole the same `f` gives `1.0370 · 64πS²` numerically, so most of the loss
 is in the choice of `f`, which is a function of `ψ`.
 
+## M12. Energy, momentum and area
+
+Maximal data `(ψ⁴δ, ψ⁻²Ā)` with `ψ = 1 + u` as in M11. The Hamiltonian constraint with energy density `≥ 0` gives
+`|Ā|² ≤ 8ρψ⁷`. Without matter current `div Ā = 0` off the punctures, so for `f` with compact support and
+`f = 1` near them, `∫ Ā(∇f, e) = -8π⟨P, e⟩`. Lean takes both as hypotheses.
+
+Let `N(t) = Σαᵢ + (1/4π)∫_{u > t} ρ`. It decreases from at most `S` to `Σαᵢ`. Fix `0 < a < b` and take
+`f = ∫ₐᵘ g` with `g ≥ 0` supported in `[a, b]`, `∫g = 1`.
+
+1. A trace-free symmetric 3×3 matrix satisfies `|Ān|² ≤ (2/3)|Ā|²`. By Cauchy–Schwarz,
+   `64π²|P|² ≤ (2/3) · ∫_{a<u<b}|Ā|²ψ⁻⁷ · ∫ g(u)²ψ⁷|∇u|²`.
+2. The first integral is at most `32π(N(a) - N(b))`.
+3. The flux of `∇u` counts only the mass above level `a`, so the second is at most `4πN(a) · max g(1+z)⁷`.
+4. With `g` close to a multiple of `(1+z)⁻⁷`,
+
+       |P|² ((1+a)⁻⁶ - (1+b)⁻⁶) ≤ 8 N(a)(N(a) - N(b)).
+
+5. Cut `[0, t]` into thin bands. Each lowers `N²` by at least `(|P|²/4)·Δ(-(1+z)⁻⁶)` up to a second-order error, so
+
+       4N(t)² + |P|²(1 - (1+t)⁻⁶) ≤ 4S² ≤ M².
+
+As `t → ∞`, `(2Σαᵢ)² + |P|² ≤ M²`. In particular `M > |P|`.
+
+**Area.** In step 5 of M11, bound the flux by `4πN(3/4)` instead of `4πS`. Then
+`C² ≤ (49/48)⁴(64π)² S³ N(3/4)`. Since `4N(3/4)² ≤ M² - θ|P|²` with `θ = 1 - (4/7)⁶`,
+
+    (A/16π)⁴ ≤ (C/16π)⁴ ≤ (49/48)⁸ M⁶ (M² - θ|P|²).
+
+For `|P| ≥ 0.4 M` the right side is at most `M⁸`, because `(49/48)⁸(1 - 0.16θ) < 1`.
+
+In Lean, `u` is replaced by the smoothed potential of M11. Step 3 then needs that smoothing changes `ρ` little in `L¹`
+(`Smear`). Lean: `Momentum`, `MomentumArea`, `AreaMomentum`.
+
 ## One area for M3 and M3′
 
 Let `C` be the infimum of `∫ ψ⁴|∇f|` over Lipschitz `f` with compact support and `f = 1` near the punctures. In
