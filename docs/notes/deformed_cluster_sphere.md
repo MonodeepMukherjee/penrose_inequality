@@ -464,3 +464,27 @@ ratio of error to bound is `2.4e−4`.
 **Remaining slack.** The `∫v` remainder still uses the sup bound `M_k(F₀)` on `Δ_k`, and the `∫fv`, `∫v²`
 pieces use the sup bound `ρ` on `r`. These are now the dominant terms. Replacing them would need
 `L²` bounds on `Δ_k` and `r`, which is the next tightening if it is needed.
+
+## 19. Final L² bounds for the `∫v`, `∫fv` and `∫v²` remainders
+
+* `∫v` remainder. `∫v = −∑(l+1)∫f w_l + ∑_l ∫Δ_{l+1} w_l` exactly. Using the second-order
+  Taylor bound `|Δ_k| ≤ (k(k+1)/2) (1 − F₀)^{−(k+2)} f²` and `‖f²‖₂ ≤ F₀ ‖f‖₂`,
+  `|∫Δ_{l+1} w_l| ≤ (l+1)(l+2)/2 · (1−F₀)^{−(l+3)} F₀ ‖f‖₂ · ‖w_l‖₂`.
+* `∫fv` remainder. `∫fv − ∫fw = ∫f r` with `r = v − w`, and `|∫f r| ≤ ‖f‖₂ ‖r‖₂`, where
+  `‖r‖₂ ≤ ∑_{l≥2} (l+1) F₀ (1−F₀)^{−(l+2)} ‖w_l‖₂`.
+* `∫v²` remainder. `∫v² − ∫w² = 2∫wr + ∫r²`, so `|·| ≤ 2‖w‖₂‖r‖₂ + ‖r‖₂²`.
+
+Here `‖w_l‖₂ ≤ √(4π/(2l+1)) η^l` and `‖f‖₂ ≤ (∑ t_l² (4π/(2l+1)) η^{2l})^{1/2}`. The cubic terms are
+as in §18, with `‖v‖₂ ≤ ‖w‖₂ + ‖r‖₂`. The final bound is
+
+  `(1/64π)[32 E_v + 16 ‖f‖₂‖r‖₂ + 24(2‖w‖₂‖r‖₂ + ‖r‖₂²)] + (1/8π)·[cubic L² terms]`.
+
+**Result.** For `t = (5/7, 7/13)` and the 60 random clusters at `η = 0.1`: the bound is about **8.7 η⁶**
+(from 20.1 in §18, and 70 in §16). The actual error is at most `0.0047 η⁶`, so the largest
+error-to-bound ratio is `5.5e−4`. The bound was also evaluated at `η = 0.05` (7.7 η⁶) and
+`η = 0.15` (10.4 η⁶).
+
+**What is left.** About a 2000-fold gap between the bound and the actual error. The remaining loss
+is in the pointwise `V` bound for `|v|`, which the cubic term `∫v³` still uses, and in the crude
+`(1−F₀)` factors. Those are the next candidates, but each is a smaller gain than the last, so this
+is where the tightening stops.
