@@ -79,7 +79,9 @@ SECOND = ("CapacityLower", "CapacityInteraction", "Perimeter", "PerimeterLower",
 # spheres below M/sqrt(2), drawn as one card without arrows
 CLOSER = ("EqualHoles", "SphericalMean", "CloserStill", "EnclosingSphere", "CentredSphere",
           "TwoHoles", "TwoHolesCertificate", "PolyCheck", "PolyPack", "TwoUnequal",
-          "TwoUnequalCertificate", "PolyCheck3", "UnequalHoles", "UnequalHolesCertificate",
+          "TwoUnequalCertificate", "RadialSurface", "PolyMean", "SurfaceCell",
+          "SurfaceCellBound", "CellQuarterThird", "CellNineFortieths", "CellFifth",
+          "TwoUnequalFour", "PolyCheck3", "UnequalHolesCertificate", "UnequalHoles",
           "RevolutionSurface", "TightEstimates", "TightIntegrand", "TightCluster", "AreaCollinear")
 # the constant 49/48, drawn as one card without arrows
 NEAR = ("BrunnMinkowski.Plane", "BrunnMinkowski.Space", "Isoperimetric", "Flux", "Layer",
@@ -317,7 +319,7 @@ def draw(path, dpi):
             va="center", zorder=6)
     ax.text(x + .12, y + .62, "Many holes: CloserStill, EqualHoles,\n"
             "EnclosingSphere, CentredSphere.\nOn a line: AreaCollinear (M13).\n"
-            "Two: TwoHoles, UnequalHoles", size=8.6, va="top",
+            "Two: TwoHoles, TwoUnequalFour", size=8.6, va="top",
             linespacing=1.12, zorder=6)
     ax.text(X0, .19, "Status: last entry of benchmarks/results.jsonl. Arrows: Lean imports, "
             "without those implied by others. Cards are summaries. ADDED: a new file here, not a "
