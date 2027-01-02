@@ -16,12 +16,14 @@ public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 For Brill–Lindquist data with any number of punctures, any masses and **no condition on the
 distances**, we prove `√(A / 16π) ≤ √(243 / 128) M`, where `√(243 / 128) < 1.378`.
-The constant is not sharp. The sharp constant `1` is `brillLindquist_penrose`, which needs
-separated punctures; at all distances it is a case of Bray's theorem, not proved here.
+The constant is not sharp; `PenroseInequality.SharperConstant` improves it to `1.1453`. The sharp
+constant `1` is in `brillLindquist_penrose_closer`, which needs separated punctures; at all
+distances it is a case of Bray's theorem, not proved here.
 
 The area `A` enters through test functions. If `f` is Lipschitz with compact support and
 `f = 1` near every puncture, each level set `{f = s}`, `0 < s < 1`, encloses the punctures, so
-the coarea formula gives `A ≤ ∫ ψ⁴ |∇f|` for the least enclosing area `A`.
+the coarea formula gives `A ≤ ∫ ψ⁴ |∇f|` for the least enclosing area `A`. That step is on paper
+only; in Lean it is the hypothesis `IsCoareaFloor`.
 We take `f = F (ψ - 1)`, constant where `ψ ≤ 3 / 2`.
 -/
 
@@ -34,7 +36,8 @@ open Real MeasureTheory Set Finset Filter Topology Metric
 variable {ι : Type*} [Fintype ι]
 
 /-- `A ≤ ∫ ψ⁴ |∇f|` for every Lipschitz `f` with compact support that is `1` near every
-puncture. By the coarea formula the least area enclosing the punctures has this property. -/
+puncture. By the coarea formula the least area enclosing the punctures has this property; that
+step is on paper only, not in Lean. -/
 def IsCoareaFloor (ψ : E3 → ℝ) (c : ι → E3) (A : ℝ) : Prop :=
   ∀ f : E3 → ℝ, (∃ K, LipschitzWith K f) → HasCompactSupport f →
     (∀ i, ∀ᶠ x in 𝓝 (c i), f x = 1) →
@@ -425,7 +428,8 @@ theorem area_le_of_isCoareaFloor [Nonempty ι] {α : ι → ℝ} {c : ι → E3}
 
 /-- **Penrose inequality with a non-sharp constant for any number of black holes at any
 distance.** For Brill–Lindquist data with arbitrary punctures and arbitrary positive masses,
-`√(A / 16π) ≤ √(243 / 128) M`. -/
+`√(A / 16π) ≤ √(243 / 128) M`. That the least enclosing area satisfies `hA` is proved on paper
+only. -/
 theorem brillLindquist_penrose_any_distance [Nonempty ι] {α : ι → ℝ} {c : ι → E3}
     (hα : ∀ i, 0 < α i) {A M : ℝ} (hA : IsCoareaFloor (brillLindquist α c) c A)
     (hM : HasConformalMass (brillLindquist α c) M) :

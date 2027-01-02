@@ -14,7 +14,10 @@ At the horizon `h² = p²`, so `m = ρ/2 = √(A/16π)`. At infinity `m → M` b
 The decay matters. On the flat slice of Schwarzschild, `h = 1` and `p² = 2m/r`. Then `ρ p² = 2m`
 does not tend to 0, and the ADM mass of the flat metric is 0.
 
-## M3. Separated black holes
+## M3, earlier version: separated black holes
+
+From here on `A` is the least area of a surface enclosing all the punctures. That `A` is at most the
+total area of disjoint spheres around them is used in M3 but not formalized.
 
 `ψ = 1 + Σ αᵢ/|x - cᵢ|` and `S = Σ αᵢ`, so `M = 2S`. Suppose all distances are at least `3S`.
 On the sphere `|x - cᵢ| = αᵢ`, the i-th term is 1 and each other distance is at least
@@ -28,12 +31,52 @@ factor is at most 1. Summing over `i` gives `64π S² = 16π M²`. The spheres a
 enclose every puncture, so the least enclosing area is no larger.
 
 In this argument the constant 3 is optimal: a distance `κS` replaces 1/4 by `c = 1/(2(κ-1))`,
-and the derivative at `x = 1` requires `c ≤ 1/4`. The theorem itself should hold at any distance.
+and the derivative at `x = 1` requires `c ≤ 1/4`. The next section does better. By
+Bray's theorem the inequality itself holds at any distance.
 
-## M3′. Any distance
+## M3. Distance M/√2 is enough
+
+Same notation, but all distances are only assumed to be at least `√2 S = M/√2`. The bound
+on the largest value of `ψ` is replaced by a bound on its fourth-power mean.
+
+**Spherical mean.** Let `0 ≤ r < d = |c - c'|`. Over the sphere of radius `r` about `c`,
+
+    mean of |x - c'|⁻⁴ = (d² - r²)⁻².
+
+With `t` the cosine of the angle, this is `½∫₋₁¹ (d² + r² - 2drt)⁻² dt`. In Lean it is a power
+series in `st`, where `s = 2dr/(d² + r²)`. The moments `mean(t²ᵏ) = 1/(2k+1)` come from computing
+`∫⟨u,x⟩ⁿ e^(-|x|²) dx` in Cartesian and in polar coordinates, and then
+`mean (1 - st)⁻² = Σ (2k+1) s²ᵏ/(2k+1) = 1/(1 - s²)`.
+
+**One sphere.** By Jensen's inequality for `t⁴`, with no assumption except `r < dᵢⱼ`,
+
+    area ≤ 4πr² (1 + αᵢ/r + Σ_{j≠i} αⱼ/√(dᵢⱼ² - r²))⁴.
+
+**Radii.** Let `hᵢ = (S - αᵢ)/√(2S² - αᵢ²)` and `rᵢ = αᵢ/(1 + hᵢ) ≤ αᵢ`. As `dᵢⱼ² - rᵢ² ≥ 2S² - αᵢ²`,
+the bracket is at most `2(1 + hᵢ)`, so the area is at most `64π αᵢ²(1 + hᵢ)²`.
+
+**Sum.** Put `x = αᵢ/S` and `e = √(2 - x²)`. On `[0, 1]` we have `2/e + (1 - x)/e² ≤ 2`, so
+
+    x²(1 + (1 - x)/e)² = x² + x²(1 - x)(2/e + (1 - x)/e²) ≤ 3x² - 2x³.
+
+For `xᵢ ≥ 0` with sum 1, `1 - Σ(3xᵢ² - 2xᵢ³) = Σ_{i≠j} xᵢxⱼ(1 - xᵢ - xⱼ) ≥ 0`. So the total area is
+at most `64πS² = 16πM²`. The balls are disjoint, since `rᵢ + rⱼ ≤ S < √2 S`.
+
+**What limits it.** For this `L⁴` estimate `√2` is optimal. If one mass is `(1 - y)S` with `y` small, the
+bound is `1 - 2y + 2y/√(D² - 1) + O(y²)` for distance `DS`, which needs `D ≥ √2`. The spheres themselves
+last longer: for two equal holes the best spheres centred at the punctures work down to about `0.607 M` and the
+best separate surfaces to about `0.604 M` (numerical, `scripts/closer_holes.py`). Any closer, one
+common surface is needed. No proof here gives the sharp constant at any distance below `M/√2`.
+
+**Common horizons.** Two equal holes closer than about `0.766 M` also have a common horizon around both
+(numerical). At `M/√2` its area is about `0.985 · 16πM²`, more than that of the separate spheres, `0.918`. So `A`
+is then not the area of that horizon. Neither M3 nor M3′ bounds the horizon area; Bray's theorem does.
+
+## M3′, earlier version: any distance
 
 Let `u = ψ - 1`, `S = Σ αᵢ`, `M = 2S`. For a Lipschitz `f` with compact support and `f = 1` near the
-punctures, almost every level set encloses them, so the coarea formula gives `A ≤ ∫ ψ⁴|∇f|`.
+punctures, almost every level set `f = s`, `0 < s < 1`, encloses them, so the coarea formula gives
+`A ≤ ∫ ψ⁴|∇f|`. This step is not formalized.
 
 **Test function.** Take `f = F(u)` with `F = 0` for `u ≤ 1/2`, `F = 1` for `u ≥ T`, and
 `F'(u) = (3/D)(1 + u)⁻⁴` between, where `D = (3/2)⁻³ - (1 + T)⁻³`. The weight cancels:
@@ -51,6 +94,32 @@ for `r ≥ R`. Where `u ≥ 1/2`, we have `Σ αᵢ k(rᵢ) ≥ Σ αᵢ/rᵢ² 
 estimate loses a further factor 3/2. A more concentrated `F` is sharp for one hole, but no function of
 `ψ` alone is sharp in general: in the notation of M6, the level set `ψ = 2` is `η = ε`, where the area
 changes by `8(l-1)(l-2)ε²`, which is positive for `l ≥ 3`.
+
+## M3′. Constant 1.1453 at any distance
+
+Keep `A ≤ ∫ ψ⁴|∇f|` and `f = F(u)`, with threshold `a = 1/3` and a weight that vanishes there:
+`F'(u) = (1 - a²/u²)(1 + u)⁻⁴/N` for `a ≤ u ≤ T`, where `N = N(T)` makes the total rise 1.
+
+**Kernel.** By Cauchy–Schwarz, `u² = (Σ αᵢ/rᵢ)² ≤ S Σ αᵢ/rᵢ²`. Therefore, where `u ≥ a`,
+
+    (1 - a²/u²) Σ αᵢ/rᵢ² ≤ Σ αᵢ/rᵢ² - a²/S = Σ αᵢ(1/rᵢ² - a²/S²) ≤ Σ αᵢ k(rᵢ),
+
+with `k(r) = max(0, 1/r² - a²/S²)`, and
+`∫ k(|x|) dx = 4π ∫₀^(S/a) (1 - a²r²/S²) dr = 8πS/(3a) = 8πS`.
+
+**Conclusion.** `A ≤ 8πS²/N(T)` for every `T`. As `T → ∞`,
+
+    N → ∫_{1/3}^∞ (1 - 1/(9u²))(1 + u)⁻⁴ du = (128 log 2 - 75)/144,
+    A ≤ 1152πS²/(128 log 2 - 75) = (18/(128 log 2 - 75)) · 16πM².
+
+The square root of this factor is 1.14529. For one hole, every step but the
+choice of `F` is an equality as `T → ∞`.
+
+**What limits it.** `a = 1/3` was chosen for the closed form. The best value, `a ≈ 0.361`, gives
+1.1442. Suppose one only uses `f = F(u)`, `u = Σ αᵢ/rᵢ`, and `|∇u| ≤ Σ αᵢ/rᵢ²`, and bounds the
+integrand by a sum of radial kernels. Then the best `F` solves a linear program, and it gives a
+constant between 1.138 and 1.139 (a numerical estimate, `scripts/test_function_lp.py`, not a rigorous
+bound). This suggests that a sharp proof needs another idea.
 
 ## M5. A barrier for the Jang equation
 

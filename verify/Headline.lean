@@ -5,7 +5,7 @@ closed by the library theorem. The `#print axioms` lines must list only `propext
 -/
 import PenroseInequality
 
-open Penrose SphericalData Real Filter Topology Finset
+open Penrose SphericalData Real Filter Topology Finset Metric
 
 /-! ### M1. Spacetime Penrose inequality in spherical symmetry, `K ≠ 0` allowed -/
 
@@ -26,7 +26,7 @@ example (D : SphericalData)
 #print axioms schwarzschild_equality
 #print axioms painleveGullstrand_violates
 
-/-! ### M3. Any number of separated black holes, sharp constant -/
+/-! ### M3, earlier version: any number of separated black holes, sharp constant -/
 
 example {ι : Type*} [Fintype ι] (α : ι → ℝ) (c : ι → E3) (hα : ∀ i, 0 < α i)
     (far : ∀ i j, i ≠ j → 3 * ∑ k, α k ≤ dist (c i) (c j)) :
@@ -41,7 +41,19 @@ example {ι : Type*} [Fintype ι] (α : ι → ℝ) (c : ι → E3) :
 #print axioms brillLindquist_penrose
 #print axioms brillLindquist_mass
 
-/-! ### M3'. Any number of black holes at any distance, constant `√(243 / 128) < 1.378` -/
+/-! ### M3. Any number of black holes, sharp constant: distance at least `√2 ∑ α = M / √2` is enough -/
+
+example {ι : Type*} [Fintype ι] (α : ι → ℝ) (c : ι → E3) (hα : ∀ i, 0 < α i)
+    (far : ∀ i j, i ≠ j → √2 * ∑ k, α k ≤ dist (c i) (c j)) (A : ℝ)
+    (floor : ∀ r : ι → ℝ, (∀ i, 0 < r i) →
+      Pairwise (fun i j => Disjoint (closedBall (c i) (r i)) (closedBall (c j) (r j))) →
+      A ≤ ∑ i, conformalSphereArea (fun x => 1 + ∑ j, α j / ‖x - c j‖) (c i) (r i)) :
+    √(A / (16 * π)) ≤ 2 * ∑ i, α i :=
+  brillLindquist_penrose_closer hα far floor (brillLindquist_mass α c)
+#print axioms brillLindquist_penrose_closer
+#print axioms integral_sphere_inv_norm_pow_four
+
+/-! ### M3', earlier version: any distance, constant `√(243 / 128) < 1.378` -/
 
 example {ι : Type*} [Fintype ι] [Nonempty ι] (α : ι → ℝ) (c : ι → E3) (hα : ∀ i, 0 < α i)
     (A : ℝ)
@@ -53,6 +65,19 @@ example {ι : Type*} [Fintype ι] [Nonempty ι] (α : ι → ℝ) (c : ι → E3
   brillLindquist_penrose_any_distance hα floor (brillLindquist_mass α c)
 #print axioms brillLindquist_penrose_any_distance
 #print axioms sqrt_constant_lt
+
+/-! ### M3'. Any number of black holes at any distance, `√(18 / (128 log 2 - 75)) < 1.1453` -/
+
+example {ι : Type*} [Fintype ι] [Nonempty ι] (α : ι → ℝ) (c : ι → E3) (hα : ∀ i, 0 < α i)
+    (A : ℝ)
+    (floor : ∀ f : E3 → ℝ, (∃ K, LipschitzWith K f) → HasCompactSupport f →
+      (∀ i, ∀ᶠ x in 𝓝 (c i), f x = 1) →
+      ENNReal.ofReal A ≤ ∫⁻ x, ENNReal.ofReal
+        ((1 + ∑ i, α i / ‖x - c i‖) ^ 4 * ‖fderiv ℝ f x‖)) :
+    √(A / (16 * π)) ≤ √(18 / (128 * Real.log 2 - 75)) * (2 * ∑ i, α i) :=
+  brillLindquist_penrose_any_distance_sharper hα floor (brillLindquist_mass α c)
+#print axioms brillLindquist_penrose_any_distance_sharper
+#print axioms sharper_constant_lt
 
 /-! ### M4. From one component to `n`: the constant `1 / √n` -/
 

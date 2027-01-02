@@ -5,5 +5,7 @@ public import PenroseInequality.Spherical
 public import PenroseInequality.Schwarzschild
 public import PenroseInequality.Jang
 public import PenroseInequality.BrillLindquist
+public import PenroseInequality.CloserHoles
 public import PenroseInequality.AnyDistance
+public import PenroseInequality.SharperConstant
 public import PenroseInequality.SecondVariation
