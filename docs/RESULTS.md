@@ -21,7 +21,8 @@ Bray's theorem bounds both.
 
 **What is on paper only.** In both theorems $A$ enters through a property of the least enclosing area,
 stated as a hypothesis: for the first, that disjoint spheres around the holes have at least that
-much area; for the second, the coarea formula. Proofs: [WRITEUP.md](WRITEUP.md).
+much area; for the second, the coarea formula. Lean proves that the second property implies the
+first ([`Capacity`](../PenroseInequality/Capacity.lean)), so only the coarea step is left. Proofs: [WRITEUP.md](WRITEUP.md).
 
 ## 1. The sharp inequality at distance $M/\sqrt2$
 
@@ -129,5 +130,5 @@ lake exe cache get && lake build && bash scripts/verify_headline.sh
 python3 scripts/closer_holes.py && python3 scripts/test_function_lp.py
 ```
 
-The first must end with `[PASS] 17 headline theorems`. It fails if any of them depends on anything
+The first must end with `[PASS] 21 headline theorems`. It fails if any of them depends on anything
 beyond Lean's three standard axioms.

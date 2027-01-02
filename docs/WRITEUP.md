@@ -121,6 +121,22 @@ integrand by a sum of radial kernels. Then the best `F` solves a linear program,
 constant between 1.138 and 1.139 (a numerical estimate, `scripts/test_function_lp.py`, not a rigorous
 bound). This suggests that a sharp proof needs another idea.
 
+## One area for M3 and M3′
+
+Let `C` be the infimum of `∫ ψ⁴|∇f|` over Lipschitz `f` with compact support and `f = 1` near the punctures. In
+Lean this is `enclosingCapacity`. It is an explicit, finite number, so M3 and M3′ hold for `A = C`
+with no hypothesis about an area.
+
+**Spheres.** `C` is at most the total area of disjoint spheres `|x - cᵢ| = rᵢ`. Let `f` be 1 inside them and
+fall linearly to 0 across shells of width `ε`. Then `|∇f| ≤ 1/ε` in the shells and 0 elsewhere, so
+
+    ∫ ψ⁴|∇f| ≤ Σ (1/ε) ∫_{rᵢ}^{rᵢ+ε} area(|x - cᵢ| = s) ds → Σ area(|x - cᵢ| = rᵢ)   as ε → 0.
+
+So the hypothesis of M3′ implies that of M3, and this is proved in Lean.
+
+**Still on paper only.** That the least enclosing area is at most `C` (the coarea formula, as in M3′). This one step
+now covers both theorems. Lean also has no lower bound on `C`.
+
 ## M5. A barrier for the Jang equation
 
 `v = f'/√(1 + f'²)` solves `∂ₛv = (1 - v²)κ + 2p/ρ - 2hv/ρ`. Where `v = 1`, the right side is

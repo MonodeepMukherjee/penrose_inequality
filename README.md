@@ -18,6 +18,7 @@ audited with `#print axioms`.
 | M2 | Schwarzschild attains equality. A flat Schwarzschild slice has $M = 0$ and $A = 16\pi m^2$, so **the decay of $K$ cannot be dropped** | exact | none | [`Schwarzschild`](PenroseInequality/Schwarzschild.lean) |
 | M3 | **Any number of black holes, any positive masses** (Brill–Lindquist data, $K = 0$) | sharp | pairwise coordinate distance at least $M/\sqrt2 \approx 0.71 M$ | [`CloserHoles`](PenroseInequality/CloserHoles.lean) `brillLindquist_penrose_closer` |
 | M3′ | **The same at any distance: no separation condition** | $\sqrt{18/(128 \ln 2 - 75)} < 1.1453$ on $M$, **not sharp** | positive masses only | [`SharperConstant`](PenroseInequality/SharperConstant.lean) `brillLindquist_penrose_any_distance_sharper` |
+| M3″ | M3 and M3′ **with no hypothesis about an area**, when $A$ is defined as the infimum of $\int \psi^4 \lvert\nabla f\rvert$ over test functions $f$ | as in M3, M3′ | as in M3, M3′ | [`Capacity`](PenroseInequality/Capacity.lean) `capacity_penrose_closer`, `capacity_penrose_any_distance` |
 | M4 | If each of $n$ horizons satisfies the inequality alone, the total area satisfies it with a factor $1/\sqrt n$; arithmetic alone gives no better | $1/\sqrt n$ | none | [`Basic`](PenroseInequality/Basic.lean) |
 | M5 | A radial Jang graph with finite slope at one sphere never blows up further out, as long as the spheres there are untrapped. Going inwards, nothing is claimed | – | spherical symmetry | [`Jang`](PenroseInequality/Jang.lean) `jang_abs_lt_one` |
 | M6 | Near Schwarzschild, the least area drops by $8\varepsilon^2\frac{(l-1)(l+2)}{l^2+l+1}$ (units $4\pi S^2$) | second order | the quadratic form is derived on paper and checked numerically; only its algebra is in Lean | [`SecondVariation`](PenroseInequality/SecondVariation.lean) |
@@ -50,6 +51,8 @@ Lean theorems, for any number of holes and any positive masses. Curves are numer
 - **M3′** uses a different property of the least enclosing area: `A ≤ ∫ ψ⁴ |∇f|` for Lipschitz `f`
   with compact support that is 1 near the punctures. This follows from the coarea formula, which is
   not in Mathlib and not formalized here.
+- **M3″** proves in Lean that the property used in M3′ implies the one used in M3. So a single step is
+  left on paper for both: the least enclosing area is at most that infimum (coarea formula).
 - M3 is a special case of Bray's theorem, which is stronger than M3′ as well. Their value here is
   short, elementary, checked proofs.
 
