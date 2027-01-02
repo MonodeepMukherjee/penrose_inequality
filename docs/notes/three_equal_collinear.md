@@ -68,3 +68,23 @@ Let Σ_i be a closed surface that encloses hole i, with region Ω_i, and let U =
 
 Numerically the sum of the three sphere areas is the quantity certified in the boxes above, so
 step 1 gives the bound for 0.39 ≤ d/M ≤ 0.61 once step 3 is in place.
+
+## Step 3: the narrowing-ramp limit (on paper, with a numerical check)
+
+For a sphere Σ of radius R about c, let f_ε = 1 inside |x−c| ≤ R, f_ε = 0 outside |x−c| ≥ R+ε,
+and linear in between. Then |∇f_ε| = 1/ε on the shell, and by polar coordinates about c
+
+    ∫ψ⁴|∇f_ε| = (1/ε) ∫_R^{R+ε} ρ² ∫_{S²} ψ⁴(c + ρω) dω dρ.
+
+Since ψ⁴ is continuous near Σ (the holes lie inside Σ, at distance ≥ R from the outside of the
+ball), the inner integral tends to R²∫_{S²} ψ⁴(c+Rω) dω as ε → 0, and the average over the shell
+tends to the same value. So the energies converge to the sphere term, and the union bound of
+the previous section then gives the capacity bound for the maximum cut-off.
+
+Numerical check (d/M = 0.45, sphere about the middle hole, 400 × 200 quadrature): the sphere term
+is 54.196621, and the shell energies minus it are +0.288 (ε = 0.04), +0.0763 (0.02), +0.0196
+(0.01), +0.00495 (0.005): first-order convergence, as the argument predicts.
+
+Remaining gap in step 3: the continuity of ψ⁴ needs the spheres to stay a positive distance from
+the other holes, which the enclosure conditions in the boxes already guarantee; the write-up
+should state it explicitly.
