@@ -346,3 +346,44 @@ where the excess itself is O(η⁶).
 **What it does not show.** The sample is random, not adversarial; the optimiser is local and started
 at the round sphere; and the result is numerical, not a proof. No explicit constant is derived for
 the l = 3 case, so this is evidence for the statement, not a theorem.
+
+## 15. Quadratic form for a degree-`l` deformation (derived on paper, checked on the tetrahedron)
+
+Take `w = ∑_{l≥2} w_l` (degree-`l` parts, as in §2), and a deformation `f = ∑_{l≥1} f_l`. From the
+expansion of §7, the terms that matter at this order are:
+
+* `8∫f²` and `8∫|∇f|²`. For a degree-`l` harmonic `∫|∇f_l|² = l(l+1)∫f_l²`, so the diagonal
+  quadratic term is `Q_l = 8(1 + l(l+1)) ∫f_l² = 8(l² + l + 1) ∫f_l²`;
+* the linear coupling. `32 v` and `16 f v` with `v = ∑ pᵢ ∑_l hᵢ^l g^{−(l+1)} P_l`. Expanding
+  `g^{−(l+1)} = 1 − (l+1) f + …` gives `−32(l+1) f w_l` from `32 v`, and `16 f w` from `16 f v`. The
+  total coefficient of `∫ f w_l` is `c_l = 16 (2l + 1)`.
+
+So, to leading order in `η`,
+
+  `A/(16πM²) − 1 = (1/64π) ∫ [24 w² + ∑_l (8(l² + l + 1) f_l² − 16(2l+1) f_l w_l)] + …`
+
+The terms in `f_l` and `w_m` decouple by degree (harmonics of different `l` are orthogonal), so each
+`f_l` is optimised separately. With `f_l = t w_l`, the minimum over `t` is at `t = (2l+1)/(l²+l+1)`,
+giving the coefficient
+
+  `24 − 8(2l+1)²/(l² + l + 1) = −8 (l + 2)(l − 1)/(l² + l + 1)`.
+
+Hence the leading correction from a degree-`l` term is
+
+  **`−(l + 2)(l − 1) / (8π (l² + l + 1)) · ∫w_l²`**, with `f_l = (2l+1)/(l²+l+1) · w_l` at the optimum.
+
+**Checks.**
+
+* `l = 2`: `−1/(14π) ∫w₂²`, as in §3 (coupling `80 = 16·5`, `Q₂ = 56`, optimum `f = (5/7)w₂`).
+* `l = 1`: coefficient `0`. This is the translation mode, which a deformation can absorb at no cost,
+  as it should be.
+* `l = 3`: `−(5/(52π)) ∫w₃²`, with coupling `112`, `Q₃ = 104` and optimum `f = (7/13) w₃`.
+* **Tetrahedron.** Here `w₂ = 0`, and the round excess is `(24/64π)∫w₃²`, so `∫w₃² ≈ 1.0 η⁶`
+  (from `R − 1 = 1.195e−7` at `η = 0.1`). The predicted correction is `−(5/52π)·1.0 η⁶ ≈ −0.0306 η⁶`,
+  i.e. `−3.06e−8` at `η = 0.1`. The optimised sweep in §13 gave `−3.01e−8`, a 1.6% difference,
+  and `−0.027 η⁶` at `η = 0.3` against the predicted `−0.031 η⁶`.
+
+**Consequence.** Every degree `l ≥ 2` has a negative leading coefficient, and only `l = 1` is neutral.
+So a deformation can always lower the leading `η⁶` excess if some `w_l` with `l ≥ 2` is nonzero.
+This matches §14 and explains why l ≤ 3 was enough for the sample. It is still leading order only:
+the O(η⁸) terms, and the coupling between different `l` at higher order, are not controlled here.
