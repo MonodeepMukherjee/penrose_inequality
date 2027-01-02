@@ -29,7 +29,7 @@ BG, INK, INK2 = "#0b0e1a", "#f4f6ff", "#b9c1dc"
 CYAN, PINK, YEL, RED, GREEN = "#1fc8f5", "#ff4fa3", "#ffd23f", "#ff6b4a", "#3ddc84"
 K = 27 * np.sqrt(7) / 64                         # 1.1162
 LOW = (2 * .5**2) / (2 * .5)**2                  # sum m_i^2 / M^2 for m_1 = m_2 = M/2
-TH = 1 / np.sqrt(2)
+TH = .61                                                 # CloserStill: least d / M
 XL, YL = (.1, 10), (.40, 1.36)
 
 
@@ -65,7 +65,7 @@ def main():
     q = np.geomspace(*XL, 900)
     A = np.where(q < cross, fc(q), fs(q))
     assert (A > LOW).all() and (A < 1).all()
-    print(f"crossover {cross:.4f} M, A there {Ac:.4f}; A at M/sqrt2 {At:.4f}; "
+    print(f"crossover {cross:.4f} M, A there {Ac:.4f}; A at 0.61 M {At:.4f}; "
           f"ends {A[0]:.4f} {A[-1]:.4f}; K {K:.5f}")
 
     f = plt.figure(figsize=(16, 9), facecolor=BG)
@@ -108,13 +108,13 @@ def main():
     t(9.7, LOW - .048, "Floor:  A ≥ 16π(m₁² + m₂²) = ½ · 16πM²", 21, weight="bold",
       ha="right")
     t(.104, LOW - .048, "Theorem at every distance (Lean: LowerBound.lean)", 16, INK2)
-    t(.104, 1.06, "gap between our proof and Bray's theorem", 17)
-    t(TH * 1.05, 1.275, "From d = M/√2 ≈ 0.707 M on,\nour Lean proof reaches the ceiling",
+    t(.104, 1.06, "gap to Bray's theorem, general masses", 17)
+    t(TH * 1.05, 1.275, "Any masses, any number of holes: our Lean proof reaches\nthe ceiling from d = 0.61 M on. Two equal holes: at every d",
       17.5, linespacing=1.35)
     t(.104, .925, "one common surface", 18, weight="bold")
     t(1.75, .875, "two separate surfaces", 18, weight="bold")
     ax.annotate(f"switch at d ≈ {cross:.3f} M\nA ≈ {Ac:.3f} · 16πM²", (cross, Ac),
-                xytext=(.43, .775), size=16.5, color=INK, ha="center", va="center", zorder=9,
+                xytext=(.4, .775), size=16.5, color=INK, ha="center", va="center", zorder=9,
                 linespacing=1.35, arrowprops=dict(arrowstyle="-", color=INK, lw=1.6, shrinkB=9))
     t(9.7, .945, "Allowed band", 21, weight="bold", ha="right")
 

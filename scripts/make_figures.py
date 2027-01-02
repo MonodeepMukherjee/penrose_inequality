@@ -18,7 +18,7 @@ from scipy.optimize import brentq, minimize, minimize_scalar
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.colors import LinearSegmentedColormap, LogNorm, to_rgb
+from matplotlib.colors import LinearSegmentedColormap, LogNorm, TwoSlopeNorm, to_rgb
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -62,7 +62,7 @@ def save(f, name):
     plt.close(f)
     Image.MAX_IMAGE_PIXELS = None
     im = Image.open(path).convert("RGB")
-    im.save(path, optimize=True)
+    im.save(path, optimize=True, dpi=(DPI, DPI))
     print(path, im.size, f"{os.path.getsize(path) / 1e6:.2f} MB")
 
 
@@ -538,11 +538,167 @@ def second_variation():
     save(f, "second_variation")
 
 
+# ---------------------------------------------------------------- non-spherical surfaces
+def optimal_enclosing_surfaces():
+    T = json.load(open(os.path.join(ROOT, "benchmarks", "optimal_surfaces.json")))
+    f = figure("Deformed surfaces stay below the Penrose bound where round spheres do not",
+               "Two Brill–Lindquist holes. Top: cross-sections through both holes. Bottom: area "
+               "of the best surface of each kind, in units of 16πM².",
+               "Numerics: each curve is the area of an explicit enclosing surface, so an upper "
+               "bound on the least enclosing area, not a proof.  M = 2(α₁ + α₂). Dots mark the "
+               "holes.\nA curve stops where no surface of its kind was found or its area failed "
+               "the grid check. Lean theorem: K = 0, any number of holes, all distances at least "
+               "0.61 M.")
+    P = np.linspace(-1, 1, 2401)
+    V = L.legvander(P, 20)
+
+    def draw(ax, z0, r, col, lw=2.8, ls="-", zo=3):
+        s = np.sqrt(1 - P * P)
+        z, y = (z0 + r * P) / 2, r * s / 2                                    # units of M
+        ax.plot(np.r_[z, z[::-1]], np.r_[y, -y[::-1]], color=col, lw=lw, ls=ls, zorder=zo)
+    picks = [(.5, .45), (.5, .58), (.2, .45), (.2, .58)]
+    for k, (q, d) in enumerate(picks):
+        t = next(t for t in T["shapes"] if t["q"] == q and t["d_over_M"] == d)
+        h, a, z = t["shapes"], np.array([q, 1 - q]), np.array([0, 2 * d])
+        mid = (a @ z) / 2
+        ax = f.add_axes([.04 + .235 * k, .515, .22, .29])
+        draw(ax, h["sphere"][0], np.full_like(P, h["sphere"][1]), ORANGE)
+        e2 = np.exp(2 * h["cassini"][1])
+        b4 = (e2 * (1 + np.exp(h["cassini"][2])))**2
+        draw(ax, h["cassini"][0], np.sqrt(e2 * (2 * P * P - 1) + np.sqrt(
+            b4 - 4 * e2 * e2 * P * P * (1 - P * P))), YELLOW)
+        zc, c = h["common"]
+        draw(ax, zc, np.exp(V @ c), BLUE, 2.8, (0, (4, 2.5)), 5)
+        for i in (0, 1):
+            draw(ax, z[i], np.exp(V @ h["separate"][i]), AQUA)
+        yy, xx = np.mgrid[-.72:.72:500j, mid - .9:mid + .9:600j]
+        u = sum(ai / np.hypot(2 * xx - zi, 2 * yy) for ai, zi in zip(a, z))
+        ax.contour(xx, yy, u, [h["level"]], colors=[INK2], linewidths=2)
+        ax.scatter(z / 2, [0, 0], s=70 * np.sqrt(a / .5), color=INK, zorder=6)
+        ax.set(xlim=(mid - .84, mid + .84), ylim=(-.66, .66), aspect="equal", xticks=[],
+               yticks=[])
+        ax.grid(False)
+        for s in ax.spines.values():
+            s.set_visible(False)
+        ax.set_title(f"{'equal masses' if q == .5 else 'masses 1 : 4'},  d = {d} M", size=15.5,
+                     pad=4)
+        if k == 0:
+            ax.plot([mid - .8, mid - .55], [-.62, -.62], color=INK2, lw=2.4)
+            ax.text(mid - .675, -.59, "M/4", size=14, color=INK2, ha="center", va="bottom")
+    kinds = [("one_sphere", "one round sphere", ORANGE, "-"),
+             ("own_spheres", "one round sphere per hole", ORANGE, (0, (1.2, 1.6))),
+             ("levels", "level set of ψ", INK2, "-"), ("cassini", "Cassini oval", YELLOW, "-"),
+             ("multipole_common", "multipole, one surface", BLUE, (0, (4, 2.5))),
+             ("multipole_separate", "multipole, one per hole", AQUA, "-")]
+    for k, (ratio, t) in enumerate(((1, "Equal masses"), (.25, "Masses 1 : 4"))):
+        R = [r for r in T["two_holes"] if abs(r["mass_ratio"] - ratio) < 1e-9]
+        R.sort(key=lambda r: r["d_over_M"])
+        ax = f.add_axes([.065 + .365 * k, .175, .315, .285])
+        ax.axhline(1, **REF)
+        for v in (.61, 1 / 2**.5):
+            ax.axvline(v, **REF)
+        for key, n, c, ls in kinds:
+            v = np.array([np.nan if r[key] is None else r[key] for r in R])
+            ax.plot([r["d_over_M"] for r in R], v, color=c, ls=ls, label=n,
+                    lw=2.8, zorder=5 if key == "multipole_common" else 3)
+        ax.set(xlim=(0, .95), ylim=(.9, 1.1), xlabel="distance d / M",
+               yticks=[.9, .95, 1, 1.05, 1.1], xticks=[0, .2, .4, .6, .8])
+        if k == 0:
+            ax.set_ylabel("area / 16πM²")
+        ax.set_title(t, size=15.5, loc="left", pad=8)
+        ax.text(.615, 1.103, "0.61 M, new", size=13.5, ha="right", va="bottom")
+        ax.text(.7, 1.103, "0.707 M, M3", size=13.5, va="bottom")
+    h, l = ax.get_legend_handles_labels()
+    f.legend(h, l, loc="center left", bbox_to_anchor=(.77, .32), fontsize=14.5, handlelength=2.2,
+             labelspacing=.9)
+    save(f, "optimal_enclosing_surfaces")
+
+
+def capacity_constant_landscape():
+    T = json.load(open(os.path.join(ROOT, "benchmarks", "optimal_surfaces.json")))["two_holes"]
+    D = np.array(sorted({t["d_over_M"] for t in T}))
+    Q = np.array(sorted({t["mass_ratio"] for t in T}))
+    at = {(t["mass_ratio"], t["d_over_M"]): t for t in T}
+    c_any = np.sqrt(27 * np.sqrt(7) / 64)
+    f = figure("Sharp from 0.61 M on, and nearly sharp for close holes",
+               "The constant c in  $\\sqrt{A/16\\pi}$ ≤ c M  for two Brill–Lindquist holes, "
+               "by mass ratio and distance. Sharp: c = 1.",
+               f"Maps: numerics on a grid of {len(Q)} mass ratios and {len(D)} distances, "
+               "interpolated; each value is the constant of an explicit surface, not a proof.\n"
+               "Right: orange and green are Lean theorems, which also cover more than two holes. "
+               "\nA is the least "
+               "enclosing perimeter (De Giorgi); that this is the area of smooth surfaces is on paper "
+               "only. Bray's theorem gives c = 1 everywhere.")
+    fine_d, fine_q = np.linspace(D[0], 1.1, 500), np.geomspace(Q[0], 1, 400)
+
+    def surface(keys):
+        """Constant of the best surface among keys, interpolated in d and log q."""
+        z = np.sqrt([[min(at[q, d][k] or 4 for k in keys) for d in D] for q in Q])
+        z = np.array([np.interp(fine_d, D, r) for r in z])
+        return np.array([np.interp(np.log(fine_q), np.log(Q), c) for c in z.T]).T
+    # one surface and two surfaces are interpolated apart, so that the switch stays sharp
+    Z = dict(spheres=np.minimum(surface(["one_sphere"]), surface(["own_spheres"])),
+             optimised=np.minimum(surface(["multipole_separate", "own_spheres"]), surface(
+                 ["multipole_common", "cassini", "levels", "one_sphere"])))
+    div = LinearSegmentedColormap.from_list(
+        "div", ["#9dc8f7", "#338ced", "#1757ac", "#383835", "#a8481a", "#e76624", "#ffb08a"],
+        N=1024)
+    norm = TwoSlopeNorm(1, .93, 1.014)
+    for k, (key, t) in enumerate((("spheres", "Best round spheres"),
+                                  ("optimised", "Best surface of any kind tried"))):
+        z = Z[key]
+        ax = f.add_axes([.095 + .275 * k, .29, .245, .475])
+        m = ax.pcolormesh(fine_d, fine_q, z, cmap=div, norm=norm, shading="gouraud",
+                          rasterized=True)
+        cs = ax.contour(fine_d, fine_q, z, [.9, .95, .98, .99], colors=INK, linewidths=1.3)
+        ax.clabel(cs, fmt="%.2f", fontsize=13)
+        if z.max() > 1.0005:
+            cs = ax.contour(fine_d, fine_q, z, [1.0005, 1.005], colors=INK, linewidths=[2.6, 1.3])
+            ax.clabel(cs, fmt={1.0005: "1.0005", 1.005: "1.005"}, fontsize=13,
+                      manual=[(.31, .2), (.46, .4)])
+        for v, lab, ha, x in ((.61, "0.61 M", "right", .6), (1 / 2**.5, "M/√2", "left", .717)):
+            ax.axvline(v, color=INK, lw=1.8, ls=(0, (6, 4)))
+            ax.text(x, .0115, lab, size=13.5, ha=ha, va="bottom")
+        ax.set(yscale="log", xlim=(.02, 1.1), ylim=(.01, 1), xlabel="distance d / M",
+               xticks=[.2, .4, .6, .8, 1])
+        ax.set_yticks([.01, .1, 1], ["1 : 100", "1 : 10", "1 : 1"] if k == 0 else [""] * 3)
+        ax.minorticks_off()
+        ax.grid(False)
+        if k == 0:
+            ax.set_ylabel("mass ratio α₁ : α₂")
+        ax.set_title(f"{t}\nlargest c: {z.max():.4f}", size=15.5, loc="left", pad=10,
+                     linespacing=1.4)
+    cx = f.add_axes([.095, .172, .52, .016])
+    cb = f.colorbar(m, cax=cx, orientation="horizontal", extend="min")
+    cb.set_ticks([.93, .95, .97, .99, 1, 1.005, 1.01],
+                 labels=["0.93", "0.95", "0.97", "0.99", "1", "1.005", "1.01"])
+    cb.outline.set_visible(False)
+    bx = f.add_axes([.69, .29, .285, .475])
+    d = np.linspace(0, .61, 400)
+    bx.plot([0, 2**-.5, 2**-.5, 1.1], [c_any, c_any, 1, 1], color=ORANGE)
+    bx.plot(np.r_[d, .61, 1.1], np.r_[np.minimum(np.sqrt(1 + d * d), c_any), 1, 1], color=AQUA,
+            lw=3.4)
+    w = Z["spheres"].max(0)
+    bx.plot(fine_d, w, color=BLUE, lw=2.8)
+    bx.set(xlim=(0, 1.1), ylim=(.99, 1.075), xlabel="distance d / M",
+           xticks=[0, .2, .4, .6, .8, 1], yticks=[1, 1.02, 1.04, 1.06])
+    bx.set_title("Worst case over the mass ratio", size=15.5, loc="left", pad=10)
+    bx.text(.02, c_any + .0015, "orange: 1.0566, then 1 from 0.707 M (M3′, M3)", size=14,
+            va="bottom")
+    bx.text(.735, 1.053, "green: lower for\nclose holes, 1\nfrom 0.61 M (M8)", size=14, va="top",
+            linespacing=1.3)
+    bx.annotate("round spheres,\nnumerics", (.585, 1.0135), (.76, 1.022), size=14, color=INK2,
+                linespacing=1.3, va="center", arrowprops=dict(arrowstyle="-", color=INK2, lw=1.3))
+    save(f, "capacity_constant_landscape")
+
+
 if __name__ == "__main__":
     FIGS = dict(merging_holes=merging_holes, isometric_embedding=isometric_embedding,
                 separation_thresholds=separation_thresholds,
                 any_distance_constant=any_distance_constant, spin=spin,
-                second_variation=second_variation)
+                second_variation=second_variation,
+                optimal_enclosing_surfaces=optimal_enclosing_surfaces,
+                capacity_constant_landscape=capacity_constant_landscape)
     p = argparse.ArgumentParser()
     p.add_argument("name", choices=list(FIGS))
     p.add_argument("--preview", action="store_true")

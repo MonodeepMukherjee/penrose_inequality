@@ -19,7 +19,7 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BG, INK, INK2 = "#0b0e1a", "#f6f8ff", "#c3cbe6"
 GREEN, BLUE, AMBER, PINK, GOLD = "#19e68c", "#35b6ff", "#ff9a3c", "#ff4fa3", "#ffe14d"
-D_SHARP = 1 / np.sqrt(2)                              # M3: least distance / M
+D_SHARP = .61                                            # M8: least distance / M
 C_ANY = np.sqrt(27 * np.sqrt(7) / 64)                 # M3': constant on M, FluxConstant.lean
 assert C_ANY < 1.0566
 plt.rcParams.update({
@@ -78,8 +78,8 @@ def draw():
     region(ax, .8, 4.18, 6.7, 1.55, GOLD, .10, .20, 2)
     txt(1.02, 5.46, r"Brill–Lindquist holes, positive masses $-$ Lean, this repo", 14.5, GOLD,
         weight="bold")
-    pin(ax, 1.28, 5.03, "M3")
-    txt(1.72, 5.03, rf"sharp, if pairwise distance is at least $M/\sqrt{{2}}\approx{D_SHARP:.2f}\,M$",
+    pin(ax, 1.28, 5.03, "M8")
+    txt(1.72, 5.03, rf"sharp, if pairwise distance is at least ${D_SHARP:.2f}\,M$",
         14.5)
     pin(ax, 1.28, 4.55, "M3′")
     txt(1.72, 4.55, rf"any distance, not sharp: factor below 1.0566 on $M$",
@@ -130,8 +130,8 @@ def draw():
              "Lean, given the properties of spherical harmonics")):
         pin(ax, x, 1.22, p)
         txt(x + .42, 1.22, s, 13.5)
-    txt(.5, .5, "Schematic: region sizes carry no meaning. M3 and M3′ also follow from Bray’s "
-        "theorem. They are now stated for $A$ itself, the coarea step included (Coarea.lean, Sandwich.lean).\n"
+    txt(.5, .5, "Schematic: region sizes carry no meaning. M8 and M3′ also follow from Bray’s "
+        "theorem. They are now stated for $A$ itself, the coarea step included (EnclosingSphere.lean, Sandwich.lean).\n"
         "This repo does not prove the general spacetime inequality. $M$: ADM mass. "
         "$A$: least enclosing area (perimeter in the sense of De Giorgi). Status as of 2 January 2027.", 12.5, INK2)
     ax.set(xlim=(0, 16), ylim=(0, 9))

@@ -169,6 +169,86 @@ example (α : ℝ) (c : E3) (hα : 0 < α) :
 #print axioms perimeter_penrose_any_distance
 #print axioms interaction_le_enclosingPerimeter
 #print axioms enclosingPerimeter_one
+/-! ### M3, sharper: any number of black holes, sharp constant, distance at least `0.61 M` -/
+
+example {ι : Type*} [Fintype ι] (α : ι → ℝ) (c : ι → E3) (hα : ∀ i, 0 < α i)
+    (far : ∀ i j, i ≠ j → 61 / 50 * ∑ k, α k ≤ dist (c i) (c j)) (A : ℝ)
+    (floor : ∀ r : ι → ℝ, (∀ i, 0 < r i) →
+      Pairwise (fun i j => Disjoint (closedBall (c i) (r i)) (closedBall (c j) (r j))) →
+      A ≤ ∑ i, conformalSphereArea (fun x => 1 + ∑ j, α j / ‖x - c j‖) (c i) (r i)) :
+    √(A / (16 * π)) ≤ 2 * ∑ i, α i :=
+  brillLindquist_penrose_separation hα far floor (brillLindquist_mass α c)
+
+example {ι : Type*} [Fintype ι] (α : ι → ℝ) (c : ι → E3) (hα : ∀ i, 0 < α i)
+    (far : ∀ i j, i ≠ j → 61 / 50 * ∑ k, α k ≤ dist (c i) (c j)) :
+    √((enclosingCapacity (fun x => 1 + ∑ i, α i / ‖x - c i‖) c).toReal / (16 * π))
+      ≤ 2 * ∑ i, α i :=
+  capacity_penrose_separation hα far
+#print axioms sphere_integral_comp_inner
+#print axioms conformalSphereArea_le_meanBound
+#print axioms sum_separationArea_le
+#print axioms brillLindquist_penrose_separation
+#print axioms capacity_penrose_separation
+
+/-! ### Close black holes: all punctures within `δ` of a point `p` -/
+
+example {ι : Type*} [Fintype ι] [Nonempty ι] (α : ι → ℝ) (c : ι → E3) (hα : ∀ i, 0 < α i)
+    (p : E3) (δ : ℝ) (near : ∀ i, dist p (c i) ≤ δ) :
+    √((enclosingCapacity (fun x => 1 + ∑ i, α i / ‖x - c i‖) c).toReal / (16 * π))
+      ≤ √(1 + (δ / ∑ i, α i) ^ 2) * (2 * ∑ i, α i) :=
+  capacity_penrose_enclosed hα near
+#print axioms IsCoareaFloor.le_sphere
+#print axioms brillLindquist_penrose_enclosed
+#print axioms capacity_penrose_enclosed
+#print axioms brillLindquist_penrose_cluster
+
+/-! ### Two black holes at any distance, with any positive masses: constant `1.0773`.
+The constant `1.0566` below is smaller and holds for any number of black holes. -/
+
+example (α : Fin 2 → ℝ) (c : Fin 2 → E3) (hα : ∀ i, 0 < α i) (A : ℝ)
+    (floor : ∀ f : E3 → ℝ, (∃ K, LipschitzWith K f) → HasCompactSupport f →
+      (∀ i, ∀ᶠ x in 𝓝 (c i), f x = 1) →
+      ENNReal.ofReal A ≤ ∫⁻ x, ENNReal.ofReal
+        ((1 + ∑ i, α i / ‖x - c i‖) ^ 4 * ‖fderiv ℝ f x‖)) :
+    √(A / (16 * π)) ≤ 1.0773 * (2 * ∑ i, α i) :=
+  brillLindquist_penrose_two hα floor (brillLindquist_mass α c)
+
+example (α : Fin 2 → ℝ) (c : Fin 2 → E3) (hα : ∀ i, 0 < α i) :
+    √((enclosingCapacity (fun x => 1 + ∑ i, α i / ‖x - c i‖) c).toReal / (16 * π))
+      ≤ 1.0773 * (2 * ∑ i, α i) :=
+  capacity_penrose_two hα
+#print axioms brillLindquist_penrose_two
+#print axioms capacity_penrose_two
+
+/-! ### Distance `0.61 M` and close black holes for the least enclosing area: no hypothesis about it -/
+
+example {ι : Type*} [Fintype ι] [Nonempty ι] (α : ι → ℝ) (c : ι → E3) (hα : ∀ i, 0 < α i)
+    (far : ∀ i j, i ≠ j → 61 / 50 * ∑ k, α k ≤ dist (c i) (c j)) :
+    √((enclosingPerimeter (fun x => 1 + ∑ i, α i / ‖x - c i‖) c).toReal / (16 * π))
+      ≤ 2 * ∑ i, α i :=
+  perimeter_penrose_separation hα far
+
+example (α : Fin 2 → ℝ) (c : Fin 2 → E3) (hα : ∀ i, 0 < α i) :
+    √((enclosingPerimeter (fun x => 1 + ∑ i, α i / ‖x - c i‖) c).toReal / (16 * π))
+      ≤ 1.0773 * (2 * ∑ i, α i) :=
+  perimeter_penrose_two hα
+#print axioms perimeter_penrose_separation
+#print axioms perimeter_penrose_enclosed
+#print axioms perimeter_penrose_two
+
+example {ι : Type*} [Fintype ι] (α : ι → ℝ) (c : ι → E3) (hα : ∀ i, 0 < α i)
+    (far : ∀ i j, i ≠ j → 61 / 50 * ∑ k, α k ≤ dist (c i) (c j)) :
+    √((Area.leastEnclosingArea (fun x => 1 + ∑ i, α i / ‖x - c i‖) c).toReal / (16 * π))
+      ≤ 2 * ∑ i, α i :=
+  Area.area_penrose_separation hα far
+
+example {ι : Type*} [Fintype ι] [Nonempty ι] (α : ι → ℝ) (c : ι → E3) (hα : ∀ i, 0 < α i)
+    (p : E3) (δ : ℝ) (near : ∀ i, dist p (c i) ≤ δ) :
+    √((Area.leastEnclosingArea (fun x => 1 + ∑ i, α i / ‖x - c i‖) c).toReal / (16 * π))
+      ≤ √(1 + (δ / ∑ i, α i) ^ 2) * (2 * ∑ i, α i) :=
+  Area.area_penrose_enclosed hα near
+#print axioms Area.area_penrose_separation
+#print axioms Area.area_penrose_enclosed
 
 /-! ### Two equal black holes: sharp at every distance -/
 

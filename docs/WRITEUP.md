@@ -66,8 +66,8 @@ at most `64πS² = 16πM²`. The balls are disjoint, since `rᵢ + rⱼ ≤ S < 
 bound is `1 - 2y + 2y/√(D² - 1) + O(y²)` for distance `DS`, which needs `D ≥ √2`. The spheres themselves
 last longer: for two equal holes the best spheres centred at the punctures work down to about `0.607 M` and the
 best separate surfaces to about `0.604 M` (numerical, `scripts/closer_holes.py`). Any closer, one
-common surface is needed. No Lean proof here gives the sharp constant at any
-distance below `M/√2`; on paper there are two special cases ([AREA_BOUNDS.md](AREA_BOUNDS.md)).
+common surface is needed. M8 below reaches `0.61 M` with a better estimate. Closer than that, Lean has
+the sharp constant only for two equal holes (below); on paper there are special cases ([AREA_BOUNDS.md](AREA_BOUNDS.md)).
 
 **Common horizons.** Two equal holes closer than about `0.766 M` also have a common horizon around both
 (numerical). At `M/√2` its area is about `0.985 · 16πM²`, more than that of the separate spheres, `0.918`. So `A`
@@ -234,6 +234,56 @@ variable is divided out first.
 **The checker.** `PolyCheck.lean` stores a polynomial as integer coefficients, bounds it below on a
 square by taking each tail at its worst, and halves the square where that is not enough. Lean proves that a
 positive answer implies the inequality, and the kernel runs it (about 40 s, no extra axioms).
+
+## M8. Distance 0.61 M is enough
+
+Same notation, all distances at least `D S` with `D = 1.22`, so `0.61 M`. All of this section is in Lean.
+
+**What to improve.** The estimate behind M3 replaces the mean of `1/|x - c'|` by its `L⁴` norm. For one dominant
+mass that costs a first-order term, and this is why it stops at `M/√2`.
+
+**Exact means.** On the unit sphere the cosine `t` of the angle is uniform on `[-1, 1]` (moments, then
+Weierstrass approximation). On the sphere of radius `r` about `p`, let `c'` be at distance `d ≠ r` from `p`, and let
+`m < N` be the smaller and the larger of `r` and `d`. Integrating powers of `N² + m² - 2mNt` gives
+
+    mean |x - c'|⁻¹ = 1/N,   mean |x - c'|⁻³ = 1/(N(N² - m²)),   mean |x - c'|⁻⁴ = 1/(N² - m²)².
+
+**Area of a sphere.** Let `ψ = A + Σ bⱼ/|x - cⱼ|` on it, `b = Σ bⱼ`, and suppose `1/N ≤ e` and `1/(N² - m²) ≤ q` for
+every `j`. Expand `(A + B)⁴`, use Jensen for `B², B³, B⁴`, and `w² ≤ (e w + w³/e)/2` for the square:
+
+    area ≤ 4πr² [A⁴ + 4A³be + 3A²b²(e² + q) + 4Ab³eq + b⁴q²].
+
+The term linear in `b` is exact when all distances are equal.
+
+**Sum.** Put `x = αᵢ/S` and `rᵢ = αᵢ/(1 + (4/5)(1 - x))`. The bound becomes `64πS² g(x)` with an explicit rational `g`.
+Let `h(y) = y²(3.315 - 2.95y + 0.64y²)`. On `[0, 1/2]`,
+
+    g(y) ≤ h(y),   g(1 - y) ≤ 1 - h(y),   h(y)/y is increasing,   h(1/2) = 1/2.
+
+The first two are polynomial inequalities, proved by writing the difference as a combination of
+`yᵏ(1/2 - y)ⁿ⁻ᵏ` with nonnegative rational coefficients. If every `xᵢ ≤ 1/2`, then `g(xᵢ) ≤ xᵢ`, and the sum is at most 1.
+Otherwise one share is `1 - y` with `y < 1/2`, the others add up to `y`, and the sum is at most `h(y) + 1 - h(y) = 1`.
+So the total area is at most `64πS² = 16πM²`. The balls are disjoint, as `rᵢ + rⱼ ≤ S < DS`.
+
+## M8′. One sphere around all the holes
+
+Let every puncture be within `δ` of a point `p`. For `r > δ` the sphere of radius `r` about `p` encloses them
+all, and in Lean its area bounds `C` (the same shell argument as above). The area bound of M8, now with the
+punctures inside, applies with `A = 1`, `b = S`, `e = 1/r` and `q = 1/(r² - δ²)`.
+
+**Any number of holes.** Take `r² = S² + δ²`. Then `e ≤ 1/S`, `q = 1/S²`, the bracket is at most 16, and
+
+    A ≤ 64π(S² + δ²) = (1 + δ²/S²) · 16πM².
+
+**Two holes at any distance.** If `d ≥ 1.22 S`, M8 gives the constant 1. Otherwise both are within `0.61 S` of
+the midpoint, and `r = 1.4 S` gives `√(A/16π) ≤ 1.0773 M`. The constant 1.0566 of M3′ is better and holds
+for any number of holes; this proof only needs spheres. The bound `√(1 + δ²/S²)` beats 1.0566 for `δ ≤ 0.17 M`.
+
+**What limits it.** For three or more holes the two cases do not cover everything: two may be close and the
+third far away. For two holes the loss is mostly in Jensen's inequality: numerically the best round
+spheres have constant at most 1.0137 (`scripts/optimal_surfaces.py`). A sharp proof needs deformed surfaces.
+
+M8 and M8′ are also in Lean for `C`, for the perimeter `P` and for the least enclosing area `A`, by the coarea step above.
 
 ## M5. A barrier for the Jang equation
 
