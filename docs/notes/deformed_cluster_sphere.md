@@ -146,3 +146,27 @@ the 5000 clusters of the sweep: no violations, and the largest `|remainder| / bo
 **Not done.** This bounds the round sphere only. The remainder of the deformed sphere (§5) also
 includes the `f w` coupling at `g ≠ 1`, the `f³` and `f w₂²` terms, and the l = 1 part. Those terms
 have not been bounded, so the deformed sphere has no explicit `O(η⁶)` bound yet.
+
+## 7. Exact expansion of the deformed integrand (symbolic, checked numerically)
+
+Write `u = U + v` on the deformed sphere `r = S(1+f)`, with `U = 1 + 1/g`, `g = 1 + f`,
+`v = u − U` (so `v = W_g / g`, where `W_g` is the sum of the harmonics `l ≥ 2`, and `v = w` when
+`f = 0`), and `q = |∇f|²`. The integrand of `A/(16π M²) = (1/64π) ∫ u⁴ g √(g² + q) dω` is, with
+`f, v ~ η²` and `q ~ η⁴`, by sympy (`expand_def.py`, scratch):
+
+  `16 + 32 v + 8(f² + 2fv + q + 3v²) + 8(−f³ + f²v − 2fq + 3fv² + 2qv + v³) + O(η⁸)`.
+
+The linear term in `f` is absent (the monopole sphere is stationary), and the leading coefficients
+reproduce §3: `8f²`, `−80 f w₂` after `v ≈ w₂(1 − 3f)`, and `24 w₂²`.
+
+**Numerical check.** For 300 random clusters, with the test deformation `f = (5/7) w₂`
+(`w₂` the `l = 2` projection of `w`):
+
+* the exact area minus the truncated expansion is at most `1.2e−5`, and scales as `η^7.8` for
+  `η < 0.35` (expected `η⁸`);
+* the exact area minus the leading value `1 − (1/14π)∫w₂²` scales as `η^6.0`.
+
+**Not done.** An explicit bound would need pointwise estimates for `f`, `v` and `q` on the sphere,
+and a bound on `∫(v − w)`, which is `O(η⁴)` because `v` depends on `f`. Those estimates have not
+been written or checked, so this section gives the structure of the remainder, not a bound with
+a constant.
