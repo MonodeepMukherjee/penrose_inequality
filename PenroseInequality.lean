@@ -16,6 +16,7 @@ public import PenroseInequality.PerimeterLower
 public import PenroseInequality.PolyCheck
 public import PenroseInequality.TwoHolesCertificate
 public import PenroseInequality.TwoHoles
+public import PenroseInequality.RadialSurface
 public import PenroseInequality.AreaDefinition
 public import PenroseInequality.CapacitySum
 public import PenroseInequality.InteractionBound
