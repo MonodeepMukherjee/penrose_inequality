@@ -134,8 +134,23 @@ fall linearly to 0 across shells of width `ε`. Then `|∇f| ≤ 1/ε` in the sh
 
 So the hypothesis of M3′ implies that of M3, and this is proved in Lean.
 
-**Still on paper only.** That the least enclosing area is at most `C` (the coarea formula, as in M3′). This one step
-now covers both theorems.
+**The coarea step.** The least enclosing area is at most `C`. Lean proves this for De Giorgi's perimeter,
+
+    P(Ω) = sup { ∫_Ω div X : X is C¹ with compact support, |X| ≤ ψ⁴ almost everywhere },
+
+and `P = inf P(Ω)` over bounded open `Ω` containing the punctures (`enclosingPerimeter`). The full coarea
+formula is not needed. Let `m(t) = ∫_{f ≤ t} ψ⁴|∇f|` and `g = min(1, max(0, (f - t)/ε))`. Then `∇g = ∇f/ε` on
+the band `t < f ≤ t + ε` and 0 elsewhere, so for every allowed `X`
+
+    ∫ g div X = -∫ ∇g·X ≤ (m(t + ε) - m(t))/ε.
+
+As `ε → 0` this gives `∫_{f>t} div X ≤ m′(t)` wherever `m′(t)` exists, with a right side that does not depend on `X`. So
+`P({f > t}) ≤ m′(t)` for almost every `t`. Since `m` is monotone, `∫₀¹ m′ ≤ m(1) - m(0) ≤ ∫ ψ⁴|∇f|`. Each set
+`{f > t}` with `0 < t < 1` is open, bounded and contains the punctures, hence `P ≤ C`.
+
+**Still on paper only.** For a set with smooth boundary, `P(Ω)` is the area of the boundary (divergence theorem).
+Allowing only smooth sets gives the same infimum, because almost every level set of a smooth function is
+smooth (Sard). Both facts are standard.
 
 **Lower bound.** `C ≥ 64παᵢ²` for every puncture, and `C = 64πα² = 16πM²` for one black hole. Both are in Lean.
 On the ray `x = cᵢ + sω`, `ψ ≥ 1 + αᵢ/s`, so
@@ -160,6 +175,10 @@ and `rⱼ ≤ rᵢ + dᵢⱼ`, each term of `wᵢ/rᵢ²` is at most `max(1, 16u
 which is `(1 - u)² ≥ 0` in the first case and `27(1+u)⁴ - 256u³ = (u-3)²(27u²+14u+3) ≥ 0` in the second.
 For separated holes the bound is not sharp. Two equal holes at distance `M/√2` get `0.587·16πM²`, while the
 best spheres centred at the punctures give the upper bound `0.918·16πM²`.
+
+**The same lower bounds hold for `P`.** Given `Ω`, test with `X = Σ 16wᵢ χᵢ (x - cᵢ)/|x - cᵢ|³`, where the smooth cutoff
+`χᵢ` is 0 near `cᵢ`, and is 1 from inside `Ω` until past all of `Ω`. Then `|X| ≤ Σ 16wᵢ/rᵢ² ≤ ψ⁴`, and
+`∫_Ω div X = 64π Σwᵢ`. So `P = C = 16πM²` for one black hole. This is in Lean too.
 
 ## M5. A barrier for the Jang equation
 
