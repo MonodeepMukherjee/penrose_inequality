@@ -485,6 +485,24 @@ example {ι : Type*} [Fintype ι] [Nonempty ι] (α : ι → ℝ) (c : ι → E3
 #print axioms Area.puncture_area_penrose_momentum
 #print axioms Area.puncture_area_penrose_of_momentum
 
+/-! ### M13. A tight cluster on a line: the sharp bound
+
+Any number of holes `m + zᵢ e` on a line through their centre of mass `m`, within `M / 80` of it. -/
+
+example {ι : Type*} [Fintype ι] [Nonempty ι] (α z : ι → ℝ) (c : ι → E3) (hα : ∀ i, 0 < α i)
+    (e m : E3) (he : ‖e‖ = 1) (line : ∀ i, c i = m + z i • e) (centre : ∑ i, α i * z i = 0)
+    (close : ∀ i, |z i| ≤ (2 * ∑ k, α k) / 80) :
+    √((Area.leastEnclosingArea (fun x => 1 + ∑ i, α i / ‖x - c i‖) c).toReal / (16 * π))
+      ≤ 2 * ∑ i, α i :=
+  Area.area_penrose_collinear hα he line centre close
+
+#print axioms Area.area_penrose_collinear
+#print axioms Area.area_penrose_collinear_diameter
+#print axioms perimeter_penrose_collinear
+#print axioms capacity_penrose_collinear
+#print axioms IsCoareaFloor.le_revolution
+#print axioms revolutionArea_quadrupole_le
+
 /-! ### Spherical symmetry, `K ≠ 0` allowed: outermost horizon, charge, `Λ`, dimension `n` -/
 
 #print axioms SphericalData.exists_penrose

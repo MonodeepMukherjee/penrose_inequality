@@ -56,6 +56,11 @@ public import PenroseInequality.MomentumScalar
 public import PenroseInequality.Momentum
 public import PenroseInequality.MomentumArea
 public import PenroseInequality.AreaMomentum
+public import PenroseInequality.RevolutionSurface
+public import PenroseInequality.TightEstimates
+public import PenroseInequality.TightIntegrand
+public import PenroseInequality.TightCluster
+public import PenroseInequality.AreaCollinear
 public import PenroseInequality.PolyPack
 public import PenroseInequality.TwoUnequal
 public import PenroseInequality.TwoUnequalCertificate

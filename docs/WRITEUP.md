@@ -434,6 +434,32 @@ works, and `√(A/16π) ≤ 1.0147 M`.
 
 M8, M8′ and M8″ are also in Lean for `C`, and for the least enclosing area `A` (M8 and M8′ also for the perimeter `P`), by the coarea step above.
 
+## M13. A tight cluster on a line
+
+**The surface.** Scale to `S = 1`, centre of mass 0, heights `|ζᵢ| ≤ 1/40`, `q = Σ aᵢζᵢ²`. The surface is
+`r = 1 + (5/7)q P₂(cos θ)`; `5/7` is the optimal shift `(2l + 1)/(l² + l + 1)` of M6 at `l = 2`. The potential at
+distance `1 + v` is compared with that at distance 1 up to explicit errors, and the integral of
+the term linear in the potential vanishes by the mean value property. What remains is
+
+    (1/2π)·area ≤ 32 + q²(-64/35 + (48/7)l² + 3/2),   |l| ≤ 1/40,
+
+where `l = Σ aᵢζᵢ³/q` here, and `3/2` bounds all errors. The bracket is negative, so `area ≤ 64πS² = 16πM²`
+(`TightCluster`).
+
+**From the surface to the least area** (`RevolutionSurface`). Let `|x - m| = r(t)`, `t = cos θ`, be a surface of revolution
+that encloses the punctures, `r > 0` and `C¹`. Put `N(x) = |x - m|/r(t)` and let `f` be 1 for `N ≤ 1`, 0 for `N ≥ 1 + ε`,
+linear in `N` between. `N` is Lipschitz, because `N = |x - m| h(t)` with `h = 1/r` Lipschitz on `[-1, 1]`, and
+
+    |∇N|² = h² + (1 - t²)h'² = (r² + (1 - t²)r'²)/r⁴.
+
+On the ray with cosine `t` the cut-off lives on `r ≤ |x - m| ≤ r(1 + ε)`, of length `rε`. In polar coordinates, as `ε → 0`,
+
+    ∫ψ⁴|∇f| → ∫ r² ψ⁴ · √(r² + (1 - t²)r'²)/r² · r dω = ∫ ψ⁴ r √(r² + (1 - t²)r'²) dω,
+
+the area of the surface. So the capacity `C`, and with it the least enclosing area, is at most that area. The
+integral over the sphere is `2π` times the integral over `t ∈ [-1, 1]` (Archimedes). If all mutual distances are
+at most `M/80`, each hole is within `M/80` of the centre of mass (`AreaCollinear`).
+
 ## M5. A barrier for the Jang equation
 
 `v = f'/√(1 + f'²)` solves `∂ₛv = (1 - v²)κ + 2p/ρ - 2hv/ρ`. Where `v = 1`, the right side is

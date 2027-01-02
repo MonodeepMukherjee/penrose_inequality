@@ -35,6 +35,7 @@ audited with `#print axioms`.
 | M10″ | **Two holes, each with at least 20% of the total mass, with an egg-shaped surface**: a second, independent proof of the same bound as M10 | **sharp** | two holes, lighter one at least 20% of $M$ | [`EggHoles`](PenroseInequality/EggHoles.lean) `egg_holes_area`, `egg_holes_perimeter` |
 | M11 | **Any number of black holes at any distance, a better constant than M3′**; a source term in the conformal factor is allowed, which covers maximal conformally flat puncture data with $K \ne 0$ | $49/48 < 1.0209$ on $M$, **not sharp** | positive masses; source $\rho \ge 0$ bounded and integrable. That $K$ and the energy density give such a $\rho$ is on paper | [`AreaNearSharp`](PenroseInequality/AreaNearSharp.lean) `area_penrose_near_sharp`, `puncture_area_penrose_near_sharp` |
 | M12 | **Energy, momentum and area** of maximal conformally flat puncture data with $K \ne 0$ and total momentum $P$: $(2\sum\alpha_i)^2 + \lvert P\rvert^2 \le M^2$, and $\sqrt{A/16\pi} \le \tfrac{49}{48} M^{3/4}(M^2 - \theta\lvert P\rvert^2)^{1/8}$ with $\theta = 1 - (4/7)^6 > 0.965$ | **not sharp**; at most 1 on $M$ if $\lvert P\rvert \ge 0.4 M$ | as M11, $M$ the ADM energy; the constraints enter as two hypotheses (nonnegative energy density, no matter current off the punctures) | [`Momentum`](PenroseInequality/Momentum.lean) `bareMass_momentum_le`, [`AreaMomentum`](PenroseInequality/AreaMomentum.lean) `puncture_area_penrose_momentum` |
+| M13 | **Any number of very close black holes on a line**, any positive masses, $K = 0$ | **sharp** | holes on a line, within $M/80$ of their centre of mass (for example, all mutual distances at most $M/80$) | [`AreaCollinear`](PenroseInequality/AreaCollinear.lean) `area_penrose_collinear`, `area_penrose_collinear_diameter` |
 
 Start with [`verify/Headline.lean`](verify/Headline.lean), which restates the main theorems with
 every hypothesis visible. [docs/WRITEUP.md](docs/WRITEUP.md) has the proofs in ordinary mathematics.
@@ -49,7 +50,7 @@ M8 improves M3, and M11 improves M3′. M8″ improves M11 for holes within $0.2
 within $0.10 M$ of any point. They hold for the same $A$, with no hypothesis about it.
 
 **[docs/AREA_BOUNDS.md](docs/AREA_BOUNDS.md)** has the latest results in detail, with 14 figures in 8K, and the results that are
-so far on paper only. [docs/RESULTS.md](docs/RESULTS.md) covers M3, the constant 1.1453, M8, M8′, M8″, M11 and M12.
+so far on paper only. [docs/RESULTS.md](docs/RESULTS.md) covers M3, the constant 1.1453, M8, M8′, M8″, M11, M12 and M13.
 
 ![Modules and what they prove](docs/figures/proof_map.png)
 
@@ -151,7 +152,7 @@ by `scripts/verify_and_log.py`. The layout and scripts follow
 1. Close the gap between M11 (any distance, constant $49/48$) and M8 (sharp, distance at least
    $0.61 M$). Spheres centred at the punctures stop near $0.6075 M$ for two equal holes, so M8 is close to the
    limit of that method. For two equal holes the sharp bound is in Lean at every distance. On paper it is
-   done for clusters within $0.19 M$. M9 goes further for equal masses, and M10 settles two holes with mass
+   done for clusters within $0.19 M$; M13 puts in Lean the case of a line and distances up to $M/80$. M9 goes further for equal masses, and M10 settles two holes with mass
    ratio up to 4, and M10″ does so again with eggs from 20% of the mass. More unequal pairs, and three or more holes, at the remaining middle distances are open for
    these methods. Numerically, very unequal pairs need an egg-shaped surface, and at some distances two spheres.
 2. Put the cluster bound into Lean (M8″ comes within $O(\eta^4)$ of it; the rest needs a
