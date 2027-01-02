@@ -467,3 +467,69 @@ example {ι : Type*} [Fintype ι] [Nonempty ι] (α : ι → ℝ) (c : ι → E3
 /-! ### M6. The expansion behind the second variation -/
 
 #print axioms HarmonicMoments.throatArea_expansion
+
+/-! ### M13. Kerr horizon: the Penrose inequality with angular momentum is an equality
+
+The radius and the area of the horizon are definitions; that the Kerr metric has them is on paper. -/
+
+example (M a : ℝ) (ha : |a| ≤ M) :
+    8 * π * M * (M + √(M ^ 2 - a ^ 2)) = 4 * π * ((M + √(M ^ 2 - a ^ 2)) ^ 2 + a ^ 2) :=
+  kerrArea_eq ha
+
+example (M J A : ℝ) (hM : 0 < M) (hJ : |J| ≤ M ^ 2)
+    (hA : A = 8 * π * M * (M + √(M ^ 2 - (J / M) ^ 2))) :
+    M ^ 2 = A / (16 * π) + 4 * π * J ^ 2 / A ∧ (√(A / (16 * π)) < M ↔ J ≠ 0) := by
+  subst hA
+  exact ⟨kerr_penrose_equality_J hM hJ, kerr_penrose_lt_iff hM hJ⟩
+
+example (M J A : ℝ) (hM : 0 < M) (hA : 0 < A) (hAJ : 8 * π * |J| ≤ A) :
+    A / (16 * π) + 4 * π * J ^ 2 / A ≤ M ^ 2 ↔
+      |J| ≤ M ^ 2 ∧ A ≤ 8 * π * M * (M + √(M ^ 2 - (J / M) ^ 2)) :=
+  spin_bound_iff hM hA hAJ
+
+example (E p a : ℝ) (hp : |p| < E) (ha : |a| ≤ √(E ^ 2 - p ^ 2)) :
+    √(kerrArea √(E ^ 2 - p ^ 2) a / (16 * π)) ^ 8 ≤ E ^ 6 * (E ^ 2 - p ^ 2) ∧
+      E ^ 6 * (E ^ 2 - p ^ 2)
+        < (49 / 48) ^ 8 * (E ^ 6 * (E ^ 2 - (1 - (4 / 7) ^ 6) * p ^ 2)) :=
+  boosted_kerr_le_momentum_bound hp ha
+
+#print axioms kerrArea_eq
+#print axioms kerrArea_zero_eq_schwarzschild
+#print axioms kerr_penrose_equality
+#print axioms kerr_penrose_strict
+#print axioms kerr_penrose_lt_iff
+#print axioms spin_bound_iff
+#print axioms boosted_kerr_le_momentum_bound
+#print axioms momentumCeiling_le_extremal
+#print axioms Area.puncture_spin_bound_of_momentum
+
+/-! ### M14. One large black hole with light satellites: sharp below `0.61 M`
+
+`y` is the share of the mass that the satellites have together. -/
+
+example (m r : ℝ) (hm : 0 < m) (hr : 0 < r) (c : E3) :
+    16 * π * m ^ 2 ≤ conformalSphereArea (fun x => 1 + m / 2 / ‖x - c‖) c r :=
+  throat_le hm hr c
+
+example {ι : Type*} [Fintype ι] (α : ι → ℝ) (c : ι → E3) (hα : ∀ i, 0 < α i) (i₀ : ι) (y : ℝ)
+    (hy : α i₀ = (∑ k, α k) * (1 - y)) (hy1 : y ≤ 3 / 10)
+    (far : ∀ i j, i ≠ j →
+      (1 + 9 / 20 * √y - 3 / 25 * y) * ∑ k, α k ≤ dist (c i) (c j)) :
+    √((Area.leastEnclosingArea (fun x => 1 + ∑ i, α i / ‖x - c i‖) c).toReal / (16 * π))
+      ≤ 2 * ∑ i, α i :=
+  Area.area_penrose_satellites hα i₀ hy hy1 far
+
+/-! Two holes, the lighter one with at most 1/8 of the mass, at any distance: not sharp. -/
+
+example (α : Fin 2 → ℝ) (c : Fin 2 → E3) (hα : ∀ i, 0 < α i) (j : Fin 2)
+    (hj : α j ≤ 1 / 8 * ∑ k, α k) :
+    √((Area.leastEnclosingArea (fun x => 1 + ∑ i, α i / ‖x - c i‖) c).toReal / (16 * π))
+      ≤ (1 + α j / (∑ k, α k) / 6) * (2 * ∑ i, α i) :=
+  Area.area_penrose_light_companion hα j hj
+
+#print axioms throat_le
+#print axioms throat_eq_iff
+#print axioms Area.area_penrose_satellites
+#print axioms Area.area_penrose_satellites_near
+#print axioms Area.area_penrose_light_companion
+#print axioms Area.area_penrose_pair
