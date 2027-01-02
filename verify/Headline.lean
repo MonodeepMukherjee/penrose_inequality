@@ -144,6 +144,11 @@ example {ι : Type*} [Fintype ι] (α : ι → ℝ) (c : ι → E3) (hα : ∀ i
       ≤ leastEnclosingArea (fun x => 1 + ∑ i, α i / ‖x - c i‖) c :=
   sum_sq_le_leastEnclosingArea hα
 
+example {ι : Type*} [Fintype ι] [Nonempty ι] (α : ι → ℝ) (c : ι → E3) (hα : ∀ i, 0 < α i) :
+    √((leastEnclosingArea (fun x => 1 + ∑ i, α i / ‖x - c i‖) c).toReal / (16 * π))
+      ≤ √(27 * √7 / 64) * (2 * ∑ i, α i) :=
+  area_penrose_flux hα
+
 example (a : ℝ) (ha : 0 < a) (c : Fin 2 → E3) :
     ENNReal.ofReal (16 * π * (4 * a) ^ 2 *
       ((4 * a + dist (c 0) (c 1)) / (4 * a + 2 * dist (c 0) (c 1))))
@@ -152,6 +157,8 @@ example (a : ℝ) (ha : 0 < a) (c : Fin 2 → E3) :
 #print axioms leastEnclosingArea_le_capacity
 #print axioms area_penrose_closer
 #print axioms area_penrose_any_distance
+#print axioms area_penrose_flux
+#print axioms flux_constant_lt
 #print axioms area_sandwich
 #print axioms sum_sq_le_leastEnclosingArea
 #print axioms interaction_le_area

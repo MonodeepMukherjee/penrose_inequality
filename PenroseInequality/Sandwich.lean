@@ -9,6 +9,7 @@ public import PenroseInequality.Coarea
 public import PenroseInequality.LowerBound
 public import PenroseInequality.InteractionBound
 public import PenroseInequality.FarLimit
+public import PenroseInequality.FluxConstant
 
 /-!
 # Both bounds for the least enclosing area
@@ -20,12 +21,15 @@ area is left:
 
 * `area_penrose_closer`: `√(A / 16π) ≤ M` if all distances are at least `M / √2`;
 * `area_penrose_any_distance`: at any distance, with the constant `1.1453`;
+* `area_penrose_flux`: at any distance, with the constant `1.0566`;
 * `interaction_le_area`: a lower bound that depends on the distances, and contains
   `16π ∑ mᵢ² ≤ A`;
 * `leastEnclosingArea_single`: for one puncture `A = 16π M²`;
 * `tendsto_area_far`: `A → 16π ∑ mᵢ²` as all distances tend to infinity.
 
 These data have `K = 0`, where Bray's theorem gives the sharp upper bound at any distance.
+`A` is at most the area of the outermost horizon and may be smaller, so the upper bounds here do
+not bound the horizon area; Bray's theorem does.
 -/
 
 @[expose] public section
@@ -61,6 +65,12 @@ theorem area_penrose_any_distance [Nonempty ι] {α : ι → ℝ} {c : ι → E3
     penroseMass (leastEnclosingArea (brillLindquist α c) c).toReal
       ≤ √(18 / (128 * Real.log 2 - 75)) * (2 * ∑ i, α i) :=
   (penroseMass_area_le_capacity hα).trans (capacity_penrose_any_distance hα)
+
+/-- The bound at any distance, with a constant below `1.0566` (`flux_constant_lt`). -/
+theorem area_penrose_flux [Nonempty ι] {α : ι → ℝ} {c : ι → E3} (hα : ∀ i, 0 < α i) :
+    penroseMass (leastEnclosingArea (brillLindquist α c) c).toReal
+      ≤ √(27 * √7 / 64) * (2 * ∑ i, α i) :=
+  (penroseMass_area_le_capacity hα).trans (capacity_penrose_flux hα)
 
 /-- **Lower bound with interaction, for the least enclosing area**, at any distance. -/
 theorem interaction_le_area {α : ι → ℝ} (hα : ∀ i, 0 < α i) (c : ι → E3) :

@@ -22,6 +22,7 @@ public import PenroseInequality.FarLimit
 public import PenroseInequality.Perimeter
 public import PenroseInequality.Coarea
 public import PenroseInequality.LowerBound
+public import PenroseInequality.FluxConstant
 public import PenroseInequality.Sandwich
 public import PenroseInequality.SecondVariation
 public import PenroseInequality.SecondVariationExpansion
