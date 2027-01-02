@@ -2,7 +2,7 @@
 
     python3 scripts/figures8k/problem_status_map.py [--preview PATH]
 
-Statements come from the README; the M3, M3' and M6 lines follow Sandwich.lean, FluxConstant.lean and
+Statements come from the README; the M8, M11 and M6 lines follow EnclosingSphere.lean, AreaNearSharp.lean and
 SecondVariationExpansion.lean.
 Region sizes carry no meaning. The two constants are evaluated here from their closed forms.
 """
@@ -20,8 +20,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 BG, INK, INK2 = "#0b0e1a", "#f6f8ff", "#c3cbe6"
 GREEN, BLUE, AMBER, PINK, GOLD = "#19e68c", "#35b6ff", "#ff9a3c", "#ff4fa3", "#ffe14d"
 D_SHARP = .61                                            # M8: least distance / M
-C_ANY = np.sqrt(27 * np.sqrt(7) / 64)                 # M3': constant on M, FluxConstant.lean
-assert C_ANY < 1.0566
+C_ANY = 49 / 48                                       # M11: constant on M, AreaNearSharp.lean
 plt.rcParams.update({
     "font.family": ["Inter", "DejaVu Sans"], "mathtext.fontset": "custom",
     "mathtext.rm": "Inter", "mathtext.it": "Inter:italic", "mathtext.bf": "Inter:bold"})
@@ -81,8 +80,8 @@ def draw():
     pin(ax, 1.28, 5.03, "M8")
     txt(1.72, 5.03, rf"sharp, if pairwise distance is at least ${D_SHARP:.2f}\,M$",
         14.5)
-    pin(ax, 1.28, 4.55, "M3′")
-    txt(1.72, 4.55, rf"any distance, not sharp: factor below 1.0566 on $M$",
+    pin(ax, 1.28, 4.55, "M11")
+    txt(1.72, 4.55, r"any distance, not sharp: factor $49/48$ on $M$",
         14.5)
     region(ax, .8, 2.3, 6.7, 1.68, GREEN, .32, .46, 2)
     chip(ax, 1.1, 3.67, "PROVED, SHARP", GREEN)
@@ -130,8 +129,8 @@ def draw():
              "Lean, given the properties of spherical harmonics")):
         pin(ax, x, 1.22, p)
         txt(x + .42, 1.22, s, 13.5)
-    txt(.5, .5, "Schematic: region sizes carry no meaning. M8 and M3′ also follow from Bray’s "
-        "theorem. They are now stated for $A$ itself, the coarea step included (EnclosingSphere.lean, Sandwich.lean).\n"
+    txt(.5, .5, "Schematic: region sizes carry no meaning. M8 and M11 also follow from Bray’s "
+        "theorem. They are now stated for $A$ itself, the coarea step included (EnclosingSphere, AreaNearSharp).\n"
         "This repo does not prove the general spacetime inequality. $M$: ADM mass. "
         "$A$: least enclosing area (perimeter in the sense of De Giorgi). Status as of 2 January 2027.", 12.5, INK2)
     ax.set(xlim=(0, 16), ylim=(0, 9))

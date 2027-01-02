@@ -4,8 +4,8 @@
 
 Brill-Lindquist data, K = 0, a_1 = a_2 = M/4. Plotted: A / (16 pi M^2) against the distance d.
 Theorems: lower bound sum m_i^2 / M^2 = 1/2 (calibration); upper bound 1 (Bray 2001, any
-distance; elementary for d >= M/sqrt 2); elementary upper bound 27 sqrt 7 / 64 = 1.1162
-(PenroseInequality/FluxConstant.lean).
+distance; elementary for d >= M/sqrt 2); elementary upper bound (49/48)^2 = 1.0421
+(PenroseInequality/AreaNearSharp.lean).
 Numerics: the curve. It is the smaller area of two kinds of axisymmetric star-shaped surfaces,
 found by the solver of scripts/make_figures.py, so it is an upper bound for A, not a proof.
 """
@@ -27,7 +27,7 @@ from PIL import Image
 
 BG, INK, INK2 = "#0b0e1a", "#f4f6ff", "#b9c1dc"
 CYAN, PINK, YEL, RED, GREEN = "#1fc8f5", "#ff4fa3", "#ffd23f", "#ff6b4a", "#3ddc84"
-K = 27 * np.sqrt(7) / 64                         # 1.1162
+K = (49 / 48)**2                                 # 1.0421
 LOW = (2 * .5**2) / (2 * .5)**2                  # sum m_i^2 / M^2 for m_1 = m_2 = M/2
 TH = .61                                                 # CloserStill: least d / M
 XL, YL = (.1, 10), (.40, 1.36)
@@ -102,13 +102,13 @@ def main():
 
     def t(x, y, s, size=17, c=INK, **kw):
         ax.text(x, y, s, size=size, color=c, zorder=9, **{"va": "center", **kw})
-    t(9.7, K + .042, f"Elementary proof in Lean, any distance:  A ≤ {np.ceil(K * 1e4) / 1e4:.4f} · 16πM²", 19, weight="bold",
+    t(9.7, K + .036, f"Elementary proof in Lean, any distance:  A ≤ {np.ceil(K * 1e4) / 1e4:.4f} · 16πM²", 19, weight="bold",
       ha="right")
-    t(9.7, 1.055, "Ceiling, every distance (Bray 2001):  A ≤ 16πM²", 20, weight="bold", ha="right")
+    t(9.7, .962, "Ceiling, every distance (Bray 2001):  A ≤ 16πM²", 20, weight="bold", ha="right")
     t(9.7, LOW - .048, "Floor:  A ≥ 16π(m₁² + m₂²) = ½ · 16πM²", 21, weight="bold",
       ha="right")
     t(.104, LOW - .048, "Theorem at every distance (Lean: LowerBound.lean)", 16, INK2)
-    t(.104, 1.06, "gap to Bray's theorem, general masses", 17)
+    t(.104, K + .036, "gap to Bray's theorem, general masses", 17)
     t(TH * 1.05, 1.275, "Any masses, any number of holes: our Lean proof reaches\nthe ceiling from d = 0.61 M on. Two equal holes: at every d",
       17.5, linespacing=1.35)
     t(.104, .925, "one common surface", 18, weight="bold")
@@ -116,7 +116,7 @@ def main():
     ax.annotate(f"switch at d ≈ {cross:.3f} M\nA ≈ {Ac:.3f} · 16πM²", (cross, Ac),
                 xytext=(.4, .775), size=16.5, color=INK, ha="center", va="center", zorder=9,
                 linespacing=1.35, arrowprops=dict(arrowstyle="-", color=INK, lw=1.6, shrinkB=9))
-    t(9.7, .945, "Allowed band", 21, weight="bold", ha="right")
+    t(9.7, .875, "Allowed band", 21, weight="bold", ha="right")
 
     # cross-sections of computed surfaces, all at one scale
     u = .052                                     # figure width per unit of length M

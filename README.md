@@ -31,6 +31,9 @@ audited with `#print axioms`.
 | M8″ | Any number of black holes, all within $\eta M/2$ of their **centre of mass**, $\eta < 1$. Example: all mutual distances at most $M/4$ | $1 + O(\eta^4)$ on $M$; $1.0147$ in the example | positive masses only | [`CentredSphere`](PenroseInequality/CentredSphere.lean) `area_penrose_centred`, `area_penrose_diameter` |
 | M9 | **M8 for $n \ge 3$ equal black holes, at smaller distances** | sharp | equal masses, distance at least $\frac{M}{2n}\sqrt{(1+\sqrt n)^2 + \frac1n}$: $0.466 M$ for three, $0.381 M$ for four | [`EqualHoles`](PenroseInequality/EqualHoles.lean) `area_penrose_equal` |
 | M10 | **Two unequal black holes at any distance**, $K = 0$ | sharp | two holes, neither mass parameter more than four times the other | [`TwoUnequal`](PenroseInequality/TwoUnequal.lean) (up to twice), [`TwoUnequalFour`](PenroseInequality/TwoUnequalFour.lean) `area_penrose_two_unequal_four` |
+| M10′ | **A separate proof of M10 for a smaller range**: each hole has at least 30% of the total mass (mass ratio up to 7:3) | **sharp** | two holes, lighter one at least 30% of $M$ | [`UnequalHoles`](PenroseInequality/UnequalHoles.lean) `unequal_holes_area`, `unequal_holes_perimeter` |
+| M11 | **Any number of black holes at any distance, a better constant than M3′**; a source term in the conformal factor is allowed, which covers maximal conformally flat puncture data with $K \ne 0$ | $49/48 < 1.0209$ on $M$, **not sharp** | positive masses; source $\rho \ge 0$ bounded and integrable. That $K$ and the energy density give such a $\rho$ is on paper | [`AreaNearSharp`](PenroseInequality/AreaNearSharp.lean) `area_penrose_near_sharp`, `puncture_area_penrose_near_sharp` |
+| M12 | **Energy, momentum and area** of maximal conformally flat puncture data with $K \ne 0$ and total momentum $P$: $(2\sum\alpha_i)^2 + \lvert P\rvert^2 \le M^2$, and $\sqrt{A/16\pi} \le \tfrac{49}{48} M^{3/4}(M^2 - \theta\lvert P\rvert^2)^{1/8}$ with $\theta = 1 - (4/7)^6 > 0.965$ | **not sharp**; at most 1 on $M$ if $\lvert P\rvert \ge 0.4 M$ | as M11, $M$ the ADM energy; the constraints enter as two hypotheses (nonnegative energy density, no matter current off the punctures) | [`Momentum`](PenroseInequality/Momentum.lean) `bareMass_momentum_le`, [`AreaMomentum`](PenroseInequality/AreaMomentum.lean) `puncture_area_penrose_momentum` |
 
 Start with [`verify/Headline.lean`](verify/Headline.lean), which restates the main theorems with
 every hypothesis visible. [docs/WRITEUP.md](docs/WRITEUP.md) has the proofs in ordinary mathematics.
@@ -41,11 +44,11 @@ distance at least $\tfrac32 M$ ([`BrillLindquist`](PenroseInequality/BrillLindqu
 ([`AnyDistance`](PenroseInequality/AnyDistance.lean)) and $1.1453$
 ([`SharperConstant`](PenroseInequality/SharperConstant.lean)) at any distance.
 
-M8 improves M3. M8″ improves M3′ for holes within $0.31 M$ of their centre of mass, and M8′ for holes within $0.17 M$
-of any point. They hold for the same $A$, with no hypothesis about it.
+M8 improves M3, and M11 improves M3′. M8″ improves M11 for holes within $0.26 M$ of their centre of mass, and M8′ for holes
+within $0.10 M$ of any point. They hold for the same $A$, with no hypothesis about it.
 
 **[docs/AREA_BOUNDS.md](docs/AREA_BOUNDS.md)** has the latest results in detail, with 14 figures in 8K, and the results that are
-so far on paper only. [docs/RESULTS.md](docs/RESULTS.md) covers M3, the constant 1.1453, M8, M8′ and M8″.
+so far on paper only. [docs/RESULTS.md](docs/RESULTS.md) covers M3, the constant 1.1453, M8, M8′, M8″, M11 and M12.
 
 ![Modules and what they prove](docs/figures/proof_map.png)
 
@@ -56,6 +59,10 @@ Lean theorems, for any number of holes and any positive masses. Curves are numer
 
 ### What the formal statements do not cover
 
+- **M12** assumes `|Ā|² ≤ 8ρψ⁷` and the momentum constraint in weak form, which also defines `P`. That puncture
+  data satisfy them, and that `P` is the ADM momentum, is on paper. These data have nonnegative scalar curvature, so
+  Bray's theorem covers them and gives the bound by $M$ with constant 1. M12 is stronger than that for $\lvert P\rvert \ge 0.4 M$, but
+  weaker than the conjectured bound by $\sqrt{M^2 - \lvert P\rvert^2}$.
 - **M1** defines $\mu$ and $J$ by the constraint equations written in spherical symmetry. Their
   derivation from a general metric is not formalized, because Mathlib has no scalar curvature.
 - **The area `A` in M3, M3′ and M8 to M10** is the least area of a surface enclosing all the punctures. Holes close
@@ -68,6 +75,9 @@ Lean theorems, for any number of holes and any positive masses. Curves are numer
 - **M7** concerns symmetric spheres only: "outermost" means outermost among them.
 - **Two equal holes** closer than $M/\sqrt2$: one ellipsoid around both has area below $16\pi M^2$. The proof
   ends in polynomial inequalities, which a checker proved correct in Lean settles inside the kernel.
+- **Two holes of comparable mass** closer than $0.61 M$: the same, with an ellipsoid about the centre of mass, or for
+  mass ratios from 2 to 4 a less symmetric surface. The ratio 4 is a limit of this proof, not of the inequality. Two
+  holes with a lighter partner than 20% of the mass, closer than $0.61 M$, are not covered by a sharp bound in Lean.
 - M3 and M8 are special cases of Bray's theorem, which is stronger than M3′, M8′ and M8″ as well. Their value here is
   short, elementary, checked proofs.
 
@@ -107,6 +117,8 @@ Each script takes from seconds to about two minutes, and fails if its check fail
 | [`two_holes.py`](scripts/two_holes.py) | The ellipsoid around two equal holes has area below $16\pi M^2$ up to $d = M/\sqrt2$. Round spheres and confocal ellipsoids around both holes do not |
 | [`two_unequal_holes.py`](scripts/two_unequal_holes.py) | The ellipsoid of M10, recomputed from the surface for 400 pairs: area below $16\pi M^2$ every time. For mass ratios above about 7:3 the best ellipsoid fails at middle distances |
 | [`surface_cells.py`](scripts/surface_cells.py) | The surfaces of M10 for mass ratios 2 to 4, read from the Lean files: area recomputed for 1,200 pairs, below $16\pi M^2$ every time, and the polynomial bounds tested at 600,000 random points |
+| [`unequal_hole_surfaces.py`](scripts/unequal_hole_surfaces.py) | Two unequal holes closer than $0.61 M$: one ellipsoid is enough at every distance if the lighter hole has at least about 26% of the mass, and fails below that. An egg-shaped surface or two spheres worked in all 121 cases |
+| [`unequal_holes_certificate.py`](scripts/unequal_holes_certificate.py) | The surface and polynomial tables used in Lean for two holes of comparable mass, recomputed on a grid: every bound holds |
 | [`centred_sphere.py`](scripts/centred_sphere.py) | The sphere of M8″ around 4,000 random clusters of 2 to 6 holes: area within the bound proved in Lean |
 | [`test_function_lp.py`](scripts/test_function_lp.py) | The integral behind the constant 1.1453 stays below its bound for 54 configurations of 2 to 10 holes. A linear program puts the best constant of this method between 1.138 and 1.139 (an estimate) |
 | [`optimal_surfaces.py`](scripts/optimal_surfaces.py) | Non-spherical surfaces (multipole, Cassini, level sets of $\psi$) around 2 to 6 holes, mostly closer than $M/\sqrt2$: in all 429 cases one has area at most $16\pi M^2$, up to rounding. Round spheres need a constant up to 1.0137 for two holes |
@@ -133,13 +145,13 @@ by `scripts/verify_and_log.py`. The layout and scripts follow
 
 ## Next steps
 
-1. Close the gap between M3′ (any distance, constant 1.0566) and M8 (sharp, distance at least
+1. Close the gap between M11 (any distance, constant $49/48$) and M8 (sharp, distance at least
    $0.61 M$). Spheres centred at the punctures stop near $0.6075 M$ for two equal holes, so M8 is close to the
    limit of that method. For two equal holes the sharp bound is in Lean at every distance. On paper it is
    done for clusters within $0.19 M$. M9 goes further for equal masses, and M10 settles two holes with mass
    ratio up to 4. More unequal pairs, and three or more holes, at the remaining middle distances are open for
-   these methods.
-2. Put the cluster bound into Lean (M8″ comes within $O(\eta^4)$ of it; the rest needs a deformed sphere), and the constant $49/48$. The last needs the
-   isoperimetric inequality.
+   these methods. Numerically, very unequal pairs need an egg-shaped surface, and at some distances two spheres.
+2. Put the cluster bound into Lean (M8″ comes within $O(\eta^4)$ of it; the rest needs a
+   deformed sphere).
 3. State the general conjecture in Lean. This needs scalar curvature, ADM limits and
    enclosing cuts on a manifold.

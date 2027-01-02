@@ -286,6 +286,23 @@ example (α : ℝ) (hα : 0 < α) (c : Fin 2 → E3) :
 #print axioms two_holes_perimeter
 #print axioms two_holes_capacity
 
+/-! ### Two black holes, each with at least 30% of the mass: sharp at every distance -/
+
+example (α : Fin 2 → ℝ) (hα : ∀ i, 0 < α i) (share : ∀ i, 3 / 10 * ∑ k, α k ≤ α i)
+    (c : Fin 2 → E3) :
+    √((Area.leastEnclosingArea (fun x => 1 + ∑ i, α i / ‖x - c i‖) c).toReal / (16 * π))
+      ≤ 2 * ∑ i, α i :=
+  Area.unequal_holes_area hα share c
+
+example (α : Fin 2 → ℝ) (hα : ∀ i, 0 < α i) (share : ∀ i, 3 / 10 * ∑ k, α k ≤ α i)
+    (c : Fin 2 → E3) :
+    √((enclosingPerimeter (fun x => 1 + ∑ i, α i / ‖x - c i‖) c).toReal / (16 * π))
+      ≤ 2 * ∑ i, α i :=
+  unequal_holes_perimeter hα share c
+#print axioms Area.unequal_holes_area
+#print axioms unequal_holes_perimeter
+#print axioms unequal_holes_capacity
+
 /-! ### M4. From one component to `n`: the constant `1 / √n` -/
 
 #print axioms penroseMass_sum_le_sqrt_card
@@ -393,6 +410,64 @@ example {ι : Type*} [Fintype ι] (a : ℝ) (ha : 0 < a) (c : ι → E3)
 #print axioms area_penrose_equal
 #print axioms perimeter_penrose_equal
 #print axioms equalDistance_three_lt
+
+/-! ### M11. Any number of black holes at any distance, constant `49 / 48`
+
+Not sharp. In the second statement `ρ = -Δψ ≥ 0` is the source in the Hamiltonian constraint of
+maximal conformally flat data with `K ≠ 0`; that equation is on paper only. -/
+
+example {ι : Type*} [Fintype ι] [Nonempty ι] (α : ι → ℝ) (c : ι → E3) (hα : ∀ i, 0 < α i) :
+    √((Area.leastEnclosingArea (fun x => 1 + ∑ i, α i / ‖x - c i‖) c).toReal / (16 * π))
+      ≤ 49 / 48 * (2 * ∑ i, α i) :=
+  Area.area_penrose_near_sharp hα
+
+example {ι : Type*} [Fintype ι] [Nonempty ι] (α : ι → ℝ) (c : ι → E3) (ρ : E3 → ℝ) (B M : ℝ)
+    (hα : ∀ i, 0 < α i) (h0 : ∀ y, 0 ≤ ρ y) (hB : ∀ y, ρ y ≤ B)
+    (hi : MeasureTheory.Integrable ρ)
+    (adm : Tendsto (fun x => 2 * ‖x‖ * ((1 + ∑ i, α i / ‖x - c i‖
+      + (4 * π)⁻¹ * ∫ y, ρ y / ‖x - y‖) - 1)) (Bornology.cobounded E3) (𝓝 M)) :
+    √((Area.leastEnclosingArea (fun x => 1 + ∑ i, α i / ‖x - c i‖
+      + (4 * π)⁻¹ * ∫ y, ρ y / ‖x - y‖) c).toReal / (16 * π)) ≤ 49 / 48 * M :=
+  Area.puncture_area_penrose_near_sharp hα h0 hB hi adm
+
+#print axioms Area.area_penrose_near_sharp
+#print axioms Area.puncture_area_penrose_near_sharp
+#print axioms Area.puncture_area_ne_top
+#print axioms perimeter_penrose_near_sharp
+#print axioms capacity_penrose_near_sharp
+#print axioms volume_superlevel_le
+#print axioms isoperimetric_fun
+#print axioms BrunnMinkowski3D.brunnMinkowski3D
+
+/-! ### M12. Energy, momentum, bare mass and area, `K ≠ 0`
+
+`hH` is the Hamiltonian constraint with nonnegative energy density, `hP` the weak momentum
+constraint, which defines `P`. Both are hypotheses; that the data give them is on paper only. -/
+
+example {ι : Type*} [Fintype ι] [Nonempty ι] (α : ι → ℝ) (c : ι → E3) (ρ : E3 → ℝ) (B M : ℝ)
+    (hα : ∀ i, 0 < α i) (h0 : ∀ y, 0 ≤ ρ y) (hB : ∀ y, ρ y ≤ B)
+    (hi : MeasureTheory.Integrable ρ)
+    (Ab : E3 → Matrix (Fin 3) (Fin 3) ℝ) (P : E3)
+    (hsym : ∀ x, (Ab x).IsSymm) (htr : ∀ x, (Ab x).trace = 0)
+    (hH : ∀ x, (∀ i, x ≠ c i) →
+      ∑ i, ∑ j, Ab x i j ^ 2 ≤ 8 * ρ x * punctureFactor α c ρ x ^ 7)
+    (hP : ∀ f : E3 → ℝ, ContDiff ℝ 1 f → HasCompactSupport f →
+      (∀ i, ∀ᶠ x in 𝓝 (c i), f x = 1) → ∀ e : E3,
+      ∫ x, ∑ i, ∑ j, Ab x i j * fderiv ℝ f x (EuclideanSpace.single i 1) * e j
+        = -(8 * π * ∑ j, P j * e j))
+    (adm : HasConformalMass (punctureFactor α c ρ) M) :
+    (2 * ∑ i, α i) ^ 2 + ‖P‖ ^ 2 ≤ M ^ 2 ∧
+    √((Area.leastEnclosingArea (punctureFactor α c ρ) c).toReal / (16 * π)) ^ 8
+      ≤ (49 / 48) ^ 8 * (M ^ 6 * (M ^ 2 - (1 - (4 / 7) ^ 6) * ‖P‖ ^ 2)) ∧
+    (2 / 5 * M ≤ ‖P‖ →
+      √((Area.leastEnclosingArea (punctureFactor α c ρ) c).toReal / (16 * π)) ≤ M) :=
+  ⟨bareMass_momentum_le hα h0 hB hi hsym htr hH hP adm,
+    Area.puncture_area_penrose_momentum hα h0 hB hi hsym htr hH hP adm,
+    Area.puncture_area_penrose_of_momentum hα h0 hB hi hsym htr hH hP adm⟩
+
+#print axioms bareMass_momentum_le
+#print axioms Area.puncture_area_penrose_momentum
+#print axioms Area.puncture_area_penrose_of_momentum
 
 /-! ### Spherical symmetry, `K ≠ 0` allowed: outermost horizon, charge, `Λ`, dimension `n` -/
 

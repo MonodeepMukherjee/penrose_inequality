@@ -142,6 +142,77 @@ Take `w = (u - 1/2)₊ (1 + u)⁻⁸` for `u ≤ T`. By Jensen `(u - 1/2)₊ ≤
 
 Lean uses `2ab ≤ a² + b²` under the integral in place of Cauchy–Schwarz (`FluxConstant`).
 
+## M11. Constant 49/48 at any distance, source allowed
+
+**Data.** `ψ = 1 + Σ αᵢ/|x - cᵢ| + (1/4π)∫ρ(y)/|x - y| dy`. For maximal data `g = ψ⁴δ`, `K = ψ⁻²Ā`, the
+Hamiltonian constraint is `-Δψ = ρ = |Ā|²ψ⁻⁷/8 + 2πEψ⁵`, so `E ≥ 0` gives `ρ ≥ 0` (on paper). Only
+`0 ≤ ρ ≤ B` and `∫ρ < ∞` are used. Let `μ = Σ αᵢδ_{cᵢ} + ρ dx/4π`, of mass `S`. Then `M ≥ 2S`. For `ρ = 0`
+these are Brill–Lindquist data.
+
+**Smoothing.** `u(x) = ∫ dμ(y)/√(|x - y|² + d²)` is `C¹`, tends to 0 at infinity, and
+`-Δu = ∫ 3d²(|x - y|² + d²)^(-5/2) dμ(y) ≥ 0` has total integral `4πS`. Where `u < b`, `ψ ≤ (1 + ε)(1 + u)`
+once `d` is small. So it is enough to estimate with `1 + u`.
+
+**1. Flux.** For `C¹` `f` with compact support and `f ≤ 1`, integration by parts gives `∫∇f·∇u ≤ 4πS`.
+
+**2. Basic estimate.** Let `f = ∫ₐᵘ g`, with `g ≥ 0` of integral 1 supported in `[a, b]`, and `W²g ≤ C`. By 1 and
+Cauchy–Schwarz, with `V(s) = |{u ≥ s}|`,
+
+    (∫ W(u)|∇f|)² ≤ ∫ g(u)|∇u|² · ∫ W(u)²g(u) ≤ 4πS · C · (V(a) - V(b)).
+
+**3. Isoperimetric inequality for functions.** For `0 ≤ f ≤ 1`, `3β|{f = 1}|^(2/3) ≤ ∫|∇f|`, `β³ = 4π/3`.
+Compare `f` with its supremum over balls of radius `h`; Brunn–Minkowski bounds the superlevel sets of
+the supremum from below, and `h → 0`. No surface area is used.
+
+**4. Sharp volume bound.** With `W = 1`, `g` close to `1/(t - s)` on `[s, t]`, 2 and 3 give
+
+    9β² V(t)^(4/3) (t - s) ≤ 4πS (V(s) - V(t)).
+
+So `V^(-1/3)` grows at rate at least `1/(βS)`, and `V(a) ≤ (4π/3)(S/a)³`, with equality for one hole.
+
+**5. Conclusion.** Take `W = (1 + z)⁴` and `g` close to `(1 + z)⁻⁸/I` on `z ≥ a`, `I = (1 + a)⁻⁷/7`. Then
+
+    C² ≤ 4πS · 7(1 + a)⁷ · (4π/3)(S/a)³,   C the infimum of ∫ψ⁴|∇f|.
+
+The best level is `a = 3/4`, and `C ≤ (49/48)² · 64πS² ≤ (49/48)² · 16πM²`. By the coarea step below the
+least enclosing area is at most `C`. Lean: `NearSharp`, `Punctures`, `AreaNearSharp`.
+
+**Why it is not sharp.** For one hole the same `f` gives `1.0370 · 64πS²` numerically, so most of the loss
+is in the choice of `f`, which is a function of `ψ`.
+
+## M12. Energy, momentum and area
+
+Maximal data `(ψ⁴δ, ψ⁻²Ā)` with `ψ = 1 + u` as in M11. The Hamiltonian constraint with energy density `≥ 0` gives
+`|Ā|² ≤ 8ρψ⁷`. Without matter current `div Ā = 0` off the punctures, so for `f` with compact support and
+`f = 1` near them, `∫ Ā(∇f, e) = -8π⟨P, e⟩`. Lean takes both as hypotheses.
+
+Let `N(t) = Σαᵢ + (1/4π)∫_{u > t} ρ`. It decreases from at most `S` to `Σαᵢ`. Fix `0 < a < b` and take
+`f = ∫ₐᵘ g` with `g ≥ 0` supported in `[a, b]`, `∫g = 1`.
+
+1. A trace-free symmetric 3×3 matrix satisfies `|Ān|² ≤ (2/3)|Ā|²`. By Cauchy–Schwarz,
+   `64π²|P|² ≤ (2/3) · ∫_{a<u<b}|Ā|²ψ⁻⁷ · ∫ g(u)²ψ⁷|∇u|²`.
+2. The first integral is at most `32π(N(a) - N(b))`.
+3. The flux of `∇u` counts only the mass above level `a`, so the second is at most `4πN(a) · max g(1+z)⁷`.
+4. With `g` close to a multiple of `(1+z)⁻⁷`,
+
+       |P|² ((1+a)⁻⁶ - (1+b)⁻⁶) ≤ 8 N(a)(N(a) - N(b)).
+
+5. Cut `[0, t]` into thin bands. Each lowers `N²` by at least `(|P|²/4)·Δ(-(1+z)⁻⁶)` up to a second-order error, so
+
+       4N(t)² + |P|²(1 - (1+t)⁻⁶) ≤ 4S² ≤ M².
+
+As `t → ∞`, `(2Σαᵢ)² + |P|² ≤ M²`. In particular `M > |P|`.
+
+**Area.** In step 5 of M11, bound the flux by `4πN(3/4)` instead of `4πS`. Then
+`C² ≤ (49/48)⁴(64π)² S³ N(3/4)`. Since `4N(3/4)² ≤ M² - θ|P|²` with `θ = 1 - (4/7)⁶`,
+
+    (A/16π)⁴ ≤ (C/16π)⁴ ≤ (49/48)⁸ M⁶ (M² - θ|P|²).
+
+For `|P| ≥ 0.4 M` the right side is at most `M⁸`, because `(49/48)⁸(1 - 0.16θ) < 1`.
+
+In Lean, `u` is replaced by the smoothed potential of M11. Step 3 then needs that smoothing changes `ρ` little in `L¹`
+(`Smear`). Lean: `Momentum`, `MomentumArea`, `AreaMomentum`.
+
 ## One area for M3 and M3′
 
 Let `C` be the infimum of `∫ ψ⁴|∇f|` over Lipschitz `f` with compact support and `f = 1` near the punctures. In
@@ -235,6 +306,33 @@ variable is divided out first.
 square by taking each tail at its worst, and halves the square where that is not enough. Lean proves that a
 positive answer implies the inequality, and the kernel runs it (about 40 s, no extra axioms).
 
+## Two holes of comparable mass at every distance
+
+Let the lighter hole have a share `q` of the mass, `3/10 ≤ q ≤ 1/2`, and let `S = M/2`, `d = 2Sa`. For `d ≥ 0.61 M` use
+M8. Otherwise `a ≤ 61/100`, and one ellipsoid has area at most `16πM² = 64πS²`. Its centre is the centre of mass, so the holes
+lie at `Sb` and `-Sb'` on the axis, `b = 2a(1-q)`, `b' = 2aq`. With `e = bb'` its half-axes are `SP` along the axis
+and `SB` across it, `P = 1 + 18e/25`, `B = 1 - 9e/25`. All of this is in Lean.
+
+As for equal holes, the area is the integral over the unit sphere of `S²G(t)ψ⁴`, where `t = ω·e` and
+
+    G = B√(P²(1-t²) + B²t²),     r_β² = B²(1-t²) + (Pt-β)²,     ψ = 1 + q/r_b + (1-q)/r_{-b'}.
+
+Put `a = 61u/100`, `1 - 2q = 2v/5`, with `u, v ∈ [0, 1]`. Lean proves, for all such `u, v` and `|t| ≤ 1`:
+
+1. `1/r_b` and `1/r_{-b'}` are at most explicit polynomials in `(ut, u², v)`, and `G` is at most a polynomial;
+2. the mean over the sphere of the resulting bound for `Gψ⁴` is at most 16. This mean is a polynomial in `u, v`.
+
+**The checker.** These are three-variable polynomials of degree up to 52, with too many coefficients to expand
+one by one. `PolyCheck3.lean` maps the box to the positive octant by `x = X/(1+X)`, and evaluates the cleared
+numerator once at three large powers of two. If the coefficients are known to be small enough, they are
+the digits of that one integer, and a single bitwise "and" shows that none is negative. Where that fails, the
+box is halved. The sphere mean is read off from the digits in the same way. Lean proves that a positive
+answer implies the inequality, and the kernel runs all 11 checks in about 20 s, with no extra axioms.
+
+The polynomials come from a linear program; the proof only uses the inequalities. The share 30% is where this was
+done. Below about 26% no ellipsoid works at all distances (numerically).
+`TwoUnequalFour.lean` goes down to 20% with egg-shaped surfaces: see [AREA_BOUNDS.md](AREA_BOUNDS.md#4-two-unequal-holes).
+
 ## M8. Distance 0.61 M is enough
 
 Same notation, all distances at least `D S` with `D = 1.22`, so `0.61 M`. All of this section is in Lean.
@@ -276,8 +374,8 @@ punctures inside, applies with `A = 1`, `b = S`, `e = 1/r` and `q = 1/(r² - δ�
     A ≤ 64π(S² + δ²) = (1 + δ²/S²) · 16πM².
 
 **Two holes at any distance.** If `d ≥ 1.22 S`, M8 gives the constant 1. Otherwise both are within `0.61 S` of
-the midpoint, and `r = 1.4 S` gives `√(A/16π) ≤ 1.0773 M`. The constant 1.0566 of M3′ is better and holds
-for any number of holes; this proof only needs spheres. The bound `√(1 + δ²/S²)` beats 1.0566 for `δ ≤ 0.17 M`.
+the midpoint, and `r = 1.4 S` gives `√(A/16π) ≤ 1.0773 M`. The constant 49/48 of M11 is better and holds
+for any number of holes; this proof only needs spheres. The bound `√(1 + δ²/S²)` beats 49/48 for `δ ≤ 0.10 M`.
 
 **What limits it.** For three or more holes the two cases do not cover everything: two may be close and the
 third far away. For two holes the loss is mostly in Jensen's inequality: numerically the best round

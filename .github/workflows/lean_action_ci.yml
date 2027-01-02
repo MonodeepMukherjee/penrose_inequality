@@ -26,7 +26,8 @@ jobs:
       - run: pip install -r requirements.txt && mkdir -p logs
       - run: |
           for s in second_variation spherical_adversary brill_lindquist_search bowen_york_spin \
-            closer_holes test_function_lp optimal_surfaces two_holes centred_sphere
+            closer_holes test_function_lp optimal_surfaces two_holes centred_sphere near_sharp \
+            unequal_hole_surfaces unequal_holes_certificate boosted_puncture
           do python3 scripts/$s.py; done
 
   area-numerics:
