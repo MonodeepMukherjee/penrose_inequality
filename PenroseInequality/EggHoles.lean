@@ -13,7 +13,8 @@ public import PenroseInequality.EggFar
 
 * `egg_holes_capacity`: `√(C / 16π) ≤ M` for two Brill–Lindquist holes at any distance, when
   each has at least 20% of the total mass;
-* `egg_holes_perimeter`, `Area.egg_holes_area`: the same for the least enclosing perimeter and area.
+* `egg_holes_perimeter`, `Area.egg_holes_area`: the same for the least enclosing perimeter and
+  area.
 
 From 30% on this is `unequal_holes_capacity`, and from distance `61 M / 100` on it is
 `capacity_penrose_separation`. In the remaining cases one egg-shaped surface around both holes
