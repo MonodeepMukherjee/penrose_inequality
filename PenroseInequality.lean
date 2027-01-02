@@ -10,4 +10,5 @@ public import PenroseInequality.AnyDistance
 public import PenroseInequality.SharperConstant
 public import PenroseInequality.Capacity
 public import PenroseInequality.CapacityLower
+public import PenroseInequality.CapacityInteraction
 public import PenroseInequality.SecondVariation
