@@ -42,6 +42,6 @@ jobs:
           - two_hole_certificate small_diameter_certificate interval_two_holes
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -r requirements.txt sympy mpmath
+      - run: pip install -r requirements.txt sympy mpmath contourpy
       - run: |
           for s in ${{ matrix.scripts }}; do python3 scripts/$s.py; done
