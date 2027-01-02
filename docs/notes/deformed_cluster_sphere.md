@@ -444,3 +444,23 @@ ratio of error to the new bound is `1.7e−4`. So the bound is still about 6000 
 Sharper constants would need `L²` estimates on the products, using the exact norms
 `‖w_l‖₂`, which I have not done. I stopped here because further gains are of the same kind as the
 ones above, and the remaining gap is not an error in the derivation.
+
+## 18. L² estimates for the cubic terms
+
+With `‖w_l‖₂² ≤ (4π/(2l+1)) η^{2l}` (addition theorem and `|P_l| ≤ 1`), set
+`‖f‖₂² ≤ ∑_{l∈S} t_l² (4π/(2l+1)) η^{2l}`, `‖w‖₂² ≤ ∑_{l≥2} (4π/(2l+1)) η^{2l}`, and
+`‖v‖₂ ≤ ‖w‖₂ + √(4π) ρ`. Then, with `‖f‖_∞ ≤ F₀` and `q ≤ Gq²`:
+
+* `∫f³ ≤ F₀ ‖f‖₂²`, `∫f²v ≤ F₀ ‖f‖₂ ‖v‖₂`, `∫fv² ≤ F₀ ‖v‖₂²`;
+* `∫fq ≤ Gq² √(4π) ‖f‖₂`, `∫qv ≤ Gq² √(4π) ‖v‖₂`, `∫v³ ≤ V ‖v‖₂²`.
+
+The cubic contribution to `R` is `(1/8π) ×` the sum of these, with the multiplicities `1, 1, 2, 3, 2, 1`
+from §7. The `∫v`, `∫fv` and `∫v²` pieces are as in §17.
+
+**Result.** At `η = 0.1`, 60 random clusters, `t = (5/7, 7/13)`: the bound is about **20.1 η⁶** (was
+28.9 with sup norms, and 70 before §17). The largest `|error| / η⁶` is `0.0047`, and the largest
+ratio of error to bound is `2.4e−4`.
+
+**Remaining slack.** The `∫v` remainder still uses the sup bound `M_k(F₀)` on `Δ_k`, and the `∫fv`, `∫v²`
+pieces use the sup bound `ρ` on `r`. These are now the dominant terms. Replacing them would need
+`L²` bounds on `Δ_k` and `r`, which is the next tightening if it is needed.
