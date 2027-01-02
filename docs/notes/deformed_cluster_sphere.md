@@ -170,3 +170,29 @@ reproduce §3: `8f²`, `−80 f w₂` after `v ≈ w₂(1 − 3f)`, and `24 w₂
 and a bound on `∫(v − w)`, which is `O(η⁴)` because `v` depends on `f`. Those estimates have not
 been written or checked, so this section gives the structure of the remainder, not a bound with
 a constant.
+
+## 8. Pointwise facts for the deformed sphere (proved on paper, checked numerically)
+
+Notation: `pᵢ = αᵢ/S` (so `∑ pᵢ = 1`), `hᵢ = |cᵢ|/S`, `η = max hᵢ`, `ĉᵢ = cᵢ/|cᵢ|`.
+
+* **Exact `l = 2` part.** For each `l`, `P_l(n·ĉᵢ)` is a degree-`l` spherical harmonic, and the
+  degree-`l` part of `w` is `∑ᵢ pᵢ hᵢ^l P_l(n·ĉᵢ)`. Hence
+  `w₂ = ∑ᵢ pᵢ hᵢ² P₂(n·ĉᵢ)` exactly.
+* **Pointwise bounds.** `|P₂| ≤ 1` gives `|w₂| ≤ ∑ pᵢ hᵢ² ≤ η²`. Since `|∇P₂(n·ĉ)| = 3|n·ĉ| |ĉ − (n·ĉ)n| ≤ 3`,
+  `|∇w₂| ≤ 3η²`.
+* **The deformation.** For `f = (5/7) w₂`: `|f| ≤ (5/7) η²` and `q = |∇f|² ≤ (15/7)² η⁴`.
+* **Exact integral.** `∫w₂² = (4π/5) ∑ᵢⱼ pᵢ pⱼ hᵢ² hⱼ² P₂(ĉᵢ·ĉⱼ)`, and since `P₂ ≤ 1`,
+  `∫w₂² ≤ (4π/5) η⁴`.
+* **Potential `v`.** With `s = η/g`, `v = ∑ᵢ pᵢ ∑_{l≥2} hᵢ^l g^{−(l+1)} P_l(n·ĉᵢ)`, so
+  `|v| ≤ s²/((1 − s) g)` pointwise.
+* **Integral of `v`.** Expanding `g^{−(l+1)} = 1 − (l+1) f + O(f²)` and using that `f` is a pure
+  `l = 2` harmonic gives `∫v = −3 ∑ᵢ pᵢ hᵢ² ∫ f P₂(n·ĉᵢ) + O(η⁶) = −(15/7) ∫w₂² + O(η⁶)`.
+  Checked on 300 clusters: the residual `∫v + (15/7)∫w₂²` scales as `η^6.2`.
+
+Combining with §7, the leading coefficient `−32/7` in `A/(16πM²) = 1 + (1/64π)(−32/7)∫w₂²` is
+`200/7 − 480/7 + 80/7 + 24`, from `8∫(f² + q)`, `32∫v`, `16∫fv` and `24∫v²`.
+
+**Still open.** The explicit constant needs bounds for the `O(η⁶)` error in `∫v`, and for the other
+integrals `∫fv`, `∫v²` and `∫(f³, f²v, fq, …)`. Each is a product of the bounds above, but the
+constants are not yet written out and checked, so no explicit `C η⁶` bound for the deformed sphere
+is claimed.
