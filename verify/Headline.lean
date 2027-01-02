@@ -250,6 +250,28 @@ example {ι : Type*} [Fintype ι] [Nonempty ι] (α : ι → ℝ) (c : ι → E3
 #print axioms Area.area_penrose_separation
 #print axioms Area.area_penrose_enclosed
 
+/-! ### Close black holes, sphere about the centre of mass `p`: the constant is `1 + O(η⁴)` -/
+
+example {ι : Type*} [Fintype ι] [Nonempty ι] (α : ι → ℝ) (c : ι → E3) (hα : ∀ i, 0 < α i)
+    (p : E3) (centre : ∑ i, α i • (c i - p) = 0) (η : ℝ) (small : η < 1)
+    (near : ∀ i, dist p (c i) ≤ η * ∑ k, α k) :
+    √((Area.leastEnclosingArea (fun x => 1 + ∑ i, α i / ‖x - c i‖) c).toReal / (16 * π))
+      ≤ √(1 + (24 + 8 * (η ^ 2 / (1 - η)) + (η ^ 2 / (1 - η)) ^ 2) / 16
+        * (η ^ 4 / (5 * (1 - η ^ 2)))) * (2 * ∑ i, α i) :=
+  Area.area_penrose_centred hα centre small near
+
+example {ι : Type*} [Fintype ι] [Nonempty ι] (α : ι → ℝ) (c : ι → E3) (hα : ∀ i, 0 < α i)
+    (near : ∀ i j, dist (c i) (c j) ≤ 1 / 2 * ∑ k, α k) :
+    √((Area.leastEnclosingArea (fun x => 1 + ∑ i, α i / ‖x - c i‖) c).toReal / (16 * π))
+      ≤ 1.0147 * (2 * ∑ i, α i) :=
+  Area.area_penrose_diameter hα near
+#print axioms integral_remainder_sq_le
+#print axioms conformalSphereArea_centred_le
+#print axioms brillLindquist_penrose_centred
+#print axioms brillLindquist_penrose_diameter
+#print axioms Area.area_penrose_centred
+#print axioms Area.area_penrose_diameter
+
 /-! ### Two equal black holes: sharp at every distance -/
 
 example (α : ℝ) (hα : 0 < α) (c : Fin 2 → E3) :
@@ -263,6 +285,23 @@ example (α : ℝ) (hα : 0 < α) (c : Fin 2 → E3) :
   two_holes_capacity hα c
 #print axioms two_holes_perimeter
 #print axioms two_holes_capacity
+
+/-! ### Two black holes, each with at least 30% of the mass: sharp at every distance -/
+
+example (α : Fin 2 → ℝ) (hα : ∀ i, 0 < α i) (share : ∀ i, 3 / 10 * ∑ k, α k ≤ α i)
+    (c : Fin 2 → E3) :
+    √((Area.leastEnclosingArea (fun x => 1 + ∑ i, α i / ‖x - c i‖) c).toReal / (16 * π))
+      ≤ 2 * ∑ i, α i :=
+  Area.unequal_holes_area hα share c
+
+example (α : Fin 2 → ℝ) (hα : ∀ i, 0 < α i) (share : ∀ i, 3 / 10 * ∑ k, α k ≤ α i)
+    (c : Fin 2 → E3) :
+    √((enclosingPerimeter (fun x => 1 + ∑ i, α i / ‖x - c i‖) c).toReal / (16 * π))
+      ≤ 2 * ∑ i, α i :=
+  unequal_holes_perimeter hα share c
+#print axioms Area.unequal_holes_area
+#print axioms unequal_holes_perimeter
+#print axioms unequal_holes_capacity
 
 /-! ### M4. From one component to `n`: the constant `1 / √n` -/
 

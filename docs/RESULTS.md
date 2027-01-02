@@ -1,6 +1,6 @@
 # Results, January 2027: closer black holes and better constants
 
-Five theorems about Brill–Lindquist data: any number of black holes at rest, with any positive masses.
+Six theorems about Brill–Lindquist data: any number of black holes at rest, with any positive masses.
 $M$ is the ADM mass, $A$ is the least area of a surface enclosing all the
 punctures (the centres of the holes), and $d$ is the
 smallest coordinate distance between two of them.
@@ -11,9 +11,11 @@ smallest coordinate distance between two of them.
 | $\sqrt{A/16\pi} \le c\,M$ at every distance (M3′) | $c = 1.378$ | $c = 1.1453$ | [`brillLindquist_penrose_any_distance_sharper`](../PenroseInequality/SharperConstant.lean) |
 | Sharp inequality, any number of holes and any masses (M8) | $d \ge 0.707 M$ | $d \ge 0.61 M$ | [`brillLindquist_penrose_separation`](../PenroseInequality/CloserStill.lean) |
 | $\sqrt{A/16\pi} \le c\,M$ if all holes lie within $\delta$ of a point (M8′) | $c = 1.0566$ | $c = \sqrt{1 + (2\delta/M)^2}$, smaller for $\delta \le 0.17 M$ | [`brillLindquist_penrose_enclosed`](../PenroseInequality/EnclosingSphere.lean) |
+| The same within $\eta M/2$ of the centre of mass (M8″) | $c = 1.0566$ | $c = 1 + O(\eta^4)$, smaller for $\eta \le 0.62$; $1.0147$ at $\eta = \tfrac12$ | [`brillLindquist_penrose_centred`](../PenroseInequality/CentredSphere.lean) |
 | Sharp inequality for two equal holes | $d \ge M/\sqrt2$ | every $d$ | [`two_holes_perimeter`](../PenroseInequality/TwoHoles.lean) |
+| Sharp inequality for two holes, each with at least 30% of the mass | $d \ge 0.61 M$ | every $d$ | [`unequal_holes_area`](../PenroseInequality/UnequalHoles.lean) |
 
-Sections 1 and 2 are about the first two, section 3 about M8 and M8′. The constant 1.1453 has since been
+Sections 1 and 2 are about the first two, section 3 about M8, M8′ and M8″. The constant 1.1453 has since been
 improved to 1.0566 by another argument: see the update below.
 
 **What this is not.** These data have $K = 0$, and for $K = 0$ Bray proved the sharp inequality in full
@@ -26,7 +28,7 @@ $0.985 \cdot 16\pi M^2$, against $0.918$ for separate spheres. These theorems bo
 Bray's theorem bounds both.
 
 **Update, 2 January 2027.** The constant is now 1.0566, and the coarea step, which was on paper, is now in Lean, so
-all five theorems hold for the least enclosing area itself. See [AREA_BOUNDS.md](AREA_BOUNDS.md). Proofs: [WRITEUP.md](WRITEUP.md).
+all six theorems hold for the least enclosing area itself. See [AREA_BOUNDS.md](AREA_BOUNDS.md). Proofs: [WRITEUP.md](WRITEUP.md).
 
 ## Two equal holes at every distance
 
@@ -51,9 +53,13 @@ The margin is only about $0.045\,(d/M)^4$, so the proof needs precise bounds: se
 [WRITEUP.md](WRITEUP.md). Close holes have a common horizon, which can be larger than the least enclosing area
 and is not bounded here.
 
-## Two unequal holes: numerics only
+## Two unequal holes
 
-**Nothing in this section is proved.** Let $q \le \tfrac12$ be the lighter hole's share of the mass. From $d = 0.61 M$
+**Proved in Lean.** If each of two holes has at least 30% of the mass, then $\sqrt{A/16\pi} \le M$ at every distance
+([`UnequalHoles`](../PenroseInequality/UnequalHoles.lean), proof in the [write-up](WRITEUP.md#two-holes-of-comparable-mass-at-every-distance)).
+This is a special case of Bray's theorem, with a short elementary proof.
+
+**The rest of this section is numerical**, and is why the proof stops at 30%. Let $q \le \tfrac12$ be the lighter hole's share of the mass. From $d = 0.61 M$
 the sharp bound is a theorem (M8). Closer than that, [`two_unequal_holes.py`](../scripts/two_unequal_holes.py) asks
 which surfaces have area below $16\pi M^2$.
 
@@ -154,6 +160,20 @@ constant is at most $\sqrt{1 + (2\delta/M)^2}$. This is below 1.0566, the consta
 $\delta \le 0.17 M$. For two holes both arguments together cover every distance with constant 1.0773. That needs no
 flux argument, but 1.0566 is better.
 
+**About the centre of mass.** There the first-order terms of all holes cancel, so the sphere of radius $M/2$ is much
+better than about another point. With all holes within $\eta M/2$ of it, and $w = \eta^2/(1 - \eta)$,
+
+$$\frac{A}{16\pi M^2} \;\le\; 1 + \frac{24 + 8w + w^2}{16} \cdot \frac{\eta^4}{5(1 - \eta^2)} .$$
+
+| $\eta$ | 0.2 | 0.34 | 0.4 | 0.5 | 0.6 |
+| :-- | :-: | :-: | :-: | :-: | :-: |
+| constant on $M$, centre of mass (M8″) | 1.0003 | 1.0024 | 1.0050 | 1.0147 | 1.0398 |
+| constant on $M$, any point (M8′) | 1.0199 | 1.0563 | 1.0771 | 1.1181 | 1.1662 |
+
+If all mutual distances are at most $M/4$, then $\eta \le \tfrac12$, and the constant is at most 1.0147. A round sphere
+cannot give 1 for close holes; that needs a deformed one. In 4,000 random clusters the excess came within 2% of
+the bound ([`centred_sphere.py`](../scripts/centred_sphere.py)).
+
 ![Constants for two holes by mass ratio and distance](figures/capacity_constant_landscape.png)
 
 *Left and middle: numerics, the constant of the best round spheres and of the best surface of any kind
@@ -210,6 +230,7 @@ one per hole, a configuration of three holes, two close and one further off, had
 | :--- | :-: | :-: |
 | sharp constant, any number of holes | $d \ge 0.61 M$ | every distance tried |
 | all holes within $\delta$ of a point | $\min(1.0566, \sqrt{1 + (2\delta/M)^2})$ | 1 |
+| all mutual distances at most $M/4$ | 1.0147 | 1 |
 | every distance | 1.0566 | 1 with deformed surfaces, around clusters if needed; for two holes 1.0137 with round spheres |
 
 For two equal holes the sharp constant is proved at every distance (see above). On paper it is also done for holes
@@ -248,7 +269,7 @@ pip install matplotlib pillow && python3 scripts/make_figures.py separation_thre
 lake exe cache get && lake build && bash scripts/verify_headline.sh
 ```
 ```bash
-python3 scripts/closer_holes.py && python3 scripts/test_function_lp.py && python3 scripts/optimal_surfaces.py && python3 scripts/two_holes.py
+python3 scripts/closer_holes.py && python3 scripts/test_function_lp.py && python3 scripts/optimal_surfaces.py && python3 scripts/two_holes.py && python3 scripts/centred_sphere.py
 ```
 
 The first must end with `[PASS]`. It fails if any of them depends on anything

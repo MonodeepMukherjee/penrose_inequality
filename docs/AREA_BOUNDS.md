@@ -23,7 +23,9 @@ hold for both definitions ([`AreaComparison`](../PenroseInequality/AreaCompariso
 | :--- | :--- | :--- |
 | $\sqrt{A/16\pi} \le M$ | all distances at least $M/\sqrt2$ | [`area_penrose_closer`](../PenroseInequality/Sandwich.lean) |
 | $\sqrt{A/16\pi} \le M$ | all distances at least $0.61 M$ | [`area_penrose_separation`](../PenroseInequality/EnclosingSphere.lean) |
+| $\sqrt{A/16\pi} \le M$ | two holes at any distance, each with at least 30% of the mass | [`unequal_holes_area`](../PenroseInequality/UnequalHoles.lean) |
 | $\sqrt{A/16\pi} \le \sqrt{1 + (2\delta/M)^2}\,M$ | all holes within $\delta$ of a point | [`area_penrose_enclosed`](../PenroseInequality/EnclosingSphere.lean) |
+| $\sqrt{A/16\pi} \le 1.0147\,M$ | all mutual distances at most $M/4$ | [`area_penrose_diameter`](../PenroseInequality/CentredSphere.lean) |
 | $\sqrt{A/16\pi} \le 1.0566\,M$ (before: 1.1453) | none | [`area_penrose_flux`](../PenroseInequality/Sandwich.lean) |
 | $A \le (1 + \tfrac{11}{40}(2 - D^2))\,16\pi M^2$ | distances at least $DM/2$, $1 \le D \le \sqrt2$ | [`area_le_nearConstant`](../PenroseInequality/Sandwich.lean) |
 | $A \ge 16\pi \sum m_i^2$ | none | [`sum_sq_le_leastEnclosingArea`](../PenroseInequality/LowerBound.lean) |
@@ -120,7 +122,7 @@ sharp bound itself is Bray's.
 | $A$ of two clusters together is at least the sum of their separate $A$, if each fits in a ball of radius 0.55 times its own mass parameter. **Open in general** | by hand. [Notes](notes/superadditivity.md) |
 | For large distances, $A = 16\pi\bigl[\sum m_i^2 + \sum_{i<j} m_i m_j (m_i + m_j)/d_{ij}\bigr]$ up to second order in $1/d$ | by hand. [Notes](notes/lower_bound_with_interaction.md) |
 
-**Not closed:** three or more holes, or two unequal ones, that are closer than $0.61 M$ but not within $0.19 M$ ($0.24 M$ for two). There
+**Not closed:** three or more holes, or two with a lighter partner below 30% of the mass, that are closer than $0.61 M$ but not within $0.19 M$ ($0.24 M$ for two). There
 the elementary bounds stay above 1.
 
 **What failed.**
