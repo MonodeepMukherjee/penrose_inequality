@@ -283,7 +283,36 @@ for any number of holes; this proof only needs spheres. The bound `√(1 + δ²/
 third far away. For two holes the loss is mostly in Jensen's inequality: numerically the best round
 spheres have constant at most 1.0137 (`scripts/optimal_surfaces.py`). A sharp proof needs deformed surfaces.
 
-M8 and M8′ are also in Lean for `C`, for the perimeter `P` and for the least enclosing area `A`, by the coarea step above.
+## M8″. The sphere about the centre of mass
+
+Let `p` be the centre of mass, `Σ αᵢ(cᵢ - p) = 0`, and let all punctures be within `ηS` of `p`, `η < 1`. Take the sphere
+`x = p + Sω`. Put `xᵢ = αᵢ/S` and
+
+    S/|x - cᵢ| = 1 + (cᵢ - p)·ω/S + vᵢ.
+
+The first-order terms cancel in the sum, so `ψ = 2 + V` with `V = Σ xᵢvᵢ`.
+
+**One puncture.** Let `h = |cᵢ - p|/S ≤ η` and let `t` be the cosine of the angle. Then `vᵢ = (1 + h² - 2ht)^(-1/2) - 1 - ht`.
+
+1. By convexity in `t`, `(1 + h² - 2ht)^(-1/2) ≤ (1 + ht)/(1 - h²)`, hence `vᵢ ≤ h²/(1 - h) ≤ w := η²/(1 - η)`.
+2. `t` is uniform on `[-1, 1]`, so `vᵢ` has mean 0.
+3. In the same way `mean vᵢ² = log((1 + h)/(1 - h))/(2h) - 1 - h²/3 ≤ h⁴/(5(1 - h²))`, the tail of the series of the logarithm.
+
+**Sum.** `V ≤ w`, and `V ≥ -1` because `ψ ≥ 1`, so `8V + V² ≤ 8w + w²`. With Jensen for `V²`,
+
+    (2 + V)⁴ = 16 + 32V + V²(24 + 8V + V²) ≤ 16 + 32V + (24 + 8w + w²) Σ xᵢvᵢ²,
+
+and taking means
+
+    A ≤ 16πM² · [1 + (24 + 8w + w²)/16 · η⁴/(5(1 - η²))].
+
+If all mutual distances are at most `S/2`, so are the distances to `p`, a convex combination of the punctures. Then `η = 1/2`
+works, and `√(A/16π) ≤ 1.0147 M`.
+
+**What limits it.** The mean of `24V²` is never negative and is of order `η⁴` in general, so this sphere has area above
+`16πM²`. A deformation of the same order is needed to get below it.
+
+M8, M8′ and M8″ are also in Lean for `C`, and for the least enclosing area `A` (M8 and M8′ also for the perimeter `P`), by the coarea step above.
 
 ## M5. A barrier for the Jang equation
 

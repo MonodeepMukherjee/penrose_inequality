@@ -76,8 +76,9 @@ CARDS = {
 SECOND = ("CapacityLower", "CapacityInteraction", "Perimeter", "PerimeterLower",
           "AreaComparison")
 # spheres below M/sqrt(2), drawn as one card without arrows
-CLOSER = ("EqualHoles", "SphericalMean", "CloserStill", "EnclosingSphere", "TwoHoles", "TwoHolesCertificate",
-          "PolyCheck")
+CLOSER = ("EqualHoles", "SphericalMean", "CloserStill", "EnclosingSphere", "CentredSphere",
+          "TwoHoles", "TwoHolesCertificate", "PolyCheck", "PolyPack", "TwoUnequal",
+          "TwoUnequalCertificate")
 W, H = 2.24, .87
 X0, DX = .30, 2.58
 YC = [6.98, 5.72, 4.40, 3.25, 2.10, .95]       # centres of the rows
@@ -256,7 +257,7 @@ def draw(path, dpi):
         ax.text(X0 + .34, y, s, size=12.5, va="center")
         y -= .3
     ax.text(X0, y + .02, "$M$ ADM mass, $m_i$ hole masses,\n$d$ least coordinate distance\n"
-            "of two holes; M1 to M9 as in\nthe README", size=11.5, color=INK2, va="top",
+            "of two holes; M1 to M10 as in\nthe README", size=11.5, color=INK2, va="top",
             linespacing=1.25)
 
     # not formalized
@@ -297,7 +298,9 @@ def draw(path, dpi):
     mark(ax, x + .2, y + H - .08, "pass" if ok else "open", TOPIC["holes"])
     ax.text(x + .38, y + H - .08, "Sharp below $M/\\sqrt{2}$", size=12.4, weight="bold",
             va="center", zorder=6)
-    ax.text(x + .12, y + .62, "M8: SphericalMean, CloserStill,\nEnclosingSphere. Equal pairs:\nPolyCheck, TwoHoles(Certificate).\nM9, $n$ equal holes: EqualHoles", size=8.6, va="top",
+    ax.text(x + .12, y + .62, "Many holes: CloserStill, EqualHoles,\n"
+            "EnclosingSphere, CentredSphere.\nTwo, at any distance: TwoHoles,\n"
+            "TwoUnequal (mass ratio up to 2)", size=8.6, va="top",
             linespacing=1.12, zorder=6)
     ax.text(X0, .19, "Status: last entry of benchmarks/results.jsonl. Arrows: Lean imports, "
             "without those implied by others. Cards are summaries. ADDED: a new file here, not a "

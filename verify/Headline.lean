@@ -250,6 +250,28 @@ example {ι : Type*} [Fintype ι] [Nonempty ι] (α : ι → ℝ) (c : ι → E3
 #print axioms Area.area_penrose_separation
 #print axioms Area.area_penrose_enclosed
 
+/-! ### Close black holes, sphere about the centre of mass `p`: the constant is `1 + O(η⁴)` -/
+
+example {ι : Type*} [Fintype ι] [Nonempty ι] (α : ι → ℝ) (c : ι → E3) (hα : ∀ i, 0 < α i)
+    (p : E3) (centre : ∑ i, α i • (c i - p) = 0) (η : ℝ) (small : η < 1)
+    (near : ∀ i, dist p (c i) ≤ η * ∑ k, α k) :
+    √((Area.leastEnclosingArea (fun x => 1 + ∑ i, α i / ‖x - c i‖) c).toReal / (16 * π))
+      ≤ √(1 + (24 + 8 * (η ^ 2 / (1 - η)) + (η ^ 2 / (1 - η)) ^ 2) / 16
+        * (η ^ 4 / (5 * (1 - η ^ 2)))) * (2 * ∑ i, α i) :=
+  Area.area_penrose_centred hα centre small near
+
+example {ι : Type*} [Fintype ι] [Nonempty ι] (α : ι → ℝ) (c : ι → E3) (hα : ∀ i, 0 < α i)
+    (near : ∀ i j, dist (c i) (c j) ≤ 1 / 2 * ∑ k, α k) :
+    √((Area.leastEnclosingArea (fun x => 1 + ∑ i, α i / ‖x - c i‖) c).toReal / (16 * π))
+      ≤ 1.0147 * (2 * ∑ i, α i) :=
+  Area.area_penrose_diameter hα near
+#print axioms integral_remainder_sq_le
+#print axioms conformalSphereArea_centred_le
+#print axioms brillLindquist_penrose_centred
+#print axioms brillLindquist_penrose_diameter
+#print axioms Area.area_penrose_centred
+#print axioms Area.area_penrose_diameter
+
 /-! ### Two equal black holes: sharp at every distance -/
 
 example (α : ℝ) (hα : 0 < α) (c : Fin 2 → E3) :
@@ -331,6 +353,19 @@ example (a : ℝ) (ha : 0 < a) (c : Fin 2 → E3) :
 #print axioms Area.leastEnclosingArea_single
 #print axioms Area.tendsto_area_far
 #print axioms Area.area_le_nearConstant
+
+/-! ### Two unequal holes at any distance, mass ratio at most `2` -/
+
+example (a b : ℝ) (ha : 0 < a) (hb : 0 < b) (hab : a ≤ 2 * b) (hba : b ≤ 2 * a) (p q : E3) :
+    √((Area.leastEnclosingArea (fun x => 1 + ∑ i, ![a, b] i / ‖x - ![p, q] i‖) ![p, q]).toReal
+      / (16 * π)) ≤ 2 * (a + b) := by
+  have h := Area.area_penrose_two_unequal (α := ![a, b]) (c := ![p, q])
+    (fun i => by fin_cases i <;> assumption) hab hba
+  rwa [Fin.sum_univ_two] at h
+#print axioms Area.area_penrose_two_unequal
+#print axioms capacity_penrose_two_unequal
+#print axioms perimeter_penrose_two_unequal
+#print axioms PolyCheck.PolyExpr3.nonneg_of_packed
 
 /-! ### Equal holes: the sharp bound at smaller distances -/
 
