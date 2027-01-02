@@ -38,6 +38,11 @@ public import PenroseInequality.VolumeBound
 public import PenroseInequality.NearSharp
 public import PenroseInequality.Punctures
 public import PenroseInequality.AreaNearSharp
+public import PenroseInequality.Smear
+public import PenroseInequality.MomentumScalar
+public import PenroseInequality.Momentum
+public import PenroseInequality.MomentumArea
+public import PenroseInequality.AreaMomentum
 public import PenroseInequality.PolyPack
 public import PenroseInequality.TwoUnequal
 public import PenroseInequality.TwoUnequalCertificate

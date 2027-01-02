@@ -50,6 +50,27 @@ curvature, which maximal data with nonnegative energy density have, so this too 
 the choice of a function of $\psi$. On 60 random clusters of 1 to 8 holes the integral stayed below 1.0383, and the bound
 is $(49/48)^2 = 1.0421$ ([`near_sharp.py`](../scripts/near_sharp.py)). Proof in full: [WRITEUP.md](WRITEUP.md).
 
+## Data with momentum
+
+For maximal conformally flat data $(\psi^4\delta, \psi^{-2}\bar A)$ with any number of punctures, total momentum $P$ and ADM energy $M$ (M12):
+
+$$\Bigl(2\sum\alpha_i\Bigr)^2 + \lvert P\rvert^2 \le M^2, \qquad \sqrt{\frac{A}{16\pi}} \le \frac{49}{48}\, M^{3/4}\bigl(M^2 - \theta\lvert P\rvert^2\bigr)^{1/8}, \quad \theta = 1 - (4/7)^6 > 0.965 .$$
+
+So $\sqrt{A/16\pi} \le M$ as soon as $\lvert P\rvert \ge 0.4 M$.
+
+**Idea.** Between two level sets of $\psi$, the flux of $\bar A$ is bounded by the source $\rho$ there. So momentum forces some of
+the mass to lie outside the level $\psi = \tfrac74$, and the flux used for $49/48$ counts only the mass inside.
+
+**Hypotheses.** Lean assumes $\lvert\bar A\rvert^2 \le 8\rho\psi^7$ and $\mathrm{div}\,\bar A = 0$ off the punctures in weak form. That they follow from
+the constraint equations, and that $P$ is the ADM momentum, is **on paper only**.
+
+**What this is not.** It is not sharp, and weaker than the conjectured bound by $\sqrt{M^2 - \lvert P\rvert^2}$. The data are special, so it is not the
+general spacetime inequality. We make no claim of novelty.
+
+**Check.** For one boosted Bowen–York puncture, solved numerically for six momenta, $((2\alpha)^2 + P^2)/M^2$ is between
+0.80 and 0.998, as the first inequality requires ([`boosted_puncture.py`](../scripts/boosted_puncture.py)). The area bound was not
+checked numerically.
+
 ## Two equal holes at every distance
 
 From $d = M/\sqrt2$ outwards, one sphere around each hole is enough. Closer than that, use one surface

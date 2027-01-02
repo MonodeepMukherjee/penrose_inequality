@@ -425,6 +425,36 @@ example {ι : Type*} [Fintype ι] [Nonempty ι] (α : ι → ℝ) (c : ι → E3
 #print axioms isoperimetric_fun
 #print axioms BrunnMinkowski3D.brunnMinkowski3D
 
+/-! ### M12. Energy, momentum, bare mass and area, `K ≠ 0`
+
+`hH` is the Hamiltonian constraint with nonnegative energy density, `hP` the weak momentum
+constraint, which defines `P`. Both are hypotheses; that the data give them is on paper only. -/
+
+example {ι : Type*} [Fintype ι] [Nonempty ι] (α : ι → ℝ) (c : ι → E3) (ρ : E3 → ℝ) (B M : ℝ)
+    (hα : ∀ i, 0 < α i) (h0 : ∀ y, 0 ≤ ρ y) (hB : ∀ y, ρ y ≤ B)
+    (hi : MeasureTheory.Integrable ρ)
+    (Ab : E3 → Matrix (Fin 3) (Fin 3) ℝ) (P : E3)
+    (hsym : ∀ x, (Ab x).IsSymm) (htr : ∀ x, (Ab x).trace = 0)
+    (hH : ∀ x, (∀ i, x ≠ c i) →
+      ∑ i, ∑ j, Ab x i j ^ 2 ≤ 8 * ρ x * punctureFactor α c ρ x ^ 7)
+    (hP : ∀ f : E3 → ℝ, ContDiff ℝ 1 f → HasCompactSupport f →
+      (∀ i, ∀ᶠ x in 𝓝 (c i), f x = 1) → ∀ e : E3,
+      ∫ x, ∑ i, ∑ j, Ab x i j * fderiv ℝ f x (EuclideanSpace.single i 1) * e j
+        = -(8 * π * ∑ j, P j * e j))
+    (adm : HasConformalMass (punctureFactor α c ρ) M) :
+    (2 * ∑ i, α i) ^ 2 + ‖P‖ ^ 2 ≤ M ^ 2 ∧
+    √((Area.leastEnclosingArea (punctureFactor α c ρ) c).toReal / (16 * π)) ^ 8
+      ≤ (49 / 48) ^ 8 * (M ^ 6 * (M ^ 2 - (1 - (4 / 7) ^ 6) * ‖P‖ ^ 2)) ∧
+    (2 / 5 * M ≤ ‖P‖ →
+      √((Area.leastEnclosingArea (punctureFactor α c ρ) c).toReal / (16 * π)) ≤ M) :=
+  ⟨bareMass_momentum_le hα h0 hB hi hsym htr hH hP adm,
+    Area.puncture_area_penrose_momentum hα h0 hB hi hsym htr hH hP adm,
+    Area.puncture_area_penrose_of_momentum hα h0 hB hi hsym htr hH hP adm⟩
+
+#print axioms bareMass_momentum_le
+#print axioms Area.puncture_area_penrose_momentum
+#print axioms Area.puncture_area_penrose_of_momentum
+
 /-! ### Spherical symmetry, `K ≠ 0` allowed: outermost horizon, charge, `Λ`, dimension `n` -/
 
 #print axioms SphericalData.exists_penrose

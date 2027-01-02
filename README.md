@@ -33,6 +33,7 @@ audited with `#print axioms`.
 | M10 | **Two unequal black holes at any distance**, $K = 0$ | sharp | two holes, neither mass parameter more than twice the other | [`TwoUnequal`](PenroseInequality/TwoUnequal.lean) `area_penrose_two_unequal` |
 | M10′ | **M10 for more unequal masses**: each hole has at least 30% of the total mass (mass ratio up to 7:3), by a separate proof | **sharp** | two holes, lighter one at least 30% of $M$ | [`UnequalHoles`](PenroseInequality/UnequalHoles.lean) `unequal_holes_area`, `unequal_holes_perimeter` |
 | M11 | **Any number of black holes at any distance, a better constant than M3′**; a source term in the conformal factor is allowed, which covers maximal conformally flat puncture data with $K \ne 0$ | $49/48 < 1.0209$ on $M$, **not sharp** | positive masses; source $\rho \ge 0$ bounded and integrable. That $K$ and the energy density give such a $\rho$ is on paper | [`AreaNearSharp`](PenroseInequality/AreaNearSharp.lean) `area_penrose_near_sharp`, `puncture_area_penrose_near_sharp` |
+| M12 | **Energy, momentum and area** of maximal conformally flat puncture data with $K \ne 0$ and total momentum $P$: $(2\sum\alpha_i)^2 + \lvert P\rvert^2 \le M^2$, and $\sqrt{A/16\pi} \le \tfrac{49}{48} M^{3/4}(M^2 - \theta\lvert P\rvert^2)^{1/8}$ with $\theta = 1 - (4/7)^6 > 0.965$ | **not sharp**; at most 1 on $M$ if $\lvert P\rvert \ge 0.4 M$ | as M11, $M$ the ADM energy; the constraints enter as two hypotheses (nonnegative energy density, no matter current off the punctures) | [`Momentum`](PenroseInequality/Momentum.lean) `bareMass_momentum_le`, [`AreaMomentum`](PenroseInequality/AreaMomentum.lean) `puncture_area_penrose_momentum` |
 
 Start with [`verify/Headline.lean`](verify/Headline.lean), which restates the main theorems with
 every hypothesis visible. [docs/WRITEUP.md](docs/WRITEUP.md) has the proofs in ordinary mathematics.
@@ -47,7 +48,7 @@ M8 improves M3, and M11 improves M3′. M8″ improves M11 for holes within $0.2
 within $0.10 M$ of any point. They hold for the same $A$, with no hypothesis about it.
 
 **[docs/AREA_BOUNDS.md](docs/AREA_BOUNDS.md)** has the latest results in detail, with 14 figures in 8K, and the results that are
-so far on paper only. [docs/RESULTS.md](docs/RESULTS.md) covers M3, the constant 1.1453, M8, M8′, M8″ and M11.
+so far on paper only. [docs/RESULTS.md](docs/RESULTS.md) covers M3, the constant 1.1453, M8, M8′, M8″, M11 and M12.
 
 ![Modules and what they prove](docs/figures/proof_map.png)
 
@@ -58,6 +59,10 @@ Lean theorems, for any number of holes and any positive masses. Curves are numer
 
 ### What the formal statements do not cover
 
+- **M12** assumes `|Ā|² ≤ 8ρψ⁷` and the momentum constraint in weak form, which also defines `P`. That puncture
+  data satisfy them, and that `P` is the ADM momentum, is on paper. These data have nonnegative scalar curvature, so
+  Bray's theorem covers them and gives the bound by $M$ with constant 1. M12 is stronger than that for $\lvert P\rvert \ge 0.4 M$, but
+  weaker than the conjectured bound by $\sqrt{M^2 - \lvert P\rvert^2}$.
 - **M1** defines $\mu$ and $J$ by the constraint equations written in spherical symmetry. Their
   derivation from a general metric is not formalized, because Mathlib has no scalar curvature.
 - **The area `A` in M3, M3′ and M8 to M10** is the least area of a surface enclosing all the punctures. Holes close
