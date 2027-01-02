@@ -109,3 +109,21 @@ have converged.
 3. Explain the 8 clusters above 1 in §4. The leading coefficient is negative, so they are either
    larger-η cases where O(η⁶) terms matter or optimiser failures.
 4. Run the 5000-cluster comparison that Step 3 asks for, with a converged optimiser.
+
+## 5. Size of the remainder (numerical, 5000 clusters)
+
+With `L = −(1/14π) ∫w₂²` the leading prediction and `r = (R_deformed − 1) − L`:
+
+| η | clusters | mean `R − 1` | mean `L` | rms `r` |
+|---|---|---|---|---|
+| 0.05–0.15 | 1121 | −6.4e−7 | −6.6e−7 | 4.9e−8 |
+| 0.15–0.25 | 1105 | −7.0e−6 | −7.8e−6 | 1.3e−6 |
+| 0.25–0.35 | 1121 | −2.8e−5 | −3.6e−5 | 1.2e−5 |
+| 0.35–0.50 | 1653 | −7.7e−5 | −1.4e−4 | 1.0e−4 |
+
+For η < 0.35, `|r|` scales as η^6.0 (log–log fit), as the O(η⁶) bound predicts. Above η ≈ 0.35 the
+remainder is about as large as the leading term, so the expansion does not control the deformed
+ratio there. This is why the sweep finds violations only at large η.
+
+This is a numerical observation, not a bound. Proving that `|r| ≤ C η⁶` with an explicit `C`,
+and finding the η at which the remainder exceeds the leading term, is still open.
