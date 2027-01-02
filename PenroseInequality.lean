@@ -20,6 +20,10 @@ public import PenroseInequality.PolyCheck3
 public import PenroseInequality.UnequalHolesCertificate
 public import PenroseInequality.UnequalHoles
 public import PenroseInequality.StarSurface
+public import PenroseInequality.EggBox
+public import PenroseInequality.EggNear
+public import PenroseInequality.EggFar
+public import PenroseInequality.EggHoles
 public import PenroseInequality.AreaDefinition
 public import PenroseInequality.CapacitySum
 public import PenroseInequality.InteractionBound

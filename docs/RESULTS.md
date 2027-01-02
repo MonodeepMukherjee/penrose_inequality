@@ -15,6 +15,7 @@ smallest coordinate distance between two of them.
 | $\sqrt{A/16\pi} \le c\,M$ at every distance (M11) | $c = 1.0566$ | $c = 49/48 < 1.0209$ | [`area_penrose_near_sharp`](../PenroseInequality/AreaNearSharp.lean) |
 | Sharp inequality for two equal holes | $d \ge M/\sqrt2$ | every $d$ | [`two_holes_perimeter`](../PenroseInequality/TwoHoles.lean) |
 | Sharp inequality for two holes, each with at least 30% of the mass | $d \ge 0.61 M$ | every $d$ | [`unequal_holes_area`](../PenroseInequality/UnequalHoles.lean) |
+| Sharp inequality for two holes, each with at least 20% of the mass | $d \ge 0.61 M$ | every $d$ | [`egg_holes_area`](../PenroseInequality/EggHoles.lean) |
 
 Sections 1 and 2 are about the first two, section 3 about M8, M8′ and M8″. The constant 1.1453 has since been
 improved to 1.0566 and then to $49/48$ by other arguments: see below.
@@ -101,7 +102,7 @@ and is not bounded here.
 M10 ([`TwoUnequal`](../PenroseInequality/TwoUnequal.lean)) proves the same for mass ratios up to 2, that is, a lighter share of at least
 one third, with a different ellipsoid and checker. This is a special case of Bray's theorem, with a short elementary proof.
 
-**The rest of this section is numerical**, and is why the proof stops at 30%. Let $q \le \tfrac12$ be the lighter hole's share of the mass. From $d = 0.61 M$
+**The following is numerical**, and is why the ellipsoid stops at 30%. Let $q \le \tfrac12$ be the lighter hole's share of the mass. From $d = 0.61 M$
 the sharp bound is a theorem (M8). Closer than that, [`unequal_hole_surfaces.py`](../scripts/unequal_hole_surfaces.py) asks
 which surfaces have area below $16\pi M^2$.
 
@@ -129,10 +130,13 @@ whose coefficients are polynomials in $d$ and $q$, written out in [`egg_surface.
   the integral over the unit sphere, $t = \cos\theta$, of $\sqrt{p^2 + (1-t^2)p'^2}\;p^{-3}\,\psi^4$. This is
   `IsCoareaFloor.le_axial_star` in [`StarSurface`](../PenroseInequality/StarSurface.lean). `le_star` there covers every surface
   $r = 1/F(\omega)$ for which the homogeneous extension of $F$ is Lipschitz.
-- **Numerical only:** for $0.1 \le q \le 0.5$ and $d \le 0.61 M$ that area is below $16\pi M^2$, by a fraction of at least $0.030\,v^2$ with
-  $v = 4q(1-q)(d/M)^2$, on a grid of 9,801 cases. So the sharp bound for $q < 0.3$ is **not proved here** yet.
-- **What a proof needs.** As for $q \ge 0.3$, polynomial bounds for the two distances and the area factor. By a linear
-  program at single configurations, degree 9 in $t$ is enough for $q = 0.2$; for $q = 0.1$ and $d = 0.61 M$ it is 17.
+- **In Lean, from 20%:** with such eggs, $\sqrt{A/16\pi} \le M$ for two holes at every distance if each has at least 20% of
+  the mass ([`EggHoles`](../PenroseInequality/EggHoles.lean), proof in the [write-up](WRITEUP.md#an-egg-around-two-holes)). The eggs used there have
+  other coefficients than `egg_surface.py`. This too is a special case of Bray's theorem.
+- **Numerical only, 10% to 20%:** for $0.1 \le q \le 0.5$ and $d \le 0.61 M$ the area of the egg in `egg_surface.py` is below
+  $16\pi M^2$, by a fraction of at least $0.030\,v^2$ with $v = 4q(1-q)(d/M)^2$, on a grid of 9,801 cases. For $q < 0.2$ the sharp bound is **not
+  proved here**. A proof needs polynomial bounds of higher degree: by a linear program, 17 in $t$ at $q = 0.1$ and
+  $d = 0.61 M$, against 9 at $q = 0.2$.
 
 ## 1. The sharp inequality at distance $M/\sqrt2$
 
