@@ -266,3 +266,36 @@ this bound was `0.0071`.
 300 clusters the error scales as `η^7.8` (§7). **I have not derived an explicit constant for it**, so
 the deformed sphere still has no complete `C η⁶` bound. Finishing it needs a Taylor remainder
 estimate for `(1 + 1/g + v)⁴ g √(g² + q)` in the variables `(f, v, q)` on the box above.
+
+## 12. Tail (Cauchy estimate), assembled remainder, and an obstruction
+
+**Tail.** Put `s = 1` in the scaled form `F(s) = (1 + 1/g_s + s v)⁴ g_s √(g_s² + s² q)` with
+`g_s = 1 + s f`. The tail is `F(1) − P₃(1)`, where `P₃` is the polynomial of §7 in `s`. By Taylor's
+theorem `|F(1) − P₃(1)| ≤ sup_{[0,1]} |F⁽⁴⁾| / 4!`, and by Cauchy's estimate on a disk of radius
+`ρ = 0.2/η²` centred at each point of `[0, 1]`, `|F⁽⁴⁾| / 4! ≤ M / ρ⁴`, where
+`M = sup_{|s| ≤ 1 + ρ} |F(s)|`. The disk stays away from the poles (`|sf| ≤ 1/2`) and the branch
+points (`|s² q| < 1/4`) provided `(1 + ρ)² Q₀ < 1/4`. That holds for `η ≲ 0.15`.
+
+So the tail contributes at most `(1/16) M / ρ⁴ = O(η⁸)` to `R`, with a large constant (`M` is of
+order 10²). Numerically, on random points in the box, the tail is at most `0.8%` of `M/ρ⁴`.
+
+**Assembled remainder (for the test deformation `f = (5/7)w₂`).** Using §9–11, with
+`E_v = ∫v + (15/7)∫w₂²`, `E_fv = ∫fv − (5/7)∫w₂²`, `E_vv = ∫v² − ∫w₂²`:
+
+  `R − 1 + (1/14π)∫w₂² = (1/64π)[32 E_v + 16 E_fv + 24 E_vv] + (cubic) + (tail)`,
+
+with `|E_v| ≤ 38.5 η⁶`, `|E_fv| ≤ 19.2 η⁶`, `|E_vv| ≤ 66.4 η⁶` (small η), cubic `≤ 9.9 η⁶`. So
+
+  **`|R − 1 + (1/14π)∫w₂²| ≤ 25.5 η⁶ + O(η⁸)`** (small η; the tail constant is the crude one above).
+
+This is the explicit form of the bound in §7. It is a theorem on paper, with a numerical check on
+the pieces, not a Lean result.
+
+**Obstruction.** The bound gives `R ≤ 1` only when `(1/14π)∫w₂² ≥ 25.5 η⁶ + O(η⁸)`. A configuration
+with `w₂ = 0` has no quadrupole to act on, and then the round excess is positive at order `η⁶`
+and the l ≤ 2 deformation cannot remove it. A regular tetrahedron of equal masses is such a case:
+`∫w₂² ≈ 10⁻³³` (machine zero), and `R_round − 1 ≈ 0.12 η⁶` (`1.2e−7` at `η = 0.1`, `9.0e−5` at
+`η = 0.3`). So the l = 1, 2 deformed sphere does **not** give `A ≤ 16πM²` for all clusters within
+`η` of the centre of mass, even at small `η`. The l = 2 deformation only removes the O(η⁴) error
+where the quadrupole is nonzero. Removing the O(η⁶) error would need l = 3 (octupole) terms, which
+are not in this note.
