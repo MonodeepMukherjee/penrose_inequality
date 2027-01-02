@@ -400,6 +400,20 @@ example (a b : ℝ) (ha : 0 < a) (hb : 0 < b) (hab : a ≤ 2 * b) (hba : b ≤ 2
 #print axioms perimeter_penrose_two_unequal
 #print axioms PolyCheck.PolyExpr3.nonneg_of_packed
 
+/-! ### Two unequal holes at any distance, mass ratio at most `4` -/
+
+example (a b : ℝ) (ha : 0 < a) (hb : 0 < b) (hab : a ≤ 4 * b) (hba : b ≤ 4 * a) (p q : E3) :
+    √((Area.leastEnclosingArea (fun x => 1 + ∑ i, ![a, b] i / ‖x - ![p, q] i‖) ![p, q]).toReal
+      / (16 * π)) ≤ 2 * (a + b) := by
+  have h := Area.area_penrose_two_unequal_four (α := ![a, b]) (c := ![p, q])
+    (fun i => by fin_cases i <;> assumption) hab hba
+  rwa [Fin.sum_univ_two] at h
+#print axioms Area.area_penrose_two_unequal_four
+#print axioms capacity_penrose_two_unequal_four
+#print axioms perimeter_penrose_two_unequal_four
+#print axioms IsCoareaFloor.le_radial
+#print axioms PolyCheck.integral_nonneg_of_meanPacked
+
 /-! ### Equal holes: the sharp bound at smaller distances -/
 
 example {ι : Type*} [Fintype ι] (a : ℝ) (ha : 0 < a) (c : ι → E3)

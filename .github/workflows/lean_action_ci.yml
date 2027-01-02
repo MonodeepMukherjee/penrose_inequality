@@ -36,7 +36,7 @@ jobs:
       fail-fast: false
       matrix:
         scripts:
-          - calibration_check coarea_check two_hole_axisym two_hole_unequal equal_holes two_unequal_holes
+          - calibration_check coarea_check two_hole_axisym two_hole_unequal equal_holes two_unequal_holes surface_cells
           - charged_spherical lambda_spherical higher_dim_spherical higher_dim_bl shell_limit
           - sandwich_check
           - merger_energy
