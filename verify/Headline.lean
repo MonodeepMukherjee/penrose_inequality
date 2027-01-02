@@ -354,6 +354,32 @@ example (a : ℝ) (ha : 0 < a) (c : Fin 2 → E3) :
 #print axioms Area.tendsto_area_far
 #print axioms Area.area_le_nearConstant
 
+/-! ### Two unequal holes at any distance, mass ratio at most `2` -/
+
+example (a b : ℝ) (ha : 0 < a) (hb : 0 < b) (hab : a ≤ 2 * b) (hba : b ≤ 2 * a) (p q : E3) :
+    √((Area.leastEnclosingArea (fun x => 1 + ∑ i, ![a, b] i / ‖x - ![p, q] i‖) ![p, q]).toReal
+      / (16 * π)) ≤ 2 * (a + b) := by
+  have h := Area.area_penrose_two_unequal (α := ![a, b]) (c := ![p, q])
+    (fun i => by fin_cases i <;> assumption) hab hba
+  rwa [Fin.sum_univ_two] at h
+#print axioms Area.area_penrose_two_unequal
+#print axioms capacity_penrose_two_unequal
+#print axioms perimeter_penrose_two_unequal
+#print axioms PolyCheck.PolyExpr3.nonneg_of_packed
+
+/-! ### Equal holes: the sharp bound at smaller distances -/
+
+example {ι : Type*} [Fintype ι] (a : ℝ) (ha : 0 < a) (c : ι → E3)
+    (far : ∀ i j, i ≠ j →
+      a * √((1 + √(Fintype.card ι)) ^ 2 + 1 / (Fintype.card ι : ℝ)) ≤ dist (c i) (c j)) :
+    √((Area.leastEnclosingArea (fun x => 1 + ∑ i, a / ‖x - c i‖) c).toReal / (16 * π))
+      ≤ 2 * (Fintype.card ι * a) :=
+  area_penrose_equal ha far
+
+#print axioms area_penrose_equal
+#print axioms perimeter_penrose_equal
+#print axioms equalDistance_three_lt
+
 /-! ### Spherical symmetry, `K ≠ 0` allowed: outermost horizon, charge, `Λ`, dimension `n` -/
 
 #print axioms SphericalData.exists_penrose
