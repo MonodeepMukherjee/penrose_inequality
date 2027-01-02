@@ -26,6 +26,7 @@ hold for both definitions ([`AreaComparison`](../PenroseInequality/AreaCompariso
 | $\sqrt{A/16\pi} \le M$ | $n$ equal holes, distances at least $\frac{M}{2n}\sqrt{(1+\sqrt n)^2+\frac1n}$ | [`area_penrose_equal`](../PenroseInequality/EqualHoles.lean) |
 | $\sqrt{A/16\pi} \le M$ | two holes at any distance, mass ratio at most 4 | [`area_penrose_two_unequal_four`](../PenroseInequality/TwoUnequalFour.lean) |
 | $\sqrt{A/16\pi} \le M$ | two holes at any distance, each with at least 30% of the mass | [`unequal_holes_area`](../PenroseInequality/UnequalHoles.lean) |
+| $\sqrt{A/16\pi} \le M$ | two holes at any distance, each with at least 20% of the mass | [`egg_holes_area`](../PenroseInequality/EggHoles.lean) |
 | $\sqrt{A/16\pi} \le \sqrt{1 + (2\delta/M)^2}\,M$ | all holes within $\delta$ of a point | [`area_penrose_enclosed`](../PenroseInequality/EnclosingSphere.lean) |
 | $\sqrt{A/16\pi} \le M$ | any number of holes on a line, all distances at most $M/80$ | [`area_penrose_collinear_diameter`](../PenroseInequality/AreaCollinear.lean) |
 | $\sqrt{A/16\pi} \le 1.0147\,M$ | all mutual distances at most $M/4$ | [`area_penrose_diameter`](../PenroseInequality/CentredSphere.lean) |
@@ -181,7 +182,7 @@ sharp bound itself is Bray's.
 | $A$ of two clusters together is at least the sum of their separate $A$, if each fits in a ball of radius 0.55 times its own mass parameter. **Open in general** | by hand. [Notes](notes/superadditivity.md) |
 | For large distances, $A = 16\pi\bigl[\sum m_i^2 + \sum_{i<j} m_i m_j (m_i + m_j)/d_{ij}\bigr]$ up to second order in $1/d$ | by hand. [Notes](notes/lower_bound_with_interaction.md) |
 
-**Not closed:** three or more holes, or two with mass ratio above 4, that are closer than $0.61 M$ (for $n$ equal holes, than the distance in section 3) but not within $0.19 M$ ($0.24 M$ for two). There
+**Not closed:** three or more holes, or two with a lighter partner below 20% of the mass, that are closer than $0.61 M$ (for $n$ equal holes, than the distance in section 3) but not within $0.19 M$ ($0.24 M$ for two). There
 the elementary bounds stay above 1.
 
 **What failed.**
