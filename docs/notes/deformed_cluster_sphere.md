@@ -323,3 +323,26 @@ into a deficit, so `R ≤ 1` holds. The l ≤ 2 deformation could not do this (�
 not prove a bound for all clusters, and it does not give the constant. Such a bound would need the
 l = 3 analogue of §3 (the quadratic form on l = 3, the coupling to the octupole part of `w`, and the
 sign of the result), which is not derived here.
+
+## 14. l ≤ 3 deformation over the 5000-cluster sample (numerical)
+
+`scripts/cluster_l3_sweep.py` optimises the area ratio over all degree 1 to 3 deformations (15
+orthonormal functions, `l = 1, 2, 3`), from the round sphere, with batched Newton, the analytic
+gradient, the leading-order Hessian and backtracking. Same clusters as the l ≤ 2 sweep.
+
+| | round | l ≤ 2 | l ≤ 3 |
+|---|---|---|---|
+| clusters with `R > 1` | 5000 (all) | 295 (5.9%) | **0** |
+| max `R` | 1.0082 | 1.00047 | 1 − 2.9e−9 |
+
+Converged (`|∇|∞ < 1e−9`) for all clusters, median 5 Newton iterations, `max|f| = 0.11`. The
+l ≤ 3 result is never above the l ≤ 2 result, as expected since the l ≤ 3 basis contains l ≤ 2. On
+a 48 × 96 grid, 200 clusters agree with the 24 × 48 grid to `7e−15`.
+
+**What this shows.** Over this random sample, with η up to 0.5, an optimised l ≤ 3 deformed sphere
+gives `A ≤ 16πM²` for every cluster. The largest margin is tiny (`−2.9e−9`) and occurs at small η,
+where the excess itself is O(η⁶).
+
+**What it does not show.** The sample is random, not adversarial; the optimiser is local and started
+at the round sphere; and the result is numerical, not a proof. No explicit constant is derived for
+the l = 3 case, so this is evidence for the statement, not a theorem.
