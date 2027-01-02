@@ -21,6 +21,7 @@ audited with `#print axioms`.
 | M3″ | M3 and M3′ **with no hypothesis about an area**, when $A$ is defined as the infimum of $\int \psi^4 \lvert\nabla f\rvert$ over test functions $f$ | as in M3, M3′ | as in M3, M3′ | [`Capacity`](PenroseInequality/Capacity.lean) `capacity_penrose_closer`, `capacity_penrose_any_distance` |
 | M3‴ | That $A$ is at least $64\pi\alpha_i^2$ for every hole, so it is positive. For one black hole it is exactly $16\pi M^2$: equality | exact for one hole | positive masses only | [`CapacityLower`](PenroseInequality/CapacityLower.lean) `le_enclosingCapacity`, `enclosingCapacity_one` |
 | M3⁗ | For several holes, $A \ge 64\pi\sum_{i,j} \alpha_i^2\alpha_j/(\alpha_i + \tfrac{27}{16}d_{ij}) \ge 64\pi\sum_i\alpha_i^2$, with $d_{ij}$ the distance between holes | tends to $16\pi M^2$ as the holes merge; not sharp when they are apart | positive masses only | [`CapacityInteraction`](PenroseInequality/CapacityInteraction.lean) `interaction_le_enclosingCapacity` |
+| **Coarea step** | M3 and M3′ for the **least enclosing perimeter** (De Giorgi, metric $\psi^4\delta$, over bounded open sets containing the holes), with no hypothesis about it. The lower bounds hold too; for one black hole it is exactly $16\pi M^2$ | as in M3, M3′ | as in M3, M3′ | [`Perimeter`](PenroseInequality/Perimeter.lean) `perimeter_penrose_closer`, `perimeter_penrose_any_distance`; [`PerimeterLower`](PenroseInequality/PerimeterLower.lean) `enclosingPerimeter_one` |
 | M4 | If each of $n$ horizons satisfies the inequality alone, the total area satisfies it with a factor $1/\sqrt n$; arithmetic alone gives no better | $1/\sqrt n$ | none | [`Basic`](PenroseInequality/Basic.lean) |
 | M5 | A radial Jang graph with finite slope at one sphere never blows up further out, as long as the spheres there are untrapped. Going inwards, nothing is claimed | – | spherical symmetry | [`Jang`](PenroseInequality/Jang.lean) `jang_abs_lt_one` |
 | M6 | Near Schwarzschild, the least area drops by $8\varepsilon^2\frac{(l-1)(l+2)}{l^2+l+1}$ (units $4\pi S^2$) | second order | the quadratic form is derived on paper and checked numerically; only its algebra is in Lean | [`SecondVariation`](PenroseInequality/SecondVariation.lean) |
@@ -52,9 +53,12 @@ Lean theorems, for any number of holes and any positive masses. Curves are numer
   remark is not formalized.
 - **M3′** uses a different property of the least enclosing area: `A ≤ ∫ ψ⁴ |∇f|` for Lipschitz `f`
   with compact support that is 1 near the punctures. This follows from the coarea formula, which is
-  not in Mathlib and not formalized here.
-- **M3″** proves in Lean that the property used in M3′ implies the one used in M3. So a single step is
-  left on paper for both: the least enclosing area is at most that infimum (coarea formula).
+  not in Mathlib. The next two points replace it.
+- **M3″** proves in Lean that the property used in M3′ implies the one used in M3. So both hold
+  for that infimum.
+- **The coarea step** proves in Lean that the least enclosing perimeter is at most that infimum. On paper
+  only, and standard: for a smooth surface this perimeter is its area (divergence theorem), and allowing
+  only smooth surfaces gives the same infimum (Sard's theorem).
 - M3 is a special case of Bray's theorem, which is stronger than M3′ as well. Their value here is
   short, elementary, checked proofs.
 

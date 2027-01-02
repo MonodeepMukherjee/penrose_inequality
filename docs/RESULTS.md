@@ -22,9 +22,13 @@ Bray's theorem bounds both.
 **What is on paper only.** In both theorems $A$ enters through a property of the least enclosing area,
 stated as a hypothesis: for the first, that disjoint spheres around the holes have at least that
 much area; for the second, the coarea formula. Lean proves that the second property implies the
-first ([`Capacity`](../PenroseInequality/Capacity.lean)), so only the coarea step is left. The area defined there is exactly $16\pi M^2$ for one black hole
+first ([`Capacity`](../PenroseInequality/Capacity.lean)), so both hold for the infimum of $\int\psi^4\lvert\nabla f\rvert$. That infimum is exactly $16\pi M^2$ for one black hole
 ([`CapacityLower`](../PenroseInequality/CapacityLower.lean)), and at least the sum of the separate horizon areas for
-several ([`CapacityInteraction`](../PenroseInequality/CapacityInteraction.lean)). Proofs: [WRITEUP.md](WRITEUP.md).
+several ([`CapacityInteraction`](../PenroseInequality/CapacityInteraction.lean)). Lean also proves the coarea step
+([`Perimeter`](../PenroseInequality/Perimeter.lean)): the least enclosing perimeter, in De Giorgi's sense, is at
+most that infimum. So both theorems hold for it with no hypothesis about an area. What is left on paper
+is standard: that this perimeter is the area for smooth surfaces, and that smooth surfaces give the
+same infimum. Proofs: [WRITEUP.md](WRITEUP.md).
 
 ## 1. The sharp inequality at distance $M/\sqrt2$
 
@@ -132,5 +136,5 @@ lake exe cache get && lake build && bash scripts/verify_headline.sh
 python3 scripts/closer_holes.py && python3 scripts/test_function_lp.py
 ```
 
-The first must end with `[PASS] 27 headline theorems`. It fails if any of them depends on anything
+The first must end with `[PASS] 33 headline theorems`. It fails if any of them depends on anything
 beyond Lean's three standard axioms.
