@@ -1,0 +1,93 @@
+{
+ "setup": "psi = 1 + sum a_i/r_i, X = 16 sum a_i^2 (x-c_i)/r_i^3; sampling S = sum a_i = 1",
+ "status": "NUMERICAL (the factorisation in cap is exact)",
+ "passed": true,
+ "failures": [],
+ "points": 9600000,
+ "min_ratio_psi4_over_X": 0.9999999999999991,
+ "ratio_by_holes": {
+  "1": {
+   "sampled": 1.0000000000002085,
+   "polished": 0.9999999999999991
+  },
+  "2": {
+   "sampled": 1.000037528233159,
+   "polished": 1.000037155204771
+  },
+  "3": {
+   "sampled": 1.004218690444653,
+   "polished": 1.0041999264061205
+  },
+  "4": {
+   "sampled": 1.0003688483911437,
+   "polished": 1.000364337912928
+  },
+  "5": {
+   "sampled": 1.0012091962840532,
+   "polished": 1.0012066544181775
+  },
+  "6": {
+   "sampled": 1.0081299269593225,
+   "polished": 1.0080882802755877
+  },
+  "7": {
+   "sampled": 1.0078891367579224,
+   "polished": 1.007683938303411
+  },
+  "8": {
+   "sampled": 1.01669294858537,
+   "polished": 1.0166909316365949
+  }
+ },
+ "min_ratio_two_equal_holes_by_distance_over_S": {
+  "0.1": 1.9950126248290285,
+  "0.5": 1.884558563829074,
+  "1": 1.665426889052641,
+  "1.41421": 1.529317600324169,
+  "2": 1.4058067777766632,
+  "4": 1.2238945945812865,
+  "10": 1.095413320540108,
+  "100": 1.009950489612843,
+  "1000": 1.0009995004989392
+ },
+ "control_violations_of_1p01_X": 87398,
+ "flux": [
+  {
+   "surface": "all, round",
+   "flux": 76.40353333530378,
+   "expected": 76.40353333530376,
+   "error_over_full_flux": 1.8599734979318813e-16
+  },
+  {
+   "surface": "all, bumpy",
+   "flux": 76.4035333353038,
+   "expected": 76.40353333530376,
+   "error_over_full_flux": 5.579920493795644e-16
+  },
+  {
+   "surface": "hole 1 only, bumpy",
+   "flux": 50.26548245743668,
+   "expected": 50.26548245743669,
+   "error_over_full_flux": 9.299867489659407e-17
+  },
+  {
+   "surface": "hole 2 only, round",
+   "flux": 18.095573684677206,
+   "expected": 18.09557368467721,
+   "error_over_full_flux": 4.649933744829703e-17
+  },
+  {
+   "surface": "none, bumpy",
+   "flux": 1.1161179193627623e-16,
+   "expected": 0.0,
+   "error_over_full_flux": 1.4608197692436273e-18
+  }
+ ],
+ "cap": {
+  "exact_factorisation": true,
+  "samples": 2000000,
+  "max_value": 2.0,
+  "argmax": 1.0,
+  "capped_kernel_max": 1.0
+ }
+}

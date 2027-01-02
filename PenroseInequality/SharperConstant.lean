@@ -22,7 +22,7 @@ constant `1` for these data and is not proved here.
 
 The area `A` enters through the hypothesis `IsCoareaFloor`: `A ≤ ∫ ψ⁴ |∇f|` for every
 admissible test function `f`. That the least area enclosing the punctures has this property
-follows from the coarea formula; that step is on paper only, not in Lean.
+follows from the coarea formula; see `isCoareaFloor_area` in `PenroseInequality.Sandwich`.
 
 Let `u = ψ - 1` and `S = ∑ α`. We take `f = F u`, constant where `u ≤ 1 / 3`, with `F'`
 proportional to `(1 - 1 / (9 u²)) (1 + u)⁻⁴`. The Cauchy–Schwarz inequality
@@ -436,7 +436,7 @@ theorem sharper_area_le_of_isCoareaFloor [Nonempty ι] {α : ι → ℝ} {c : ι
 /-- **Penrose inequality with a non-sharp constant for any number of black holes at any
 distance.** For Brill–Lindquist data with arbitrary punctures and arbitrary positive masses,
 `√(A / 16π) ≤ √(18 / (128 log 2 - 75)) M`. The constant is not sharp: this is weaker than
-Bray's theorem. That the least enclosing area satisfies `hA` is proved on paper only. -/
+Bray's theorem. The least enclosing area satisfies `hA` by `isCoareaFloor_area`. -/
 theorem brillLindquist_penrose_any_distance_sharper [Nonempty ι] {α : ι → ℝ} {c : ι → E3}
     (hα : ∀ i, 0 < α i) {A M : ℝ} (hA : IsCoareaFloor (brillLindquist α c) c A)
     (hM : HasConformalMass (brillLindquist α c) M) :
