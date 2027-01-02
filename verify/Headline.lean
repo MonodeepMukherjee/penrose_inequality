@@ -101,6 +101,21 @@ example {ι : Type*} [Fintype ι] [Nonempty ι] (α : ι → ℝ) (c : ι → E3
 #print axioms capacity_penrose_any_distance
 #print axioms enclosingCapacity_ne_top
 
+/-! ### The explicit area is positive, and exactly `16 π M²` for one black hole -/
+
+example {ι : Type*} [Fintype ι] (α : ι → ℝ) (c : ι → E3) (hα : ∀ i, 0 < α i) (i : ι) :
+    ENNReal.ofReal (64 * π * α i ^ 2)
+      ≤ enclosingCapacity (fun x => 1 + ∑ i, α i / ‖x - c i‖) c :=
+  le_enclosingCapacity hα i
+
+example (α : ℝ) (c : E3) (hα : 0 < α) :
+    enclosingCapacity (fun x => 1 + ∑ _i : Unit, α / ‖x - c‖) (fun _ : Unit => c)
+      = ENNReal.ofReal (16 * π * (2 * α) ^ 2) :=
+  enclosingCapacity_one (α := fun _ : Unit => α) fun _ => hα
+#print axioms le_enclosingCapacity
+#print axioms enclosingCapacity_one
+#print axioms capacity_penrose_eq_one
+
 /-! ### M4. From one component to `n`: the constant `1 / √n` -/
 
 #print axioms penroseMass_sum_le_sqrt_card

@@ -135,7 +135,17 @@ fall linearly to 0 across shells of width `ε`. Then `|∇f| ≤ 1/ε` in the sh
 So the hypothesis of M3′ implies that of M3, and this is proved in Lean.
 
 **Still on paper only.** That the least enclosing area is at most `C` (the coarea formula, as in M3′). This one step
-now covers both theorems. Lean also has no lower bound on `C`.
+now covers both theorems.
+
+**Lower bound.** `C ≥ 64παᵢ²` for every puncture, and `C = 64πα² = 16πM²` for one black hole. Both are in Lean.
+On the ray `x = cᵢ + sω`, `ψ ≥ 1 + αᵢ/s`, so
+
+    s²ψ⁴ ≥ ((s + αᵢ)²/s)² ≥ (4αᵢ)² = 16αᵢ².
+
+For almost every `ω`, `f` is differentiable at almost every point of the ray (Rademacher), and `f` falls
+from 1 to 0 along it, so `∫ |∇f| ds ≥ 1`. In polar coordinates `∫ ψ⁴|∇f| ≥ 4π · 16αᵢ²`. For one hole the
+sphere `s = α` has area exactly `64πα²`, so this is an equality. For several holes it is far from sharp:
+it counts one hole at a time.
 
 ## M5. A barrier for the Jang equation
 
