@@ -100,6 +100,7 @@ Each script takes from seconds to about two minutes, and fails if its check fail
 | [`sandwich_check.py`](scripts/sandwich_check.py) | 224 configurations of 2 to 8 holes: consistent with both bounds on $A$ |
 | [`closer_holes.py`](scripts/closer_holes.py) | The spheres of M3 in 3D, 2 to 6 holes at the least allowed distance: area ≤ the proof's bound ≤ $16\pi M^2$ every time. For two equal holes, separate spheres centred at the punctures work down to $d \approx 0.607 M$ |
 | [`two_holes.py`](scripts/two_holes.py) | The ellipsoid around two equal holes has area below $16\pi M^2$ up to $d = M/\sqrt2$. Round spheres and confocal ellipsoids around both holes do not |
+| [`two_unequal_holes.py`](scripts/two_unequal_holes.py) | Two unequal holes closer than $0.61 M$: one ellipsoid is enough at every distance if the lighter hole has at least about 26% of the mass, and fails below that. An egg-shaped surface or two spheres worked in all 121 cases |
 | [`test_function_lp.py`](scripts/test_function_lp.py) | The integral behind the constant 1.1453 stays below its bound for 54 configurations of 2 to 10 holes. A linear program puts the best constant of this method between 1.138 and 1.139 (an estimate) |
 | [`optimal_surfaces.py`](scripts/optimal_surfaces.py) | Non-spherical surfaces (multipole, Cassini, level sets of $\psi$) around 2 to 6 holes, mostly closer than $M/\sqrt2$: in all 429 cases one has area at most $16\pi M^2$, up to rounding. Round spheres need a constant up to 1.0137 for two holes |
 
@@ -129,7 +130,8 @@ by `scripts/verify_and_log.py`. The layout and scripts follow
    $0.61 M$). Spheres centred at the punctures stop near $0.6075 M$ for two equal holes, so M8 is close to the
    limit of that method. For two equal holes the sharp bound is in Lean at every distance. On paper it is
    done for clusters within $0.19 M$. Two unequal holes, and three or more holes, at middle
-   distances are open for these methods.
+   distances are open for these methods. Numerically, one explicit ellipsoid is enough for two holes if the
+   lighter has at least 28% of the mass; more unequal masses need an egg-shaped surface.
 2. Put the cluster bound, and the constant $49/48$, into Lean. The last needs the
    isoperimetric inequality.
 3. State the general conjecture in Lean. This needs scalar curvature, ADM limits and

@@ -51,6 +51,27 @@ The margin is only about $0.045\,(d/M)^4$, so the proof needs precise bounds: se
 [WRITEUP.md](WRITEUP.md). Close holes have a common horizon, which can be larger than the least enclosing area
 and is not bounded here.
 
+## Two unequal holes: numerics only
+
+**Nothing in this section is proved.** Let $q \le \tfrac12$ be the lighter hole's share of the mass. From $d = 0.61 M$
+the sharp bound is a theorem (M8). Closer than that, [`two_unequal_holes.py`](../scripts/two_unequal_holes.py) asks
+which surfaces have area below $16\pi M^2$.
+
+| $q$ | the best ellipsoid works up to $d/M$ |
+| :-: | :-: |
+| 0.01 | 0.23 |
+| 0.05 | 0.26 |
+| 0.1 | 0.30 |
+| 0.2 | 0.42 |
+| 0.25 | 0.57 |
+| 0.3 to 0.5 | 0.61 (the whole range) |
+
+- **Comparable masses.** One ellipsoid is enough at every distance from $q \approx 0.257$. From $q \approx 0.276$ an explicit one
+  is: centred at the centre of mass, with half-axes $\tfrac M2(1 + 2.6\,q(1-q)s)$ and $\tfrac M2(1 - 1.5\,q(1-q)s)$, $s = (d/M)^2$.
+- **Very unequal masses.** Every ellipsoid is too large at middle distances, by up to about 0.1% at $d = M/2$ and $q = 0.1$.
+  An egg-shaped surface (14 Legendre modes) or two separate spheres worked in all 121 cases tried. The hardest have the
+  light hole near the heavy one's horizon, $d \approx M/2$: for $q = 0.005$ the margin there is about $10^{-5}$.
+
 ## 1. The sharp inequality at distance $M/\sqrt2$
 
 Put one sphere around each hole. If their total area is at most $16\pi M^2$, so is $A$. The earlier
