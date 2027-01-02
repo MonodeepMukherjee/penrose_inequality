@@ -26,6 +26,9 @@ public import PenroseInequality.FluxConstant
 public import PenroseInequality.Sandwich
 public import PenroseInequality.AreaComparison
 public import PenroseInequality.EqualHoles
+public import PenroseInequality.PolyPack
+public import PenroseInequality.TwoUnequal
+public import PenroseInequality.TwoUnequalCertificate
 public import PenroseInequality.SphericalMean
 public import PenroseInequality.CloserStill
 public import PenroseInequality.EnclosingSphere
