@@ -1,0 +1,71 @@
+{
+  "description": "Jacobian study of the two-unequal-hole ellipsoid defect F = (area-1)/v^2",
+  "family": "A = 1 + 0.7 v, B = 1 - 0.37 v, v = q(1-q)d^2, units S = M/2 = 1",
+  "grid": {
+    "n": 81,
+    "q_range": [
+      0.3333333333333333,
+      0.6666666666666666
+    ],
+    "d_range": [
+      0.1,
+      1.22
+    ]
+  },
+  "grid_max": {
+    "q": 0.3333333333333333,
+    "d": 1.22,
+    "F": -0.028031052376836074
+  },
+  "steepest_grid_point": {
+    "q": 0.6666666666666666,
+    "d": 1.22,
+    "grad_F": [
+      0.29080850775554945,
+      0.034131774101497925
+    ]
+  },
+  "refined_worst": {
+    "q": 0.3333333333333333,
+    "d": 1.22,
+    "F": -0.028031052376836074,
+    "on_boundary": true,
+    "grad_F": [
+      -0.2908085072507449,
+      0.03413177460803718
+    ],
+    "grad_norm": 0.29280465489349794,
+    "raw_singular_values": [
+      0.7356636676415091,
+      0.025966946212472183
+    ],
+    "kappa": 28.33077334631527,
+    "sharpest_direction_dq_dd": [
+      0.6762030297136503,
+      0.7367153199208499
+    ],
+    "v": 0.3307555555555556
+  },
+  "most_ill_conditioned": [
+    {
+      "q": 0.33749999999999997,
+      "d": 0.1,
+      "kappa": 1000000.0
+    },
+    {
+      "q": 0.33749999999999997,
+      "d": 0.114,
+      "kappa": 1000000.0
+    },
+    {
+      "q": 0.3333333333333333,
+      "d": 0.1,
+      "kappa": 1000000.0
+    }
+  ],
+  "targets": [
+    "Split the lemma along the sharpest direction at the refined worst point (raw_singular_values, sharpest_direction_dq_dd).",
+    "Give the steepest grid point the largest margin: it moves F most per unit change.",
+    "If on_boundary is true, the worst case sits on the edge of the scanned box and the box itself needs a separate lemma."
+  ]
+}
