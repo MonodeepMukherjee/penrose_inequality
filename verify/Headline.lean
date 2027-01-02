@@ -116,6 +116,21 @@ example (α : ℝ) (c : E3) (hα : 0 < α) :
 #print axioms enclosingCapacity_one
 #print axioms capacity_penrose_eq_one
 
+/-! ### The lower bound that counts every black hole -/
+
+example {ι : Type*} [Fintype ι] [Nonempty ι] (α : ι → ℝ) (c : ι → E3) (hα : ∀ i, 0 < α i) :
+    ENNReal.ofReal (64 * π * ∑ i, ∑ j, α i ^ 2 * α j / (α i + 27 / 16 * dist (c i) (c j)))
+      ≤ enclosingCapacity (fun x => 1 + ∑ i, α i / ‖x - c i‖) c :=
+  interaction_le_enclosingCapacity hα
+
+example {ι : Type*} [Fintype ι] [Nonempty ι] (α : ι → ℝ) (c : ι → E3) (hα : ∀ i, 0 < α i) :
+    ENNReal.ofReal (64 * π * ∑ i, α i ^ 2)
+      ≤ enclosingCapacity (fun x => 1 + ∑ i, α i / ‖x - c i‖) c :=
+  sum_le_enclosingCapacity hα
+#print axioms interaction_le_enclosingCapacity
+#print axioms sum_le_enclosingCapacity
+#print axioms tendsto_interaction
+
 /-! ### M4. From one component to `n`: the constant `1 / √n` -/
 
 #print axioms penroseMass_sum_le_sqrt_card

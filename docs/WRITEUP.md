@@ -144,8 +144,22 @@ On the ray `x = cᵢ + sω`, `ψ ≥ 1 + αᵢ/s`, so
 
 For almost every `ω`, `f` is differentiable at almost every point of the ray (Rademacher), and `f` falls
 from 1 to 0 along it, so `∫ |∇f| ds ≥ 1`. In polar coordinates `∫ ψ⁴|∇f| ≥ 4π · 16αᵢ²`. For one hole the
-sphere `s = α` has area exactly `64πα²`, so this is an equality. For several holes it is far from sharp:
-it counts one hole at a time.
+sphere `s = α` has area exactly `64πα²`, so this is an equality.
+
+**Several holes.** Write `dᵢⱼ = |cᵢ - cⱼ|`. At any distances,
+
+    C ≥ 64π Σᵢ Σⱼ αᵢ²αⱼ / (αᵢ + (27/16) dᵢⱼ).
+
+The terms `i = j` give `64π Σαᵢ²`, the separate horizon areas. As the holes merge, the bound tends to
+`64πS² = 16πM²`. All of this is in Lean. Put `wᵢ = Σⱼ αᵢ²αⱼ/(αᵢ + (27/16)dᵢⱼ)`. The ray argument gives
+`∫ 16wᵢ|x - cᵢ|⁻²|∇f| ≥ 64πwᵢ`, so it is enough that `Σ 16wᵢ/rᵢ² ≤ ψ⁴`, where `rᵢ = |x - cᵢ|`. With `u = Σαᵢ/rᵢ`
+and `rⱼ ≤ rᵢ + dᵢⱼ`, each term of `wᵢ/rᵢ²` is at most `max(1, 16u/27)·(αᵢ/rᵢ)(αⱼ/rⱼ)`. Adding them up leaves
+
+    16u² max(1, 16u/27) ≤ (1 + u)⁴,
+
+which is `(1 - u)² ≥ 0` in the first case and `27(1+u)⁴ - 256u³ = (u-3)²(27u²+14u+3) ≥ 0` in the second.
+For separated holes the bound is not sharp. Two equal holes at distance `M/√2` get `0.587·16πM²`, while the
+best spheres centred at the punctures give the upper bound `0.918·16πM²`.
 
 ## M5. A barrier for the Jang equation
 

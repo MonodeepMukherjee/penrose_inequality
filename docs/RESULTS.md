@@ -23,7 +23,8 @@ Bray's theorem bounds both.
 stated as a hypothesis: for the first, that disjoint spheres around the holes have at least that
 much area; for the second, the coarea formula. Lean proves that the second property implies the
 first ([`Capacity`](../PenroseInequality/Capacity.lean)), so only the coarea step is left. The area defined there is exactly $16\pi M^2$ for one black hole
-([`CapacityLower`](../PenroseInequality/CapacityLower.lean)). Proofs: [WRITEUP.md](WRITEUP.md).
+([`CapacityLower`](../PenroseInequality/CapacityLower.lean)), and at least the sum of the separate horizon areas for
+several ([`CapacityInteraction`](../PenroseInequality/CapacityInteraction.lean)). Proofs: [WRITEUP.md](WRITEUP.md).
 
 ## 1. The sharp inequality at distance $M/\sqrt2$
 
@@ -131,5 +132,5 @@ lake exe cache get && lake build && bash scripts/verify_headline.sh
 python3 scripts/closer_holes.py && python3 scripts/test_function_lp.py
 ```
 
-The first must end with `[PASS] 24 headline theorems`. It fails if any of them depends on anything
+The first must end with `[PASS] 27 headline theorems`. It fails if any of them depends on anything
 beyond Lean's three standard axioms.
