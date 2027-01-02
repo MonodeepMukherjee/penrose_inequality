@@ -16,7 +16,7 @@ infimum of the De Giorgi perimeter in the metric $\psi^4\delta$ over bounded set
 contain a neighbourhood of every puncture ([`AreaDefinition`](../PenroseInequality/AreaDefinition.lean)).
 
 A second, independent proof of this step was merged at the same time, for the least perimeter over *open* sets
-([`Perimeter`](../PenroseInequality/Perimeter.lean), [`PerimeterLower`](../PenroseInequality/PerimeterLower.lean)). The constant 1.0566 and the lower bounds
+([`Perimeter`](../PenroseInequality/Perimeter.lean), [`PerimeterLower`](../PenroseInequality/PerimeterLower.lean)). The constants 1.0566 and $49/48$ and the lower bounds
 hold for both definitions ([`AreaComparison`](../PenroseInequality/AreaComparison.lean)). Theorems listed here are in the namespace `Penrose.Area`.
 
 | Statement | Condition | Lean |
@@ -27,7 +27,8 @@ hold for both definitions ([`AreaComparison`](../PenroseInequality/AreaCompariso
 | $\sqrt{A/16\pi} \le M$ | two holes at any distance, mass ratio at most 2 | [`area_penrose_two_unequal`](../PenroseInequality/TwoUnequal.lean) |
 | $\sqrt{A/16\pi} \le \sqrt{1 + (2\delta/M)^2}\,M$ | all holes within $\delta$ of a point | [`area_penrose_enclosed`](../PenroseInequality/EnclosingSphere.lean) |
 | $\sqrt{A/16\pi} \le 1.0147\,M$ | all mutual distances at most $M/4$ | [`area_penrose_diameter`](../PenroseInequality/CentredSphere.lean) |
-| $\sqrt{A/16\pi} \le 1.0566\,M$ (before: 1.1453) | none | [`area_penrose_flux`](../PenroseInequality/Sandwich.lean) |
+| $\sqrt{A/16\pi} \le \tfrac{49}{48}\,M$ | none | [`area_penrose_near_sharp`](../PenroseInequality/AreaNearSharp.lean) |
+| $\sqrt{A/16\pi} \le 1.0566\,M$ (before: 1.1453), by a shorter proof | none | [`area_penrose_flux`](../PenroseInequality/Sandwich.lean) |
 | $A \le (1 + \tfrac{11}{40}(2 - D^2))\,16\pi M^2$ | distances at least $DM/2$, $1 \le D \le \sqrt2$ | [`area_le_nearConstant`](../PenroseInequality/Sandwich.lean) |
 | $A \ge 16\pi \sum m_i^2$ | none | [`sum_sq_le_leastEnclosingArea`](../PenroseInequality/LowerBound.lean) |
 | $A \ge 16\pi\bigl[\sum m_i^2 + \sum_{i<j} 2 m_i m_j \frac{\mu_{ij}}{\mu_{ij} + d_{ij}}\bigr]$, $\mu_{ij} = \frac{m_i + m_j}{2}$ | none | [`interaction_le_area`](../PenroseInequality/Sandwich.lean) |
@@ -35,7 +36,7 @@ hold for both definitions ([`AreaComparison`](../PenroseInequality/AreaCompariso
 | $A = 16\pi M^2$ | one hole | [`leastEnclosingArea_single`](../PenroseInequality/Sandwich.lean) |
 | $A \to 16\pi \sum m_i^2$ | fixed masses, all distances tend to infinity | [`tendsto_area_far`](../PenroseInequality/Sandwich.lean) |
 
-The bound with $D$ beats 1.0566 only for distances above about $0.628 M$, where the sharp bound from $0.61 M$ is
+The bound with $D$ beats $49/48$ only for distances above about $0.68 M$, where the sharp bound from $0.61 M$ is
 better still. That one and the bound with $\delta$ are explained in [RESULTS.md](RESULTS.md).
 
 ![Two-sided bounds for two equal holes](figures/sandwich_bounds.png)
@@ -75,7 +76,8 @@ the convex function $(u - \tfrac12)_+$,
 
 $$C \le \frac{27\sqrt7}{64}\cdot 16\pi M^2, \qquad \sqrt{\tfrac{27\sqrt7}{64}} < 1.0566 .$$
 
-On paper, the classical isoperimetric inequality improves this to $49/48 < 1.0209$. That version is not in Lean.
+The isoperimetric inequality improves this to $49/48 < 1.0209$, now also in Lean:
+[RESULTS.md](RESULTS.md#the-constant-4948-at-any-distance).
 Details: [notes](notes/any_distance_constant.md).
 
 ### 3. Three or more equal holes
@@ -154,7 +156,6 @@ sharp bound itself is Bray's.
 | :--- | :--- |
 | Two equal holes, **any** distance $d > 0$ (**now also in Lean**, by a different proof: [`TwoHoles`](../PenroseInequality/TwoHoles.lean)): an explicit enclosing surface has area below $16\pi M^2$ | two separate computer-assisted proofs: [`two_hole_certificate.py`](../scripts/two_hole_certificate.py) (exact fractions), [`interval_two_holes.py`](../scripts/interval_two_holes.py) (interval arithmetic). [Notes](notes/two_equal_holes.md) |
 | Any number of holes within coordinate diameter $0.19 M$ (two holes: $0.24 M$): the same | computer-assisted: [`small_diameter_certificate.py`](../scripts/small_diameter_certificate.py). [Notes](notes/small_clusters.md) |
-| Any distance, constant $49/48$ | by hand. [Notes](notes/any_distance_constant.md) |
 | $A$ of two clusters together is at least the sum of their separate $A$, if each fits in a ball of radius 0.55 times its own mass parameter. **Open in general** | by hand. [Notes](notes/superadditivity.md) |
 | For large distances, $A = 16\pi\bigl[\sum m_i^2 + \sum_{i<j} m_i m_j (m_i + m_j)/d_{ij}\bigr]$ up to second order in $1/d$ | by hand. [Notes](notes/lower_bound_with_interaction.md) |
 

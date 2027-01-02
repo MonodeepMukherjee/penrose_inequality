@@ -380,6 +380,34 @@ example {ι : Type*} [Fintype ι] (a : ℝ) (ha : 0 < a) (c : ι → E3)
 #print axioms perimeter_penrose_equal
 #print axioms equalDistance_three_lt
 
+/-! ### M11. Any number of black holes at any distance, constant `49 / 48`
+
+Not sharp. In the second statement `ρ = -Δψ ≥ 0` is the source in the Hamiltonian constraint of
+maximal conformally flat data with `K ≠ 0`; that equation is on paper only. -/
+
+example {ι : Type*} [Fintype ι] [Nonempty ι] (α : ι → ℝ) (c : ι → E3) (hα : ∀ i, 0 < α i) :
+    √((Area.leastEnclosingArea (fun x => 1 + ∑ i, α i / ‖x - c i‖) c).toReal / (16 * π))
+      ≤ 49 / 48 * (2 * ∑ i, α i) :=
+  Area.area_penrose_near_sharp hα
+
+example {ι : Type*} [Fintype ι] [Nonempty ι] (α : ι → ℝ) (c : ι → E3) (ρ : E3 → ℝ) (B M : ℝ)
+    (hα : ∀ i, 0 < α i) (h0 : ∀ y, 0 ≤ ρ y) (hB : ∀ y, ρ y ≤ B)
+    (hi : MeasureTheory.Integrable ρ)
+    (adm : Tendsto (fun x => 2 * ‖x‖ * ((1 + ∑ i, α i / ‖x - c i‖
+      + (4 * π)⁻¹ * ∫ y, ρ y / ‖x - y‖) - 1)) (Bornology.cobounded E3) (𝓝 M)) :
+    √((Area.leastEnclosingArea (fun x => 1 + ∑ i, α i / ‖x - c i‖
+      + (4 * π)⁻¹ * ∫ y, ρ y / ‖x - y‖) c).toReal / (16 * π)) ≤ 49 / 48 * M :=
+  Area.puncture_area_penrose_near_sharp hα h0 hB hi adm
+
+#print axioms Area.area_penrose_near_sharp
+#print axioms Area.puncture_area_penrose_near_sharp
+#print axioms Area.puncture_area_ne_top
+#print axioms perimeter_penrose_near_sharp
+#print axioms capacity_penrose_near_sharp
+#print axioms volume_superlevel_le
+#print axioms isoperimetric_fun
+#print axioms BrunnMinkowski3D.brunnMinkowski3D
+
 /-! ### Spherical symmetry, `K ≠ 0` allowed: outermost horizon, charge, `Λ`, dimension `n` -/
 
 #print axioms SphericalData.exists_penrose

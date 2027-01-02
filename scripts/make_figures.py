@@ -682,7 +682,7 @@ def capacity_constant_landscape():
     bx = f.add_axes([.69, .29, .285, .475])
     d = np.linspace(0, .61, 400)
     bx.plot([0, 2**-.5, 2**-.5, 1.1], [c_any, c_any, 1, 1], color=ORANGE)
-    bx.plot(np.r_[d, .61, 1.1], np.r_[np.minimum.reduce([np.sqrt(1 + d * d), centred(2 * d), c_any + 0 * d]), 1, 1], color=AQUA,
+    bx.plot(np.r_[d, .61, 1.1], np.r_[np.minimum.reduce([np.sqrt(1 + d * d), centred(2 * d), 49 / 48 + 0 * d]), 1, 1], color=AQUA,
             lw=3.4)
     w = Z["spheres"].max(0)
     bx.plot(fine_d, w, color=BLUE, lw=2.8)
@@ -691,7 +691,7 @@ def capacity_constant_landscape():
     bx.set_title("Worst case over the mass ratio", size=15.5, loc="left", pad=10)
     bx.text(.02, c_any + .0015, "orange: 1.0566, then 1 from 0.707 M (M3′, M3)", size=14,
             va="bottom")
-    bx.text(.735, 1.053, "green: lower for\nclose holes, 1\nfrom 0.61 M (M8)", size=14, va="top",
+    bx.text(.735, 1.053, "green: 49/48 (M11),\nless for close holes,\n1 from 0.61 M (M8)", size=14, va="top",
             linespacing=1.3)
     bx.annotate("round spheres,\nnumerics", (.585, 1.0135), (.76, 1.022), size=14, color=INK2,
                 linespacing=1.3, va="center", arrowprops=dict(arrowstyle="-", color=INK2, lw=1.3))

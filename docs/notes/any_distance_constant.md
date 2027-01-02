@@ -1,4 +1,4 @@
-> Working note, written and then checked by separate AI agents. Theorem A is in Lean (`FluxConstant`); Theorem B (49/48) and the cluster bound are on paper.
+> Working note, written and then checked by separate AI agents. Theorem A is in Lean (`FluxConstant`), and so is Theorem B (49/48), by a variant of the proof below (`NearSharp`, `AreaNearSharp`). The cluster bound is on paper.
 > Time-symmetric data ($K = 0$), where Bray's theorem (2001) already gives the sharp inequality.
 > No claim of novelty. "Area" is the least area enclosing the punctures, not the horizon area.
 
@@ -68,6 +68,6 @@ It does not improve the worst case over all configurations: one tight cluster st
 
 ## Not checked / open
 
-Theorem B in Lean needs the isocapacitary volume bound, which I did not look for in Mathlib. Novelty not
+Theorem B is now in Lean, with its own proof of the volume bound (`volume_superlevel_le`). Novelty not
 searched. Next: a stability version of Cauchy-Schwarz, which is very lossy when the holes are spread out.
 ```

@@ -31,6 +31,7 @@ audited with `#print axioms`.
 | M8″ | Any number of black holes, all within $\eta M/2$ of their **centre of mass**, $\eta < 1$. Example: all mutual distances at most $M/4$ | $1 + O(\eta^4)$ on $M$; $1.0147$ in the example | positive masses only | [`CentredSphere`](PenroseInequality/CentredSphere.lean) `area_penrose_centred`, `area_penrose_diameter` |
 | M9 | **M8 for $n \ge 3$ equal black holes, at smaller distances** | sharp | equal masses, distance at least $\frac{M}{2n}\sqrt{(1+\sqrt n)^2 + \frac1n}$: $0.466 M$ for three, $0.381 M$ for four | [`EqualHoles`](PenroseInequality/EqualHoles.lean) `area_penrose_equal` |
 | M10 | **Two unequal black holes at any distance**, $K = 0$ | sharp | two holes, neither mass parameter more than twice the other | [`TwoUnequal`](PenroseInequality/TwoUnequal.lean) `area_penrose_two_unequal` |
+| M11 | **Any number of black holes at any distance, a better constant than M3′**; a source term in the conformal factor is allowed, which covers maximal conformally flat puncture data with $K \ne 0$ | $49/48 < 1.0209$ on $M$, **not sharp** | positive masses; source $\rho \ge 0$ bounded and integrable. That $K$ and the energy density give such a $\rho$ is on paper | [`AreaNearSharp`](PenroseInequality/AreaNearSharp.lean) `area_penrose_near_sharp`, `puncture_area_penrose_near_sharp` |
 
 Start with [`verify/Headline.lean`](verify/Headline.lean), which restates the main theorems with
 every hypothesis visible. [docs/WRITEUP.md](docs/WRITEUP.md) has the proofs in ordinary mathematics.
@@ -41,11 +42,11 @@ distance at least $\tfrac32 M$ ([`BrillLindquist`](PenroseInequality/BrillLindqu
 ([`AnyDistance`](PenroseInequality/AnyDistance.lean)) and $1.1453$
 ([`SharperConstant`](PenroseInequality/SharperConstant.lean)) at any distance.
 
-M8 improves M3. M8″ improves M3′ for holes within $0.31 M$ of their centre of mass, and M8′ for holes within $0.17 M$
-of any point. They hold for the same $A$, with no hypothesis about it.
+M8 improves M3, and M11 improves M3′. M8″ improves M11 for holes within $0.26 M$ of their centre of mass, and M8′ for holes
+within $0.10 M$ of any point. They hold for the same $A$, with no hypothesis about it.
 
 **[docs/AREA_BOUNDS.md](docs/AREA_BOUNDS.md)** has the latest results in detail, with 14 figures in 8K, and the results that are
-so far on paper only. [docs/RESULTS.md](docs/RESULTS.md) covers M3, the constant 1.1453, M8, M8′ and M8″.
+so far on paper only. [docs/RESULTS.md](docs/RESULTS.md) covers M3, the constant 1.1453, M8, M8′, M8″ and M11.
 
 ![Modules and what they prove](docs/figures/proof_map.png)
 
@@ -132,13 +133,13 @@ by `scripts/verify_and_log.py`. The layout and scripts follow
 
 ## Next steps
 
-1. Close the gap between M3′ (any distance, constant 1.0566) and M8 (sharp, distance at least
+1. Close the gap between M11 (any distance, constant $49/48$) and M8 (sharp, distance at least
    $0.61 M$). Spheres centred at the punctures stop near $0.6075 M$ for two equal holes, so M8 is close to the
    limit of that method. For two equal holes the sharp bound is in Lean at every distance. On paper it is
    done for clusters within $0.19 M$. M9 goes further for equal masses, and M10 settles two holes with mass
    ratio up to 2. More unequal pairs, and three or more holes, at the remaining middle distances are open for
    these methods.
-2. Put the cluster bound into Lean (M8″ comes within $O(\eta^4)$ of it; the rest needs a deformed sphere), and the constant $49/48$. The last needs the
-   isoperimetric inequality.
+2. Put the cluster bound into Lean (M8″ comes within $O(\eta^4)$ of it; the rest needs a
+   deformed sphere).
 3. State the general conjecture in Lean. This needs scalar curvature, ADM limits and
    enclosing cuts on a manifold.
