@@ -170,6 +170,20 @@ example (α : ℝ) (c : E3) (hα : 0 < α) :
 #print axioms interaction_le_enclosingPerimeter
 #print axioms enclosingPerimeter_one
 
+/-! ### Two equal black holes: sharp at every distance -/
+
+example (α : ℝ) (hα : 0 < α) (c : Fin 2 → E3) :
+    √((enclosingPerimeter (fun x => 1 + ∑ i, α / ‖x - c i‖) c).toReal / (16 * π))
+      ≤ 2 * (α + α) :=
+  two_holes_perimeter hα c
+
+example (α : ℝ) (hα : 0 < α) (c : Fin 2 → E3) :
+    √((enclosingCapacity (fun x => 1 + ∑ i, α / ‖x - c i‖) c).toReal / (16 * π))
+      ≤ 2 * (α + α) :=
+  two_holes_capacity hα c
+#print axioms two_holes_perimeter
+#print axioms two_holes_capacity
+
 /-! ### M4. From one component to `n`: the constant `1 / √n` -/
 
 #print axioms penroseMass_sum_le_sqrt_card

@@ -21,6 +21,7 @@ audited with `#print axioms`.
 | M3″ | M3 and M3′ **for the least enclosing area itself** (De Giorgi perimeter), coarea step included | as in M3, M3′ | as in M3, M3′ | [`Coarea`](PenroseInequality/Coarea.lean), [`Sandwich`](PenroseInequality/Sandwich.lean) `area_penrose_closer` |
 | M3‴ | **Lower bounds**, at any distance: $A \ge 16\pi\sum m_i^2$, and more when holes are close. For two equal holes $A \ge 16\pi M^2\frac{M+d}{M+2d}$ | exact for one hole, and in the limit of large distances | positive masses only | [`LowerBound`](PenroseInequality/LowerBound.lean), [`Sandwich`](PenroseInequality/Sandwich.lean) `interaction_le_area` |
 | | **A second, independent proof** of the coarea step and of lower bounds, for the least perimeter over *open* sets. The two definitions are compared in [`AreaComparison`](PenroseInequality/AreaComparison.lean) | as in M3, 1.0566 | as in M3, M3′ | [`Perimeter`](PenroseInequality/Perimeter.lean) `perimeter_penrose_closer`, [`PerimeterLower`](PenroseInequality/PerimeterLower.lean) `enclosingPerimeter_one`, [`CapacityInteraction`](PenroseInequality/CapacityInteraction.lean) |
+| **Two equal holes** | **Two equal black holes at any distance**: the least enclosing area satisfies the inequality | **sharp** | two holes, equal masses | [`TwoHoles`](PenroseInequality/TwoHoles.lean) `two_holes_perimeter` |
 | M4 | If each of $n$ horizons satisfies the inequality alone, the total area satisfies it with a factor $1/\sqrt n$; arithmetic alone gives no better | $1/\sqrt n$ | none | [`Basic`](PenroseInequality/Basic.lean) |
 | M5 | A radial Jang graph with finite slope at one sphere never blows up further out, as long as the spheres there are untrapped. Going inwards, nothing is claimed | – | spherical symmetry | [`Jang`](PenroseInequality/Jang.lean) `jang_abs_lt_one` |
 | M6 | Near Schwarzschild, moving the throat lowers its area by $8\varepsilon^2\frac{(l-1)(l+2)}{l^2+l+1}$ (units $4\pi S^2$) | second order | the expansion is in Lean, given the integrals of a spherical harmonic; that other surfaces do no better is not proved | [`SecondVariationExpansion`](PenroseInequality/SecondVariationExpansion.lean) |
@@ -57,6 +58,8 @@ Lean theorems, for any number of holes and any positive masses. Curves are numer
   but not formalized here.
 - **M6** assumes the integrals of a spherical harmonic; that such functions exist is not proved in Lean.
 - **M7** concerns symmetric spheres only: "outermost" means outermost among them.
+- **Two equal holes** closer than $M/\sqrt2$: one ellipsoid around both has area below $16\pi M^2$. The proof
+  ends in polynomial inequalities, which a checker proved correct in Lean settles inside the kernel.
 - M3 is a special case of Bray's theorem, which is stronger than M3′ as well. Their value here is
   short, elementary, checked proofs.
 
@@ -92,6 +95,7 @@ Each script takes from seconds to about two minutes, and fails if its check fail
 | [`two_hole_axisym.py`](scripts/two_hole_axisym.py) | Two equal holes: one common surface has the least area below $d \approx 0.612 M$, and it disappears at $d \approx 0.766 M$ |
 | [`sandwich_check.py`](scripts/sandwich_check.py) | 224 configurations of 2 to 8 holes: consistent with both bounds on $A$ |
 | [`closer_holes.py`](scripts/closer_holes.py) | The spheres of M3 in 3D, 2 to 6 holes at the least allowed distance: area ≤ the proof's bound ≤ $16\pi M^2$ every time. For two equal holes, separate spheres centred at the punctures work down to $d \approx 0.607 M$ |
+| [`two_holes.py`](scripts/two_holes.py) | The ellipsoid around two equal holes has area below $16\pi M^2$ up to $d = M/\sqrt2$. Round spheres and confocal ellipsoids around both holes do not |
 | [`test_function_lp.py`](scripts/test_function_lp.py) | The integral behind the constant 1.1453 stays below its bound for 54 configurations of 2 to 10 holes. A linear program puts the best constant of this method between 1.138 and 1.139 (an estimate) |
 
 These are checks on finite samples, not proofs. The Bowen–York data have $\mathrm{tr}\, K = 0$, so
@@ -117,9 +121,10 @@ by `scripts/verify_and_log.py`. The layout and scripts follow
 ## Next steps
 
 1. Close the gap between M3′ (any distance, constant 1.0566) and M3 (sharp, distance at least
-   $M/\sqrt2$). On paper the sharp bound is done for two equal holes at every distance, and for
-   clusters within $0.19 M$; three or more holes at middle distances are open for these methods.
-2. Put those two computer-assisted proofs, and the constant $49/48$, into Lean. The last needs the
+   $M/\sqrt2$). For two equal holes the sharp bound is in Lean at every distance. On paper it is
+   done for clusters within $0.19 M$. Two unequal holes, and three or more holes, at middle
+   distances are open for these methods.
+2. Put the cluster bound, and the constant $49/48$, into Lean. The last needs the
    isoperimetric inequality.
 3. State the general conjecture in Lean. This needs scalar curvature, ADM limits and
    enclosing cuts on a manifold.

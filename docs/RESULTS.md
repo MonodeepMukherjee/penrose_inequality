@@ -1,6 +1,6 @@
 # Results, January 2027: closer black holes and a better constant
 
-Two theorems about Brill–Lindquist data: any number of black holes at rest, with any positive masses.
+Three theorems about Brill–Lindquist data: any number of black holes at rest, with any positive masses.
 $M$ is the ADM mass, $A$ is the least area of a surface enclosing all the
 punctures (the centres of the holes), and $d$ is the
 smallest coordinate distance between two of them.
@@ -8,10 +8,11 @@ smallest coordinate distance between two of them.
 | Theorem | Before | Now | Lean |
 | :--- | :-: | :-: | :--- |
 | Sharp inequality $\sqrt{A/16\pi} \le M$ for separated punctures | $d \ge 1.5 M$ | $d \ge M/\sqrt2 \approx 0.707 M$ | [`brillLindquist_penrose_closer`](../PenroseInequality/CloserHoles.lean) |
+| Sharp inequality for two equal holes | $d \ge M/\sqrt2$ | every $d$ | [`two_holes_perimeter`](../PenroseInequality/TwoHoles.lean) |
 | $\sqrt{A/16\pi} \le c\,M$ at every distance | $c = 1.378$ | $c = 1.1453$ | [`brillLindquist_penrose_any_distance_sharper`](../PenroseInequality/SharperConstant.lean) |
 
 **What this is not.** These data have $K = 0$, and for $K = 0$ Bray proved the sharp inequality in full
-in 2001. So neither theorem is a new case of the Penrose inequality. What they add is a short,
+in 2001. So none of them is a new case of the Penrose inequality. What they add is a short,
 elementary, machine-checked proof. The general spacetime inequality is not proved here.
 
 **Which area is bounded.** Holes close enough to share a common horizon (two equal holes with
@@ -20,7 +21,30 @@ $0.985 \cdot 16\pi M^2$, against $0.918$ for separate spheres. These theorems bo
 Bray's theorem bounds both.
 
 **Update, 2 January 2027.** The constant is now 1.0566, and the coarea step, which was on paper, is now in Lean, so
-both theorems hold for the least enclosing area itself. See [AREA_BOUNDS.md](AREA_BOUNDS.md). Proofs: [WRITEUP.md](WRITEUP.md).
+all three theorems hold for the least enclosing area itself. See [AREA_BOUNDS.md](AREA_BOUNDS.md). Proofs: [WRITEUP.md](WRITEUP.md).
+
+## Two equal holes at every distance
+
+From $d = M/\sqrt2$ outwards, one sphere around each hole is enough. Closer than that, use one surface
+around both: an ellipsoid with half-axes $\tfrac M2(1 + \tfrac35 s)$ along the line of the holes and
+$\tfrac M2(1 - \tfrac25 s)$ across it, where $s = (d/M)^2$. Areas are divided by $16\pi M^2$
+([`two_holes.py`](../scripts/two_holes.py)):
+
+| $d/M$ | this ellipsoid | best confocal ellipsoid | best round sphere |
+| :-: | :-: | :-: | :-: |
+| 0.1 | 0.99999 | 1.00000 | 1.00003 |
+| 0.2 | 0.99991 | 1.00007 | 1.00048 |
+| 0.3 | 0.99957 | 1.00035 | 1.00240 |
+| 0.4 | 0.99866 | 1.00109 | 1.00728 |
+| 0.5 | 0.99681 | 1.00255 | 1.01652 |
+| 0.6 | 0.99369 | 1.00502 | 1.03082 |
+| 0.65 | 0.99160 | 1.00669 | 1.03988 |
+| 0.7 | 0.98917 | 1.00867 | 1.05014 |
+| 0.7071 | 0.98880 | 1.00897 | 1.05170 |
+
+The margin is only about $0.045\,(d/M)^4$, so the proof needs precise bounds: see
+[WRITEUP.md](WRITEUP.md). Close holes have a common horizon, which can be larger than the least enclosing area
+and is not bounded here.
 
 ## 1. The sharp inequality at distance $M/\sqrt2$
 
@@ -125,7 +149,7 @@ pip install matplotlib pillow && python3 scripts/make_figures.py separation_thre
 lake exe cache get && lake build && bash scripts/verify_headline.sh
 ```
 ```bash
-python3 scripts/closer_holes.py && python3 scripts/test_function_lp.py
+python3 scripts/closer_holes.py && python3 scripts/test_function_lp.py && python3 scripts/two_holes.py
 ```
 
 The first must end with `[PASS]`. It fails if any of them depends on anything

@@ -205,6 +205,36 @@ best spheres centred at the punctures give the upper bound `0.918·16πM²`.
 perimeter over measurable sets containing a neighbourhood of each puncture, so `A ≤ P` (`AreaComparison`). Two
 equal holes at distance `M/√2` get `0.707·16πM²`. Proof: [notes](notes/lower_bound_with_interaction.md).
 
+## Two equal holes at every distance
+
+Take masses `αᵢ = S/2`, `M = 2S`, distance `d = 2Sa`, and `s = a²`. For `d ≥ M/√2` use M3. Otherwise `a ≤ 5/7`, and one
+ellipsoid around both holes has area at most `16πM² = 64πS²`. Its half-axes are `SP` along the line of the holes and
+`SB` across it, with `P = 1 + 3s/5`, `B = 1 - 2s/5`. All of this is in Lean.
+
+**From the ellipsoid to the sphere.** Let `L` be the linear map that takes the unit sphere to the ellipsoid. A test
+function that falls from 1 to 0 as `|L⁻¹x|` goes from 1 to `1 + ε` shows, as for round spheres, that
+
+    C ≤ ∫_{S²} det L · |L⁻¹ω| · ψ(Lω)⁴ dω.
+
+With `t = ω·e` and `y = at`, the distances to the holes are `S√D(±y)`, and
+
+    D(y) = B² + s - 2Py + (2 + s/5)y²,     det L·|L⁻¹ω| = S²B√(P² - (2 + s/5)y²).
+
+**Polynomial bounds.** Lean proves three facts for `0 ≤ a ≤ 5/7`, `|t| ≤ 1`:
+
+1. `1/√D(y) ≤ T(s, y)`, a polynomial of degree 6 in `y` and 2 in `s`. That is `T ≥ 0` and `T²D ≥ 1`.
+2. `B√(P² - (2 + s/5)y²) ≤ Q(s, y²)`, a cubic, in the same way.
+3. The mean over the sphere of `Q(1 + U)⁴` is at most 16, where `U` is the even part of `T`. The mean of `t^{2k}` is
+   `1/(2k+1)`, so this is a polynomial inequality in `s` alone.
+
+Since `ψ ≤ 1 + U`, the area is at most `S²·4π·16`. The coefficients come from a linear program, but the proof
+only uses the inequalities. Each has zeros at `s = 0`, where the surface is the Schwarzschild horizon; a power of the
+variable is divided out first.
+
+**The checker.** `PolyCheck.lean` stores a polynomial as integer coefficients, bounds it below on a
+square by taking each tail at its worst, and halves the square where that is not enough. Lean proves that a
+positive answer implies the inequality, and the kernel runs it (about 40 s, no extra axioms).
+
 ## M5. A barrier for the Jang equation
 
 `v = f'/√(1 + f'²)` solves `∂ₛv = (1 - v²)κ + 2p/ρ - 2hv/ρ`. Where `v = 1`, the right side is
