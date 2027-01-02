@@ -50,3 +50,9 @@ in `surface_cells.py`, with a new Lean cell. No Lean was written here.
 So no valid `P`, `Q` was found in these attempts. Nothing was saved as a result. The next attempt
 would need a larger basis or a staged fit, for example over a narrower share range, and a longer
 time budget. `scripts/fit_cell_inverse_distances.py` contains the attempt.
+
+* Larger Chebyshev basis (`a, e ≤ 10`, `b ≤ 3`, 484 unknowns), 3000 starting samples, 20 rounds:
+  **did not converge** either. After round 20, `P` had 104 violations (least gap −1.9e−4), and
+  `Q` had 4781 violations in its last round (least gap −1.3e−6, oscillating between rounds).
+  The cutting-plane loop alternates between adding and dropping violated points, so the LP does not settle.
+  Nothing was accepted, and the saved output was deleted.

@@ -37,7 +37,8 @@ def R_and_dR(d, t):
     return r, dr
 
 
-MAXD, MAXT = 6, 6  # smaller than CellFifth (10, 10); a larger basis made the LP too slow
+MAXD = int(os.environ.get('FIT_MAXD', 6))
+MAXT = int(os.environ.get('FIT_MAXT', 6))
 MONO = [(a, b, e) for a in range(MAXD + 1) for b in range(4) for e in range(MAXT + 1)]
 
 
@@ -58,7 +59,7 @@ def exact(d, q, t, which):
     return 1 / np.sqrt(r * r + 2 * r * q * d * t + (q * d) ** 2)
 
 
-def fit(which, rng, n0=1500, rounds=6):
+def fit(which, rng, n0=int(os.environ.get('FIT_N0', 1500)), rounds=int(os.environ.get('FIT_ROUNDS', 6))):
     d = rng.uniform(0, D, n0)
     q = rng.uniform(Q_LO, Q_HI, n0)
     t = rng.uniform(-1, 1, n0)
