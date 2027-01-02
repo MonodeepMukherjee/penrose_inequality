@@ -34,6 +34,7 @@ for _n in ("mathtext", "_mathtext"):        # a harmless message about square ro
     logging.getLogger("matplotlib." + _n).addFilter(
         lambda r: "radicalbig" not in r.getMessage())
 K2 = 18 / (128 * math.log(2) - 75)          # SharperConstant, as a factor on 16 pi M^2
+KN = math.ceil((49 / 48)**2 * 1e4) / 1e4                # AreaNearSharp, rounded up
 K3 = math.ceil(27 * math.sqrt(7) / 64 * 1e4) / 1e4      # FluxConstant, rounded up
 K1 = math.ceil(math.sqrt(K2) * 1e4) / 1e4   # the same as a factor on M, rounded up
 
@@ -79,6 +80,9 @@ SECOND = ("CapacityLower", "CapacityInteraction", "Perimeter", "PerimeterLower",
 CLOSER = ("EqualHoles", "SphericalMean", "CloserStill", "EnclosingSphere", "CentredSphere",
           "TwoHoles", "TwoHolesCertificate", "PolyCheck", "PolyPack", "TwoUnequal",
           "TwoUnequalCertificate")
+# the constant 49/48, drawn as one card without arrows
+NEAR = ("BrunnMinkowski.Plane", "BrunnMinkowski.Space", "Isoperimetric", "Flux", "Layer",
+        "VolumeBound", "NearSharp", "Punctures", "AreaNearSharp")
 W, H = 2.24, .87
 X0, DX = .30, 2.58
 YC = [6.98, 5.72, 4.40, 3.25, 2.10, .95]       # centres of the rows
@@ -103,16 +107,18 @@ def read_repo():
                 e = json.loads(line)
                 last[e["module"]] = e
     status, deps = {}, {}
-    on_disk = {f[:-5] for f in os.listdir(os.path.join(ROOT, LIB)) if f.endswith(".lean")}
-    for m in sorted(on_disk - set(CARDS) - set(SECOND) - set(CLOSER)):
+    top = os.path.join(ROOT, LIB)
+    on_disk = {os.path.relpath(os.path.join(p, f), top)[:-5].replace(os.sep, ".")
+               for p, _, fs in os.walk(top) for f in fs if f.endswith(".lean")}
+    for m in sorted(on_disk - set(CARDS) - set(SECOND) - set(CLOSER) - set(NEAR)):
         print("warning: no card for", m)
-    for m in (*CARDS, *SECOND, *CLOSER):
+    for m in (*CARDS, *SECOND, *CLOSER, *NEAR):
         if m not in on_disk:
             status[m], deps[m] = "absent", set()
             continue
-        path = os.path.join(ROOT, LIB, m + ".lean")
+        path = os.path.join(ROOT, LIB, *m.split(".")) + ".lean"
         with open(path, encoding="utf-8") as fh:
-            deps[m] = set(re.findall(rf"^(?:public )?import {LIB}\.(\w+)", fh.read(), re.M))
+            deps[m] = set(re.findall(rf"^(?:public )?import {LIB}\.([\w.]+)", fh.read(), re.M))
         e = last.get(f"{LIB}.{m}", {})
         s = e.get("strict") or {}
         ok = (e.get("success") and not e.get("has_sorry")
@@ -257,7 +263,7 @@ def draw(path, dpi):
         ax.text(X0 + .34, y, s, size=12.5, va="center")
         y -= .3
     ax.text(X0, y + .02, "$M$ ADM mass, $m_i$ hole masses,\n$d$ least coordinate distance\n"
-            "of two holes; M1 to M10 as in\nthe README", size=11.5, color=INK2, va="top",
+            "of two holes; M1 to M11 as in\nthe README", size=11.5, color=INK2, va="top",
             linespacing=1.25)
 
     # not formalized
@@ -275,7 +281,7 @@ def draw(path, dpi):
     ax.text(x + .45, y + .17, "$16\\pi \\Sigma m_i^2 \\,\\leq\\, A \\,\\leq\\, C \\,\\leq\\, 16\\pi M^2$"
             + ("" if ok else "  once all checks pass"), size=14.5, va="center", zorder=6)
     ax.text(x + .45, y - .15, f"many holes; last step for $d \\geq 0.61 M$, otherwise times "
-            f"{K3 if status['FluxConstant'] == 'pass' else math.ceil(K2 * 1e4) / 1e4:.4f}", size=12, color=INK2, va="center", zorder=6)
+            f"{KN if all(status[m] == 'pass' for m in NEAR) else K3:.4f}", size=12, color=INK2, va="center", zorder=6)
 
     for e in edges:
         route(ax, *e)
@@ -283,14 +289,23 @@ def draw(path, dpi):
         card(ax, m, status[m])
     x, y = X0 + DX, YC[4] - .5
     ok = all(status[m] == "pass" for m in SECOND)
-    box(ax, x, y, 2 * DX - .34, 1.06, mix(TOPIC["area"], .2), TOPIC["area"], 2.2, 3,
+    box(ax, x, y, W, 1.06, mix(TOPIC["area"], .2), TOPIC["area"], 2.2, 3,
         ls="-" if ok else (0, (4, 2.5)))
-    mark(ax, x + .24, y + .88, "pass" if ok else "open", TOPIC["area"])
-    ax.text(x + .45, y + .88, "A second proof, over open sets", size=14, weight="bold",
+    mark(ax, x + .2, y + .88, "pass" if ok else "open", TOPIC["area"])
+    ax.text(x + .38, y + .88, "A second proof", size=13.5, weight="bold",
             va="center", zorder=6)
-    ax.text(x + .16, y + .7, "CapacityLower, CapacityInteraction, Perimeter,\nPerimeterLower: "
-            "again $A \\leq C$ and lower bounds.\nAreaComparison: links the two definitions of $A$",
-            size=11, va="top", linespacing=1.25, zorder=6)
+    ax.text(x + .12, y + .72, "Over open sets: $A \\leq C$ and lower\nbounds. Perimeter, PerimeterLower,\n"
+            "CapacityLower, CapacityInteraction;\nAreaComparison links the two $A$",
+            size=8.6, va="top", linespacing=1.2, zorder=6)
+    x = X0 + 2 * DX
+    ok = all(status[m] == "pass" for m in NEAR)
+    box(ax, x, y, W, 1.06, mix(TOPIC["area"], .27), TOPIC["area"], 2.2, 3,
+        ls="-" if ok else (0, (4, 2.5)))
+    mark(ax, x + .2, y + .88, "pass" if ok else "open", TOPIC["area"])
+    ax.text(x + .38, y + .88, "M11: factor 49/48", size=13, weight="bold", va="center", zorder=6)
+    ax.text(x + .12, y + .72, "On $M$, any distance, source allowed.\nBrunnMinkowski, Isoperimetric, Flux,\n"
+            "Layer, VolumeBound, NearSharp,\nPunctures, AreaNearSharp",
+            size=8.6, va="top", linespacing=1.2, zorder=6)
     x, y = X0 + 2 * DX, YC[5] - H / 2
     ok = all(status[m] == "pass" for m in CLOSER)
     box(ax, x, y - .05, W, H + .17, mix(TOPIC["holes"], .27), TOPIC["holes"], 2.2, 3,

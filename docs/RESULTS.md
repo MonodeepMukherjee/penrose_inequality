@@ -10,12 +10,13 @@ smallest coordinate distance between two of them.
 | Sharp inequality $\sqrt{A/16\pi} \le M$ for separated punctures (M3) | $d \ge 1.5 M$ | $d \ge M/\sqrt2 \approx 0.707 M$ | [`brillLindquist_penrose_closer`](../PenroseInequality/CloserHoles.lean) |
 | $\sqrt{A/16\pi} \le c\,M$ at every distance (M3′) | $c = 1.378$ | $c = 1.1453$ | [`brillLindquist_penrose_any_distance_sharper`](../PenroseInequality/SharperConstant.lean) |
 | Sharp inequality, any number of holes and any masses (M8) | $d \ge 0.707 M$ | $d \ge 0.61 M$ | [`brillLindquist_penrose_separation`](../PenroseInequality/CloserStill.lean) |
-| $\sqrt{A/16\pi} \le c\,M$ if all holes lie within $\delta$ of a point (M8′) | $c = 1.0566$ | $c = \sqrt{1 + (2\delta/M)^2}$, smaller for $\delta \le 0.17 M$ | [`brillLindquist_penrose_enclosed`](../PenroseInequality/EnclosingSphere.lean) |
-| The same within $\eta M/2$ of the centre of mass (M8″) | $c = 1.0566$ | $c = 1 + O(\eta^4)$, smaller for $\eta \le 0.62$; $1.0147$ at $\eta = \tfrac12$ | [`brillLindquist_penrose_centred`](../PenroseInequality/CentredSphere.lean) |
+| $\sqrt{A/16\pi} \le c\,M$ if all holes lie within $\delta$ of a point (M8′) | $c = 1.0566$ | $c = \sqrt{1 + (2\delta/M)^2}$, smaller than M11 for $\delta \le 0.10 M$ | [`brillLindquist_penrose_enclosed`](../PenroseInequality/EnclosingSphere.lean) |
+| The same within $\eta M/2$ of the centre of mass (M8″) | $c = 1.0566$ | $c = 1 + O(\eta^4)$, smaller than M11 for $\eta \le 0.53$; $1.0147$ at $\eta = \tfrac12$ | [`brillLindquist_penrose_centred`](../PenroseInequality/CentredSphere.lean) |
+| $\sqrt{A/16\pi} \le c\,M$ at every distance (M11) | $c = 1.0566$ | $c = 49/48 < 1.0209$ | [`area_penrose_near_sharp`](../PenroseInequality/AreaNearSharp.lean) |
 | Sharp inequality for two equal holes | $d \ge M/\sqrt2$ | every $d$ | [`two_holes_perimeter`](../PenroseInequality/TwoHoles.lean) |
 
 Sections 1 and 2 are about the first two, section 3 about M8, M8′ and M8″. The constant 1.1453 has since been
-improved to 1.0566 by another argument: see the update below.
+improved to 1.0566 and then to $49/48$ by other arguments: see below.
 
 **What this is not.** These data have $K = 0$, and for $K = 0$ Bray proved the sharp inequality in full
 in 2001. So none of these is a new case of the Penrose inequality. What they add is short,
@@ -26,8 +27,27 @@ $d < 0.766 M$, numerically) can have a horizon of larger area than $A$. At $d = 
 $0.985 \cdot 16\pi M^2$, against $0.918$ for separate spheres. These theorems bound $A$, not that horizon;
 Bray's theorem bounds both.
 
-**Update, 2 January 2027.** The constant is now 1.0566, and the coarea step, which was on paper, is now in Lean, so
-all six theorems hold for the least enclosing area itself. See [AREA_BOUNDS.md](AREA_BOUNDS.md). Proofs: [WRITEUP.md](WRITEUP.md).
+**Update, 2 January 2027.** The constant was improved to 1.0566, and the coarea step, which was on paper, is now in Lean, so
+all these theorems hold for the least enclosing area itself. See [AREA_BOUNDS.md](AREA_BOUNDS.md). Proofs: [WRITEUP.md](WRITEUP.md).
+
+## The constant 49/48 at any distance
+
+For any number of holes, any positive masses and any distances, $\sqrt{A/16\pi} \le \tfrac{49}{48} M$ for the least
+enclosing area $A$. Write $\psi = 1 + u$ and $S = M/2$. The proof has two parts.
+
+- **Volume.** The set $\{u \ge s\}$ has volume at most $\tfrac{4\pi}{3}(S/s)^3$, with equality for one hole. This uses an
+  isoperimetric inequality for functions, proved here from the Brunn–Minkowski inequality.
+- **Flux.** As for 1.0566, $\int w(u)\lvert\nabla u\rvert^2 \le 4\pi S\int w$. With $w = (1+u)^{-8}$ on $u \ge \tfrac34$, Cauchy–Schwarz and
+  the volume bound give the constant.
+
+**With $K \ne 0$.** The same holds for $\psi = 1 + \sum \alpha_i/\lvert x - c_i\rvert + \tfrac{1}{4\pi}\int \rho(y)/\lvert x-y\rvert\,dy$ with any bounded
+integrable $\rho \ge 0$, and $M$ the ADM energy. Maximal conformally flat data with $K \ne 0$ and nonnegative energy density
+have this form by the Hamiltonian constraint. That step is **on paper only**. Bray's theorem needs nonnegative scalar
+curvature, which maximal data with nonnegative energy density have, so this too is no new case.
+
+**Not sharp.** For one hole the same test function gives 1.0370 in place of 1 for $A/16\pi M^2$, so most of the loss is in
+the choice of a function of $\psi$. On 60 random clusters of 1 to 8 holes the integral stayed below 1.0383, and the bound
+is $(49/48)^2 = 1.0421$ ([`near_sharp.py`](../scripts/near_sharp.py)). Proof in full: [WRITEUP.md](WRITEUP.md).
 
 ## Two equal holes at every distance
 
@@ -117,7 +137,8 @@ then a sum of radial kernels. A linear program finds the best function of $\psi$
 | 160 × 320 | 1.1383 | 1.1387 |
 
 So the best constant of this method is about 1.138 to 1.139. This is a numerical estimate, not a
-rigorous bound. Other estimates do go lower: the exact flux of $\nabla\psi$ gives 1.0566 ([AREA_BOUNDS.md](AREA_BOUNDS.md)).
+rigorous bound. Other estimates do go lower: the exact flux of $\nabla\psi$ gives 1.0566 ([AREA_BOUNDS.md](AREA_BOUNDS.md)),
+and with the isoperimetric inequality 49/48.
 
 **Attempts to break it.** The integral was computed for 30 pairs of holes and 24 groups of 3 to 10.
 It came within 0.02% of the bound for nearly merged holes, and never exceeded it.
@@ -130,9 +151,9 @@ distances at least $0.61 M$. Spheres centred at the punctures stop near $0.6075 
 is almost nothing left in that method.
 
 **Closer than that,** one sphere around all the holes is used. If all lie within $\delta$ of a point, the
-constant is at most $\sqrt{1 + (2\delta/M)^2}$. This is below 1.0566, the constant at any distance, for
-$\delta \le 0.17 M$. For two holes both arguments together cover every distance with constant 1.0773. That needs no
-flux argument, but 1.0566 is better.
+constant is at most $\sqrt{1 + (2\delta/M)^2}$. This is below $49/48$, the constant at any distance, for
+$\delta \le 0.10 M$. For two holes both arguments together cover every distance with constant 1.0773. That needs no
+flux argument, but $49/48$ is better.
 
 **About the centre of mass.** There the first-order terms of all holes cancel, so the sphere of radius $M/2$ is much
 better than about another point. With all holes within $\eta M/2$ of it, and $w = \eta^2/(1 - \eta)$,
@@ -203,9 +224,9 @@ one per hole, a configuration of three holes, two close and one further off, had
 | | proved here | numerics |
 | :--- | :-: | :-: |
 | sharp constant, any number of holes | $d \ge 0.61 M$ | every distance tried |
-| all holes within $\delta$ of a point | $\min(1.0566, \sqrt{1 + (2\delta/M)^2})$ | 1 |
+| all holes within $\delta$ of a point | $\min(\tfrac{49}{48}, \sqrt{1 + (2\delta/M)^2})$ | 1 |
 | all mutual distances at most $M/4$ | 1.0147 | 1 |
-| every distance | 1.0566 | 1 with deformed surfaces, around clusters if needed; for two holes 1.0137 with round spheres |
+| every distance | $49/48$ | 1 with deformed surfaces, around clusters if needed; for two holes 1.0137 with round spheres |
 
 For two equal holes the sharp constant is proved at every distance (see above). On paper it is also done for holes
 within a diameter of $0.19 M$ ([AREA_BOUNDS.md](AREA_BOUNDS.md#on-paper-only)).

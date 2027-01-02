@@ -26,6 +26,15 @@ public import PenroseInequality.FluxConstant
 public import PenroseInequality.Sandwich
 public import PenroseInequality.AreaComparison
 public import PenroseInequality.EqualHoles
+public import PenroseInequality.BrunnMinkowski.Plane
+public import PenroseInequality.BrunnMinkowski.Space
+public import PenroseInequality.Isoperimetric
+public import PenroseInequality.Flux
+public import PenroseInequality.Layer
+public import PenroseInequality.VolumeBound
+public import PenroseInequality.NearSharp
+public import PenroseInequality.Punctures
+public import PenroseInequality.AreaNearSharp
 public import PenroseInequality.PolyPack
 public import PenroseInequality.TwoUnequal
 public import PenroseInequality.TwoUnequalCertificate
