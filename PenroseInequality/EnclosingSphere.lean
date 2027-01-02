@@ -6,6 +6,7 @@ Authors: Monodeep Mukherjee
 module
 
 public import PenroseInequality.CloserStill
+public import PenroseInequality.Perimeter
 
 /-!
 # One sphere around all the black holes
@@ -22,8 +23,9 @@ that point encloses them all. Its area bounds the capacity, and with `S = ∑ α
 
 For three or more punctures at arbitrary distances the best constant in this library is still
 the `1.1453` of `PenroseInequality.SharperConstant`. All of this is weaker than Bray's theorem,
-which is not proved here. The area `A` enters through the coarea hypothesis `IsCoareaFloor`, and
-that step is on paper only, not in Lean.
+which is not proved here. The area `A` enters through the coarea hypothesis `IsCoareaFloor`. The
+last section removes it, for the capacity and for the least enclosing perimeter of
+`PenroseInequality.Perimeter`; what is left on paper is stated there.
 -/
 
 @[expose] public section
@@ -217,6 +219,27 @@ theorem capacity_penrose_two {α : Fin 2 → ℝ} {c : Fin 2 → E3} (hα : ∀ 
     penroseMass (enclosingCapacity (brillLindquist α c) c).toReal
       ≤ 1.0773 * (2 * ∑ i, α i) :=
   brillLindquist_penrose_two hα (isCoareaFloor_capacity _ c) (brillLindquist_mass α c)
+
+/-! ### The same for the least enclosing perimeter -/
+
+/-- Sharp bound for the least enclosing perimeter, punctures at mutual distance at least
+`1.22 ∑ α = 0.61 M`. -/
+theorem perimeter_penrose_separation [Nonempty ι] {α : ι → ℝ} {c : ι → E3} (hα : ∀ i, 0 < α i)
+    (hsep : ∀ i j, i ≠ j → 61 / 50 * ∑ k, α k ≤ dist (c i) (c j)) :
+    penroseMass (enclosingPerimeter (brillLindquist α c) c).toReal ≤ 2 * ∑ i, α i :=
+  (penroseMass_perimeter_le hα).trans (capacity_penrose_separation hα hsep)
+
+theorem perimeter_penrose_enclosed [Nonempty ι] {α : ι → ℝ} {c : ι → E3} (hα : ∀ i, 0 < α i)
+    {p : E3} {δ : ℝ} (hδ : ∀ i, dist p (c i) ≤ δ) :
+    penroseMass (enclosingPerimeter (brillLindquist α c) c).toReal
+      ≤ √(1 + (δ / ∑ i, α i) ^ 2) * (2 * ∑ i, α i) :=
+  (penroseMass_perimeter_le hα).trans (capacity_penrose_enclosed hα hδ)
+
+/-- Two punctures at any distance: constant `1.0773` for the least enclosing perimeter. -/
+theorem perimeter_penrose_two {α : Fin 2 → ℝ} {c : Fin 2 → E3} (hα : ∀ i, 0 < α i) :
+    penroseMass (enclosingPerimeter (brillLindquist α c) c).toReal
+      ≤ 1.0773 * (2 * ∑ i, α i) :=
+  (penroseMass_perimeter_le hα).trans (capacity_penrose_two hα)
 
 end Penrose
 

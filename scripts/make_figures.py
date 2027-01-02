@@ -626,9 +626,9 @@ def capacity_constant_landscape():
                f"Maps: numerics on a grid of {len(Q)} mass ratios and {len(D)} distances, "
                "interpolated; each value is the constant of an explicit surface, not a proof.\n"
                "Right: orange and green are Lean theorems. The linear program is an estimate for arguments that test ψ alone. "
-               "1.1453 holds for any number of holes, 1.0773 for two.\nOn paper only: that the "
-               "least enclosing area obeys the hypothesis of the theorems (coarea formula). Bray's "
-               "theorem gives c = 1 everywhere.")
+               "1.1453 holds for any number of holes, 1.0773 for two.\nA is the least "
+               "enclosing perimeter (De Giorgi); that this is the area of smooth surfaces is on paper "
+               "only. Bray's theorem gives c = 1 everywhere.")
     fine_d, fine_q = np.linspace(D[0], 1.1, 500), np.geomspace(Q[0], 1, 400)
 
     def surface(keys):

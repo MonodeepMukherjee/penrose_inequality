@@ -21,6 +21,7 @@ audited with `#print axioms`.
 | M3″ | M3 and M3′ **with no hypothesis about an area**, when $A$ is defined as the infimum of $\int \psi^4 \lvert\nabla f\rvert$ over test functions $f$ | as in M3, M3′ | as in M3, M3′ | [`Capacity`](PenroseInequality/Capacity.lean) `capacity_penrose_closer`, `capacity_penrose_any_distance` |
 | M3‴ | That $A$ is at least $64\pi\alpha_i^2$ for every hole, so it is positive. For one black hole it is exactly $16\pi M^2$: equality | exact for one hole | positive masses only | [`CapacityLower`](PenroseInequality/CapacityLower.lean) `le_enclosingCapacity`, `enclosingCapacity_one` |
 | M3⁗ | For several holes, $A \ge 64\pi\sum_{i,j} \alpha_i^2\alpha_j/(\alpha_i + \tfrac{27}{16}d_{ij}) \ge 64\pi\sum_i\alpha_i^2$, with $d_{ij}$ the distance between holes | tends to $16\pi M^2$ as the holes merge; not sharp when they are apart | positive masses only | [`CapacityInteraction`](PenroseInequality/CapacityInteraction.lean) `interaction_le_enclosingCapacity` |
+| **Coarea step** | M3 and M3′ for the **least enclosing perimeter** (De Giorgi, metric $\psi^4\delta$, over bounded open sets containing the holes), with no hypothesis about it. The lower bounds hold too; for one black hole it is exactly $16\pi M^2$ | as in M3, M3′ | as in M3, M3′ | [`Perimeter`](PenroseInequality/Perimeter.lean) `perimeter_penrose_closer`, `perimeter_penrose_any_distance`; [`PerimeterLower`](PenroseInequality/PerimeterLower.lean) `enclosingPerimeter_one` |
 | M7 | **M3 at a smaller distance**: any number of black holes, any positive masses | sharp | pairwise coordinate distance at least $0.61 M$ | [`CloserStill`](PenroseInequality/CloserStill.lean) `brillLindquist_penrose_separation` |
 | M8 | **Two black holes at any distance** | $1.0773$ on $M$, not sharp | exactly two holes, positive masses | [`EnclosingSphere`](PenroseInequality/EnclosingSphere.lean) `brillLindquist_penrose_two` |
 | M8′ | Any number of black holes, all within $\delta$ of some point | $\sqrt{1 + (2\delta/M)^2}$ on $M$, tends to 1 as they merge | positive masses only | [`EnclosingSphere`](PenroseInequality/EnclosingSphere.lean) `brillLindquist_penrose_enclosed` |
@@ -38,7 +39,8 @@ distance at least $\tfrac32 M$ ([`BrillLindquist`](PenroseInequality/BrillLindqu
 
 M7 improves M3, and M8 improves M3′ for two holes only: for three or more holes at arbitrary distances,
 1.1453 is still the best constant here. M7 and M8 are stated for the same `A` as M3 and M3′, and also for
-the explicit area of M3″ (`capacity_penrose_separation`, `capacity_penrose_two`).
+the explicit area of M3″ and the least enclosing perimeter of the coarea step
+(`perimeter_penrose_separation`, `perimeter_penrose_two`), with no hypothesis about an area.
 
 **[docs/RESULTS.md](docs/RESULTS.md)** has the numbers and all figures for these improvements.
 
@@ -59,10 +61,13 @@ Lean theorems, for any number of holes and any positive masses. Curves are numer
   remark is not formalized.
 - **M3′** uses a different property of the least enclosing area: `A ≤ ∫ ψ⁴ |∇f|` for Lipschitz `f`
   with compact support that is 1 near the punctures. This follows from the coarea formula, which is
-  not in Mathlib and not formalized here.
-- **M7** and **M8** use the same two properties as M3 and M3′, so they have the same step on paper.
-- **M3″** proves in Lean that the property used in M3′ implies the one used in M3. So a single step is
-  left on paper for both: the least enclosing area is at most that infimum (coarea formula).
+  not in Mathlib. The next two points replace it.
+- **M3″** proves in Lean that the property used in M3′ implies the one used in M3. So both hold
+  for that infimum.
+- **The coarea step** proves in Lean that the least enclosing perimeter is at most that infimum. On paper
+  only, and standard: for a smooth surface this perimeter is its area (divergence theorem), and allowing
+  only smooth surfaces gives the same infimum (Sard's theorem).
+- **M7** and **M8** use the same two properties as M3 and M3′, so the last two points apply to them too.
 - M3 and M7 are special cases of Bray's theorem, which is stronger than M3′ and M8 as well. Their value here is
   short, elementary, checked proofs.
 

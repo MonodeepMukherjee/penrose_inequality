@@ -131,6 +131,44 @@ example {ι : Type*} [Fintype ι] [Nonempty ι] (α : ι → ℝ) (c : ι → E3
 #print axioms sum_le_enclosingCapacity
 #print axioms tendsto_interaction
 
+/-! ### The coarea step: the same bounds for De Giorgi's perimeter -/
+
+example {ι : Type*} (ψ : E3 → ℝ) (c : ι → E3) :
+    enclosingPerimeter ψ c = ⨅ (Ω : Set E3) (_ : IsOpen Ω) (_ : Bornology.IsBounded Ω)
+      (_ : ∀ i, c i ∈ Ω), ⨆ (X : E3 → E3) (_ : ContDiff ℝ 1 X) (_ : HasCompactSupport X)
+      (_ : ∀ᵐ x, ‖X x‖ ≤ ψ x ^ 4),
+      ENNReal.ofReal (∫ x in Ω, ∑ k, fderiv ℝ X x (EuclideanSpace.single k 1) k) := rfl
+
+example {ι : Type*} (ψ : E3 → ℝ) (hψ : Measurable ψ) (c : ι → E3) :
+    enclosingPerimeter ψ c ≤ enclosingCapacity ψ c :=
+  enclosingPerimeter_le_capacity hψ c
+
+example {ι : Type*} [Fintype ι] [Nonempty ι] (α : ι → ℝ) (c : ι → E3) (hα : ∀ i, 0 < α i)
+    (far : ∀ i j, i ≠ j → √2 * ∑ k, α k ≤ dist (c i) (c j)) :
+    √((enclosingPerimeter (fun x => 1 + ∑ i, α i / ‖x - c i‖) c).toReal / (16 * π))
+      ≤ 2 * ∑ i, α i :=
+  perimeter_penrose_closer hα far
+
+example {ι : Type*} [Fintype ι] [Nonempty ι] (α : ι → ℝ) (c : ι → E3) (hα : ∀ i, 0 < α i) :
+    √((enclosingPerimeter (fun x => 1 + ∑ i, α i / ‖x - c i‖) c).toReal / (16 * π))
+      ≤ √(18 / (128 * Real.log 2 - 75)) * (2 * ∑ i, α i) :=
+  perimeter_penrose_any_distance hα
+
+example {ι : Type*} [Fintype ι] (α : ι → ℝ) (c : ι → E3) (hα : ∀ i, 0 < α i) :
+    ENNReal.ofReal (64 * π * ∑ i, ∑ j, α i ^ 2 * α j / (α i + 27 / 16 * dist (c i) (c j)))
+      ≤ enclosingPerimeter (fun x => 1 + ∑ i, α i / ‖x - c i‖) c :=
+  interaction_le_enclosingPerimeter hα
+
+example (α : ℝ) (c : E3) (hα : 0 < α) :
+    enclosingPerimeter (fun x => 1 + ∑ _i : Unit, α / ‖x - c‖) (fun _ : Unit => c)
+      = ENNReal.ofReal (16 * π * (2 * α) ^ 2) :=
+  enclosingPerimeter_one (α := fun _ : Unit => α) fun _ => hα
+#print axioms enclosingPerimeter_le_capacity
+#print axioms enclosingPerimeter_ne_top
+#print axioms perimeter_penrose_closer
+#print axioms perimeter_penrose_any_distance
+#print axioms interaction_le_enclosingPerimeter
+#print axioms enclosingPerimeter_one
 /-! ### M3, sharper: any number of black holes, sharp constant, distance at least `0.61 M` -/
 
 example {ι : Type*} [Fintype ι] (α : ι → ℝ) (c : ι → E3) (hα : ∀ i, 0 < α i)
@@ -180,6 +218,22 @@ example (α : Fin 2 → ℝ) (c : Fin 2 → E3) (hα : ∀ i, 0 < α i) :
   capacity_penrose_two hα
 #print axioms brillLindquist_penrose_two
 #print axioms capacity_penrose_two
+
+/-! ### M7 and M8 for the least enclosing perimeter: no hypothesis about an area -/
+
+example {ι : Type*} [Fintype ι] [Nonempty ι] (α : ι → ℝ) (c : ι → E3) (hα : ∀ i, 0 < α i)
+    (far : ∀ i j, i ≠ j → 61 / 50 * ∑ k, α k ≤ dist (c i) (c j)) :
+    √((enclosingPerimeter (fun x => 1 + ∑ i, α i / ‖x - c i‖) c).toReal / (16 * π))
+      ≤ 2 * ∑ i, α i :=
+  perimeter_penrose_separation hα far
+
+example (α : Fin 2 → ℝ) (c : Fin 2 → E3) (hα : ∀ i, 0 < α i) :
+    √((enclosingPerimeter (fun x => 1 + ∑ i, α i / ‖x - c i‖) c).toReal / (16 * π))
+      ≤ 1.0773 * (2 * ∑ i, α i) :=
+  perimeter_penrose_two hα
+#print axioms perimeter_penrose_separation
+#print axioms perimeter_penrose_enclosed
+#print axioms perimeter_penrose_two
 
 /-! ### M4. From one component to `n`: the constant `1 / √n` -/
 
