@@ -72,8 +72,9 @@ Lean theorems, for any number of holes and any positive masses. Curves are numer
 
 - **M13** is about Kerr only. The inequality with the spin term is not proved for general data, and no angular momentum
   is defined from $K$ here: in `puncture_spin_bound_of_momentum`, `J` is any real number.
-- **M14** does not close the gap between M8 and M11. Two holes with a lighter partner below 30% of the mass, closer than
-  the distance in M14, still have no sharp bound in Lean.
+- **M14** does not close the gap between M8 and M11 for two holes. Two holes with a lighter partner below 30% of the
+  mass, closer than the distance in M14, have no sharp bound in Lean. Numerically the bound holds there down to a
+  lighter share of about 0.5%; below that, the surface family used in the numerics fails by about $2\cdot10^{-5}$.
 
 - **M12** assumes `|Ā|² ≤ 8ρψ⁷` and the momentum constraint in weak form, which also defines `P`. That puncture
   data satisfy them, and that `P` is the ADM momentum, is on paper. These data have nonnegative scalar curvature, so
@@ -93,7 +94,8 @@ Lean theorems, for any number of holes and any positive masses. Curves are numer
   ends in polynomial inequalities, which a checker proved correct in Lean settles inside the kernel.
 - **Two holes of comparable mass** closer than $0.61 M$: the same, with an ellipsoid about the centre of mass. The
   30% is a limit of this proof, not of the inequality. For a lighter partner than that, M14
-  gives the sharp bound down to a distance between $0.5 M$ and $0.61 M$, and nothing sharp below it.
+  gives the sharp bound down to a distance between $0.5 M$ and $0.61 M$. Below that threshold, the bound is numerical
+  (see [AREA_BOUNDS](docs/AREA_BOUNDS.md#numerics)), except for the lightest partners (share below about 0.5%).
 - M3 and M8 are special cases of Bray's theorem, which is stronger than M3′, M8′ and M8″ as well. Their value here is
   short, elementary, checked proofs.
 

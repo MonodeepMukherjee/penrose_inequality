@@ -231,7 +231,11 @@ sharp bound itself is Bray's.
 | $A$ of two clusters together is at least the sum of their separate $A$, if each fits in a ball of radius 0.55 times its own mass parameter. **Open in general** | by hand. [Notes](notes/superadditivity.md) |
 | For large distances, $A = 16\pi\bigl[\sum m_i^2 + \sum_{i<j} m_i m_j (m_i + m_j)/d_{ij}\bigr]$ up to second order in $1/d$ | by hand. [Notes](notes/lower_bound_with_interaction.md) |
 
-**Not closed:** three or more holes, or two with a lighter partner below 30% of the mass, that are closer than $0.61 M$ (for $n$ equal holes, than the distance in section 3; for light satellites, than that in section 6) but not within $0.19 M$ ($0.24 M$ for two). There
+**Not closed:** three or more holes. For two holes with a lighter partner below 30% of the mass, the only open part is the
+lightest partners (share below about 0.5%) at distances between about $0.5 M$ and the threshold of section 6. For the
+rest of that range the egg-shaped surfaces of the numerics are below $16\pi M^2$ on a dense grid, but that is not proved.
+The egg family fails by at most $2\cdot10^{-5}$ for shares below 0.5%, so a different surface is needed there. Also open:
+two holes closer than that threshold with a partner of share between 0.5% and 30%, and three or more holes, that are closer than $0.61 M$ (for $n$ equal holes, than the distance in section 3) but not within $0.19 M$ ($0.24 M$ for two). There
 the elementary bounds stay above 1.
 
 **What failed.**
