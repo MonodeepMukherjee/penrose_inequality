@@ -7,6 +7,7 @@ module
 
 public import PenroseInequality.CloserStill
 public import PenroseInequality.Perimeter
+public import PenroseInequality.Sandwich
 
 /-!
 # One sphere around all the black holes
@@ -21,11 +22,12 @@ that point encloses them all. Its area bounds the capacity, and with `S = ∑ α
   distance. At `0.61 M` or more the sharp inequality applies, and closer than that the sphere
   about the midpoint does.
 
-For three or more punctures at arbitrary distances the best constant in this library is still
-the `1.1453` of `PenroseInequality.SharperConstant`. All of this is weaker than Bray's theorem,
-which is not proved here. The area `A` enters through the coarea hypothesis `IsCoareaFloor`. The
-last section removes it, for the capacity and for the least enclosing perimeter of
-`PenroseInequality.Perimeter`; what is left on paper is stated there.
+`PenroseInequality.FluxConstant` has the smaller constant `1.0566` at any distance, for any number
+of punctures, so `1.0773` is not the best constant in this library. The first bound is better than
+`1.0566` for `δ ≤ 0.17 M`. All of this is weaker than Bray's theorem, which is not proved here.
+The area `A` enters through the coarea hypothesis `IsCoareaFloor`. The last sections remove it, for
+the capacity, for `enclosingPerimeter` and for `Area.leastEnclosingArea`; what is left on paper is
+stated in `PenroseInequality.Perimeter`.
 -/
 
 @[expose] public section
@@ -182,9 +184,8 @@ theorem brillLindquist_penrose_cluster [Nonempty ι] {α : ι → ℝ} {c : ι �
   linarith
 
 /-- **Two black holes at any distance, with any masses:** `√(A / 16π) ≤ 1.0773 M`. This is
-below the `1.1453` of `brillLindquist_penrose_any_distance_sharper`, which covers any number of
-punctures. The constant is not sharp, and the result is weaker than Bray's theorem. That the
-least enclosing area satisfies `hA` is on paper only. -/
+a more elementary proof than that of `Area.capacity_penrose_flux`, whose constant `1.0566` is
+smaller and holds for any number of punctures. Not sharp, and weaker than Bray's theorem. -/
 theorem brillLindquist_penrose_two {α : Fin 2 → ℝ} {c : Fin 2 → E3} (hα : ∀ i, 0 < α i)
     {A M : ℝ} (hA : IsCoareaFloor (brillLindquist α c) c A)
     (hM : HasConformalMass (brillLindquist α c) M) : penroseMass A ≤ 1.0773 * M := by
@@ -240,6 +241,22 @@ theorem perimeter_penrose_two {α : Fin 2 → ℝ} {c : Fin 2 → E3} (hα : ∀
     penroseMass (enclosingPerimeter (brillLindquist α c) c).toReal
       ≤ 1.0773 * (2 * ∑ i, α i) :=
   (penroseMass_perimeter_le hα).trans (capacity_penrose_two hα)
+
+/-! ### The same for `Area.leastEnclosingArea` -/
+
+/-- **Sharp bound for the least enclosing area**, punctures at mutual distance at least
+`1.22 ∑ α = 0.61 M`. This improves the distance `M / √2` of `Area.area_penrose_closer`. -/
+theorem Area.area_penrose_separation {α : ι → ℝ} {c : ι → E3} (hα : ∀ i, 0 < α i)
+    (hsep : ∀ i j, i ≠ j → 61 / 50 * ∑ k, α k ≤ dist (c i) (c j)) :
+    penroseMass (Area.leastEnclosingArea (brillLindquist α c) c).toReal ≤ 2 * ∑ i, α i :=
+  (Area.penroseMass_area_le_capacity hα).trans (capacity_penrose_separation hα hsep)
+
+/-- All punctures within `δ` of a point. -/
+theorem Area.area_penrose_enclosed [Nonempty ι] {α : ι → ℝ} {c : ι → E3} (hα : ∀ i, 0 < α i)
+    {p : E3} {δ : ℝ} (hδ : ∀ i, dist p (c i) ≤ δ) :
+    penroseMass (Area.leastEnclosingArea (brillLindquist α c) c).toReal
+      ≤ √(1 + (δ / ∑ i, α i) ^ 2) * (2 * ∑ i, α i) :=
+  (Area.penroseMass_area_le_capacity hα).trans (capacity_penrose_enclosed hα hδ)
 
 end Penrose
 

@@ -619,14 +619,14 @@ def capacity_constant_landscape():
     D = np.array(sorted({t["d_over_M"] for t in T}))
     Q = np.array(sorted({t["mass_ratio"] for t in T}))
     at = {(t["mass_ratio"], t["d_over_M"]): t for t in T}
-    c_any = np.sqrt(18 / (128 * np.log(2) - 75))
-    f = figure("Two holes at any distance: constant 1.0773, below the limit of the old method",
+    c_any = np.sqrt(27 * np.sqrt(7) / 64)
+    f = figure("Sharp from 0.61 M on, and nearly sharp for close holes",
                "The constant c in  $\\sqrt{A/16\\pi}$ ≤ c M  for two Brill–Lindquist holes, "
                "by mass ratio and distance. Sharp: c = 1.",
                f"Maps: numerics on a grid of {len(Q)} mass ratios and {len(D)} distances, "
                "interpolated; each value is the constant of an explicit surface, not a proof.\n"
-               "Right: orange and green are Lean theorems. The linear program is an estimate for arguments that test ψ alone. "
-               "1.1453 holds for any number of holes, 1.0773 for two.\nA is the least "
+               "Right: orange and green are Lean theorems, which also cover more than two holes. "
+               "\nA is the least "
                "enclosing perimeter (De Giorgi); that this is the area of smooth surfaces is on paper "
                "only. Bray's theorem gives c = 1 everywhere.")
     fine_d, fine_q = np.linspace(D[0], 1.1, 500), np.geomspace(Q[0], 1, 400)
@@ -675,20 +675,19 @@ def capacity_constant_landscape():
     cb.outline.set_visible(False)
     bx = f.add_axes([.69, .29, .285, .475])
     d = np.linspace(0, .61, 400)
-    bx.axhline(1.138, color=YELLOW, lw=2.2, ls=(0, (6, 4)))
     bx.plot([0, 2**-.5, 2**-.5, 1.1], [c_any, c_any, 1, 1], color=ORANGE)
-    bx.plot(np.r_[d, .61, 1.1], np.r_[np.minimum(np.sqrt(1 + d * d), 1.0773), 1, 1], color=AQUA,
+    bx.plot(np.r_[d, .61, 1.1], np.r_[np.minimum(np.sqrt(1 + d * d), c_any), 1, 1], color=AQUA,
             lw=3.4)
     w = Z["spheres"].max(0)
     bx.plot(fine_d, w, color=BLUE, lw=2.8)
-    bx.set(xlim=(0, 1.1), ylim=(.99, 1.165), xlabel="distance d / M",
-           xticks=[0, .2, .4, .6, .8, 1], yticks=[1, 1.05, 1.1, 1.15])
+    bx.set(xlim=(0, 1.1), ylim=(.99, 1.075), xlabel="distance d / M",
+           xticks=[0, .2, .4, .6, .8, 1], yticks=[1, 1.02, 1.04, 1.06])
     bx.set_title("Worst case over the mass ratio", size=15.5, loc="left", pad=10)
-    bx.text(.02, c_any + .003, "proved before: 1.1453, then 1 (M3′, M3)", size=14, va="bottom")
-    bx.text(.02, 1.135, "limit of that method ≈ 1.138 (linear program)", size=14, va="top")
-    bx.text(.02, 1.0803, "proved now: at most 1.0773,\nand 1 from 0.61 M", size=14, va="bottom",
+    bx.text(.02, c_any + .0015, "orange: 1.0566, then 1 from 0.707 M (M3′, M3)", size=14,
+            va="bottom")
+    bx.text(.735, 1.053, "green: lower for\nclose holes, 1\nfrom 0.61 M (M8)", size=14, va="top",
             linespacing=1.3)
-    bx.annotate("round spheres,\nnumerics", (.585, 1.0135), (.76, 1.04), size=14, color=INK2,
+    bx.annotate("round spheres,\nnumerics", (.585, 1.0135), (.76, 1.022), size=14, color=INK2,
                 linespacing=1.3, va="center", arrowprops=dict(arrowstyle="-", color=INK2, lw=1.3))
     save(f, "capacity_constant_landscape")
 

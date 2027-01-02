@@ -25,7 +25,8 @@ polynomial `h(y) = y² (3.315 - 2.95 y + 0.64 y²)` satisfies `g(y) ≤ h(y)` an
 This is a special case of Bray's theorem on time-symmetric data, not the general Penrose
 inequality. Numerically, spheres centred at the punctures stop working near `0.6075 M` for two
 equal masses, so this method is almost exhausted. As before, the area `A` enters through a
-hypothesis; that the least enclosing area satisfies it is on paper only, not in Lean.
+hypothesis; `Area.area_penrose_separation` in `PenroseInequality.EnclosingSphere` is the version
+for the least enclosing area, without it.
 -/
 
 @[expose] public section

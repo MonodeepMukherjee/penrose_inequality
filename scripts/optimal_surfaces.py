@@ -25,7 +25,7 @@ from scipy.optimize import minimize, minimize_scalar
 from scipy.special import gammaln, lpmv
 
 M3, M3_NEW = 2**-.5, .61                        # least d/M of the two sharp theorems
-C_ANY, C_LP, C_TWO = (18 / (128 * np.log(2) - 75))**.5, 1.138, 1.0773
+C_ANY, C_TWO = (27 * 7**.5 / 64)**.5, 1.0773     # FluxConstant, EnclosingSphere
 
 
 # ------------------------------------------------------------- two holes, axisymmetric surfaces
@@ -417,7 +417,7 @@ def check_proofs():
     gap = float((p - g[:len(y)]).min()), float((1 - p - g[::-1][:len(y)]).min())
     assert min(gap) > -1e-12, gap
     c = 1.4 * mean_bound(1, 1, 1 / 1.4, 1 / (1.4**2 - .61**2))**.5 / 4
-    assert c < C_TWO < C_LP < C_ANY
+    assert C_ANY < c < C_TWO
     d = np.linspace(1e-3, M3_NEW, 300)
     t = np.array([proved_two(v) for v in d])
     assert (t <= np.sqrt(1 + d * d) + 1e-12).all() and t[:-1].max() < C_TWO

@@ -1,0 +1,161 @@
+{
+ "jets": {
+  "dec_untrapped": {
+   "jets": 117385,
+   "decreasing": 0
+  },
+  "dec_untrapped_neg_lam": {
+   "jets": 79211,
+   "decreasing": 0
+  },
+  "dec_untrapped_pos_lam": {
+   "jets": 38174,
+   "decreasing": 0
+  },
+  "dec_trapped": {
+   "jets": 267155,
+   "decreasing": 65543
+  },
+  "weak_dec_untrapped_pos_lam": {
+   "jets": 56300,
+   "decreasing": 7291
+  },
+  "no_dec_untrapped": {
+   "jets": 382763,
+   "decreasing": 263085
+  }
+ },
+ "neg_dec": {
+  "samples": 3979,
+  "min_lam": -99.80329518554359,
+  "max_lam": -0.001005503791024439,
+  "with_momentum": 1753,
+  "dec_holds": 3979,
+  "end_inside_grid": 0,
+  "mass_at_untrapped_end": {
+   "min_gap": 0.0,
+   "violations": 0
+  }
+ },
+ "neg_no_dec": {
+  "samples": 3994,
+  "min_lam": -99.98092005966295,
+  "max_lam": -0.0010020534628348214,
+  "with_momentum": 2658,
+  "dec_holds": 816,
+  "end_inside_grid": 0,
+  "mass_at_untrapped_end": {
+   "min_gap": -37.84422072568024,
+   "violations": 1958
+  }
+ },
+ "pos_dec": {
+  "samples": 3363,
+  "min_lam": 0.0010000002554582167,
+  "max_lam": 0.9997140435077151,
+  "with_momentum": 1459,
+  "dec_holds": 3363,
+  "end_inside_grid": 3363,
+  "max_r_c": 54.24318005352286,
+  "mass_at_untrapped_end": {
+   "min_gap": 0.0,
+   "violations": 0
+  },
+  "horizon_pair": {
+   "min_gap": -1.3642420526593924e-12,
+   "violations": 0
+  }
+ },
+ "pos_weak": {
+  "samples": 3935,
+  "min_lam": 0.0010000015764551622,
+  "max_lam": 1.299423728308763,
+  "with_momentum": 0,
+  "dec_holds": 0,
+  "end_inside_grid": 3935,
+  "mass_at_untrapped_end": {
+   "min_gap": -21027.526125409335,
+   "violations": 3935
+  }
+ },
+ "pos_beyond": {
+  "samples": 4000,
+  "min_lam": 0.007508146151274885,
+  "max_lam": 0.6074845249641664,
+  "with_momentum": 4000,
+  "dec_holds": 4000,
+  "end_inside_grid": 4000,
+  "trapped_past_r_c": 4000,
+  "mass_at_untrapped_end": {
+   "min_gap": 0.0,
+   "violations": 0
+  },
+  "mass_at_infinity": {
+   "min_gap": -0.49614821148437066,
+   "violations": 4000
+  }
+ },
+ "audit": {
+  "neg_dec": {
+   "data": 60,
+   "max_abs_J": 4.70967604495495,
+   "J_error": 1.517263103492241e-06,
+   "mu_error": 6.278297491679366e-06,
+   "m_error": 3.1958352875593314e-15,
+   "min_dec_slack": -4.761700725242479e-07,
+   "min_mass_step": -5.820766091346741e-11
+  },
+  "neg_no_dec": {
+   "data": 60,
+   "max_abs_J": 0.6523055677837807,
+   "J_error": 1.098233165145676e-06,
+   "mu_error": 6.051516722349491e-07,
+   "m_error": 3.1000450195602496e-15,
+   "min_dec_slack": -0.6792307825128445,
+   "min_mass_step": -0.001236780621240996
+  },
+  "pos_dec": {
+   "data": 47,
+   "max_abs_J": 1.6465257619762388,
+   "J_error": 1.7935648390561158e-06,
+   "mu_error": 1.67131376360482e-05,
+   "m_error": 1.8562516521126423e-15,
+   "min_dec_slack": -2.949120159544582e-06,
+   "min_mass_step": -4.440892098500626e-15
+  },
+  "pos_weak": {
+   "data": 60,
+   "max_abs_J": 2.12859203695414e-06,
+   "J_error": 2.12859203695414e-06,
+   "mu_error": 2.1655719371504574e-06,
+   "m_error": 2.013153647025224e-15,
+   "min_dec_slack": -0.46953196962244137,
+   "min_mass_step": -0.22189298618332032
+  },
+  "pos_beyond": {
+   "data": 60,
+   "max_abs_J": 0.04385868733753535,
+   "J_error": 8.800374791318864e-08,
+   "mu_error": 1.0252550747348574e-07,
+   "m_error": 7.63544577636927e-15,
+   "min_dec_slack": -8.422130993674348e-08,
+   "min_mass_step": -0.0007100703249562912
+  }
+ },
+ "checks": {
+  "jets: DEC and untrapped give monotone mass": true,
+  "jets: each dropped hypothesis breaks it": true,
+  "DEC holds as built": true,
+  "J is nonzero in the DEC families": true,
+  "Lam < 0: no violation under DEC": true,
+  "Lam < 0: equality reached": true,
+  "Lam < 0: violations without DEC": true,
+  "Lam > 0: no violation up to r_c": true,
+  "Lam > 0: every slice stops at r_c": true,
+  "Lam > 0: untrapped forces Lam rho^2 <= 1": true,
+  "Lam > 0: mu >= |J| alone is not enough": true,
+  "Lam > 0: bound holds at r_c but fails at infinity": true,
+  "constraint audit": true,
+  "audit: DEC and mass steps": true
+ }
+}

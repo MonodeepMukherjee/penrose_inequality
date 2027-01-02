@@ -9,11 +9,11 @@ smallest coordinate distance between two of them.
 | :--- | :-: | :-: | :--- |
 | Sharp inequality $\sqrt{A/16\pi} \le M$ for separated punctures (M3) | $d \ge 1.5 M$ | $d \ge M/\sqrt2 \approx 0.707 M$ | [`brillLindquist_penrose_closer`](../PenroseInequality/CloserHoles.lean) |
 | $\sqrt{A/16\pi} \le c\,M$ at every distance (M3′) | $c = 1.378$ | $c = 1.1453$ | [`brillLindquist_penrose_any_distance_sharper`](../PenroseInequality/SharperConstant.lean) |
-| Sharp inequality, any number of holes and any masses (M7) | $d \ge 0.707 M$ | $d \ge 0.61 M$ | [`brillLindquist_penrose_separation`](../PenroseInequality/CloserStill.lean) |
-| **Two** holes at every distance (M8) | $c = 1.1453$ | $c = 1.0773$ | [`brillLindquist_penrose_two`](../PenroseInequality/EnclosingSphere.lean) |
+| Sharp inequality, any number of holes and any masses (M8) | $d \ge 0.707 M$ | $d \ge 0.61 M$ | [`brillLindquist_penrose_separation`](../PenroseInequality/CloserStill.lean) |
+| $\sqrt{A/16\pi} \le c\,M$ if all holes lie within $\delta$ of a point (M8′) | $c = 1.0566$ | $c = \sqrt{1 + (2\delta/M)^2}$, smaller for $\delta \le 0.17 M$ | [`brillLindquist_penrose_enclosed`](../PenroseInequality/EnclosingSphere.lean) |
 
-Sections 1 and 2 are about the first two, section 3 about the last two. For three or more holes at arbitrary
-distances, 1.1453 is still the best constant proved here.
+Sections 1 and 2 are about the first two, section 3 about the last two. The constant 1.1453 has since been
+improved to 1.0566 by another argument: see the update below.
 
 **What this is not.** These data have $K = 0$, and for $K = 0$ Bray proved the sharp inequality in full
 in 2001. So none of these is a new case of the Penrose inequality. What they add is short,
@@ -24,16 +24,8 @@ $d < 0.766 M$, numerically) can have a horizon of larger area than $A$. At $d = 
 $0.985 \cdot 16\pi M^2$, against $0.918$ for separate spheres. These theorems bound $A$, not that horizon;
 Bray's theorem bounds both.
 
-**What is on paper only.** In all of them $A$ enters through a property of the least enclosing area,
-stated as a hypothesis: for M3 and M7, that disjoint spheres around the holes have at least that
-much area; for M3′ and M8, the coarea formula. Lean proves that the second property implies the
-first ([`Capacity`](../PenroseInequality/Capacity.lean)), so both hold for the infimum of $\int\psi^4\lvert\nabla f\rvert$. That infimum is exactly $16\pi M^2$ for one black hole
-([`CapacityLower`](../PenroseInequality/CapacityLower.lean)), and at least the sum of the separate horizon areas for
-several ([`CapacityInteraction`](../PenroseInequality/CapacityInteraction.lean)). Lean also proves the coarea step
-([`Perimeter`](../PenroseInequality/Perimeter.lean)): the least enclosing perimeter, in De Giorgi's sense, is at
-most that infimum. So all four theorems hold for it with no hypothesis about an area. What is left on paper
-is standard: that this perimeter is the area for smooth surfaces, and that smooth surfaces give the
-same infimum. Proofs: [WRITEUP.md](WRITEUP.md).
+**Update, 2 January 2027.** The constant is now 1.0566, and the coarea step, which was on paper, is now in Lean, so
+all four theorems hold for the least enclosing area itself. See [AREA_BOUNDS.md](AREA_BOUNDS.md). Proofs: [WRITEUP.md](WRITEUP.md).
 
 ## 1. The sharp inequality at distance $M/\sqrt2$
 
@@ -100,12 +92,12 @@ then a sum of radial kernels. A linear program finds the best function of $\psi$
 | 160 × 320 | 1.1383 | 1.1387 |
 
 So the best constant of this method is about 1.138 to 1.139. This is a numerical estimate, not a
-rigorous bound. Better estimates might go lower.
+rigorous bound. Other estimates do go lower: the exact flux of $\nabla\psi$ gives 1.0566 ([AREA_BOUNDS.md](AREA_BOUNDS.md)).
 
 **Attempts to break it.** The integral was computed for 30 pairs of holes and 24 groups of 3 to 10.
 It came within 0.02% of the bound for nearly merged holes, and never exceeded it.
 
-## 3. Below $M/\sqrt2$: sharp to $0.61 M$, and 1.0773 for two holes
+## 3. Below $M/\sqrt2$: sharp to $0.61 M$, and close holes
 
 **Why $M/\sqrt2$ was not the end.** The estimate behind M3 is not exact to first order in a small mass.
 Using the exact mean of $1/|x-c|$ over a sphere removes that loss, and the sharp inequality then holds for
@@ -113,8 +105,9 @@ distances at least $0.61 M$. Spheres centred at the punctures stop near $0.6075 
 is almost nothing left in that method.
 
 **Closer than that,** one sphere around all the holes is used. If all lie within $\delta$ of a point, the
-constant is at most $\sqrt{1 + (2\delta/M)^2}$. For two holes both arguments together cover every distance,
-with constant 1.0773. This is below 1.138, the estimated limit of the argument in section 2.
+constant is at most $\sqrt{1 + (2\delta/M)^2}$. This is below 1.0566, the constant at any distance, for
+$\delta \le 0.17 M$. For two holes both arguments together cover every distance with constant 1.0773. That needs no
+flux argument, but 1.0566 is better.
 
 ![Constants for two holes by mass ratio and distance](figures/capacity_constant_landscape.png)
 
@@ -171,8 +164,11 @@ one per hole, a configuration of three holes, two close and one further off, had
 | | proved here | numerics |
 | :--- | :-: | :-: |
 | sharp constant, any number of holes | $d \ge 0.61 M$ | every distance tried |
-| two holes, every distance | 1.0773 | 1.0137 with round spheres, 1 with deformed ones |
-| three or more holes, every distance | 1.1453 | 1 with deformed surfaces around clusters |
+| all holes within $\delta$ of a point | $\min(1.0566, \sqrt{1 + (2\delta/M)^2})$ | 1 |
+| every distance | 1.0566 | 1 with deformed surfaces, around clusters if needed; for two holes 1.0137 with round spheres |
+
+On paper, the sharp constant is also done for two equal holes at every distance and for holes within a
+diameter of $0.19 M$ ([AREA_BOUNDS.md](AREA_BOUNDS.md#on-paper-only)).
 
 ## 4. More figures
 
@@ -210,5 +206,5 @@ lake exe cache get && lake build && bash scripts/verify_headline.sh
 python3 scripts/closer_holes.py && python3 scripts/test_function_lp.py && python3 scripts/optimal_surfaces.py
 ```
 
-The first must end with `[PASS] 47 headline theorems`. It fails if any of them depends on anything
+The first must end with `[PASS]`. It fails if any of them depends on anything
 beyond Lean's three standard axioms.

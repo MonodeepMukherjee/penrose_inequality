@@ -1,0 +1,162 @@
+{
+ "seed": 42,
+ "dims": {
+  "n=3": {
+   "reduction": {
+    "points": 12,
+    "max_err_R": 2.997062359408325e-11,
+    "max_err_div": 1.4714491977016414e-11
+   },
+   "first_law": {
+    "points": 12000,
+    "max_rel_err": 3.2272746755821025e-11,
+    "control_4pi_err": null
+   },
+   "inequality": {
+    "admissible": 2990,
+    "dec": 1127,
+    "dec_with_K": 743,
+    "dec_with_J": 740,
+    "dec_min_M_over_bound": 1.0000417707653606,
+    "dec_violations": 0,
+    "dec_most_negative_dm": -9.139629764691008e-28,
+    "no_dec": 1863,
+    "no_dec_min_M_over_bound": -2.260808571693821,
+    "no_dec_violations": 729,
+    "max_hawking_tail": 0.021512785191207362
+   },
+   "adm_flux_over_expected": 0.999999017935056
+  },
+  "n=4": {
+   "reduction": {
+    "points": 12,
+    "max_err_R": 2.2166463145436884e-10,
+    "max_err_div": 8.521902828597327e-11
+   },
+   "first_law": {
+    "points": 12000,
+    "max_rel_err": 1.709069237134587e-11,
+    "control_4pi_err": 0.03860542715067907
+   },
+   "inequality": {
+    "admissible": 3000,
+    "dec": 1106,
+    "dec_with_K": 770,
+    "dec_with_J": 763,
+    "dec_min_M_over_bound": 1.0000612589753195,
+    "dec_violations": 0,
+    "dec_most_negative_dm": 0.0,
+    "no_dec": 1894,
+    "no_dec_min_M_over_bound": -2.780077991877362,
+    "no_dec_violations": 740,
+    "max_hawking_tail": 0.012865590724180587
+   },
+   "adm_flux_over_expected": 0.9999990179342154
+  },
+  "n=5": {
+   "reduction": {
+    "points": 12,
+    "max_err_R": 1.0391042989565468e-10,
+    "max_err_div": 2.646543604334608e-11
+   },
+   "first_law": {
+    "points": 12000,
+    "max_rel_err": 2.3260181877242084e-11,
+    "control_4pi_err": 0.1176333997300692
+   },
+   "inequality": {
+    "admissible": 3000,
+    "dec": 1131,
+    "dec_with_K": 796,
+    "dec_with_J": 789,
+    "dec_min_M_over_bound": 1.0000266833775342,
+    "dec_violations": 0,
+    "dec_most_negative_dm": 0.0,
+    "no_dec": 1869,
+    "no_dec_min_M_over_bound": -1.7192497285047503,
+    "no_dec_violations": 760,
+    "max_hawking_tail": 0.013185553358361413
+   },
+   "adm_flux_over_expected": 0.9999990179272987
+  },
+  "n=6": {
+   "reduction": {
+    "points": 12,
+    "max_err_R": 1.2309703496615895e-10,
+    "max_err_div": 1.0030191237807643e-10
+   },
+   "first_law": {
+    "points": 12000,
+    "max_rel_err": 3.410737147861508e-11,
+    "control_4pi_err": 0.2116980661726905
+   },
+   "inequality": {
+    "admissible": 3000,
+    "dec": 1143,
+    "dec_with_K": 798,
+    "dec_with_J": 783,
+    "dec_min_M_over_bound": 1.0000825786252345,
+    "dec_violations": 0,
+    "dec_most_negative_dm": -1.7160907150299908e-14,
+    "no_dec": 1857,
+    "no_dec_min_M_over_bound": -2.865126711320392,
+    "no_dec_violations": 764,
+    "max_hawking_tail": 0.010670932765763197
+   },
+   "adm_flux_over_expected": 0.9999990179338178
+  },
+  "n=7": {
+   "reduction": {
+    "points": 12,
+    "max_err_R": 7.691249278173845e-11,
+    "max_err_div": 2.1859860844748597e-11
+   },
+   "first_law": {
+    "points": 12000,
+    "max_rel_err": 5.026679286171408e-11,
+    "control_4pi_err": 0.2832906289681375
+   },
+   "inequality": {
+    "admissible": 3000,
+    "dec": 1161,
+    "dec_with_K": 779,
+    "dec_with_J": 761,
+    "dec_min_M_over_bound": 1.000023644398439,
+    "dec_violations": 0,
+    "dec_most_negative_dm": 0.0,
+    "no_dec": 1839,
+    "no_dec_min_M_over_bound": -3.492244101331943,
+    "no_dec_violations": 760,
+    "max_hawking_tail": 0.012216894591346061
+   },
+   "adm_flux_over_expected": 0.9999990179153649
+  },
+  "n=8": {
+   "reduction": {
+    "points": 12,
+    "max_err_R": 9.072716472852934e-11,
+    "max_err_div": 1.857189953818983e-11
+   },
+   "first_law": {
+    "points": 12000,
+    "max_rel_err": 2.9879100605263566e-11,
+    "control_4pi_err": 0.32060574200085784
+   },
+   "inequality": {
+    "admissible": 3000,
+    "dec": 1168,
+    "dec_with_K": 812,
+    "dec_with_J": 797,
+    "dec_min_M_over_bound": 1.0000149450101834,
+    "dec_violations": 0,
+    "dec_most_negative_dm": -1.9685764263941772e-14,
+    "no_dec": 1832,
+    "no_dec_min_M_over_bound": -3.524840071988261,
+    "no_dec_violations": 742,
+    "max_hawking_tail": 0.02151958409939264
+   },
+   "adm_flux_over_expected": 0.9999990179262369
+  }
+ },
+ "failed": []
+}
